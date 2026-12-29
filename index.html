@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<title>Nota Nur Studio</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+ :root{--bg:#f4f8f8;--card:#fff;--ink:#203539;--mute:#5a7276;--em:#147b80;--gold:#147b80;--line:#d5e2e2;--head:#153b42;--hero:#164b53;--fs:1;--afs:1;--font:system-ui,sans-serif;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+ @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0c2126;--card:#132f36;--ink:#e3f1f1;--mute:#9bbcbf;--em:#65d9d4;--gold:#65d9d4;--line:#25484f;color-scheme:dark}}
+ :root[data-theme="dark"]{--bg:#0c2126;--card:#132f36;--ink:#e3f1f1;--mute:#9bbcbf;--em:#65d9d4;--gold:#65d9d4;--line:#25484f;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 var(--font)}
+.w{max-width:760px;margin:0 auto;padding:20px 18px 60px}
+header{text-align:center;padding:28px 0 12px;border-bottom:1px solid var(--line)}
+h1{font-size:2rem;margin:0;color:var(--em);letter-spacing:.5px}
+h1 span{color:var(--gold)}
+.sub{color:var(--mute);margin:4px 0 0;font-style:italic}
+input{width:100%;padding:12px 14px;margin:18px 0 10px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:inherit}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.tabs button,.btn{border:1px solid var(--em);background:transparent;color:var(--em);padding:6px 14px;border-radius:999px;font:inherit;font-size:.9rem;cursor:pointer}
+.tabs button.on,.btn{background:var(--em);color:var(--bg)}
+.card{display:block;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:10px;padding:14px 16px;margin-bottom:12px;color:inherit;text-decoration:none}
+.card small{color:var(--gold);text-transform:uppercase;letter-spacing:1px;font-size:.72rem}
+.card h3{margin:2px 0;color:var(--em)}
+.card p{margin:0;color:var(--mute);font-size:.95rem}
+.ar{font-family:'Amiri','Scheherazade New','Traditional Arabic',serif;font-size:1.9rem;line-height:2.2;text-align:center;direction:rtl;color:var(--em);margin:18px 0}
+blockquote{margin:0 0 18px;padding:10px 16px;border-left:3px solid var(--gold);color:var(--mute);font-style:italic}
+h2{font-size:1.05rem;color:var(--gold);margin:26px 0 6px;text-transform:uppercase;letter-spacing:1px}
+.words{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.words div{background:var(--card);border:1px solid var(--line);border-radius:10px;text-align:center;padding:8px}
+.words b{display:block;font-size:1.5rem;direction:rtl;color:var(--em)}
+.cnt{text-align:center;margin:20px 0}
+.cnt button.big{width:150px;height:150px;border-radius:50%;border:4px solid var(--gold);background:var(--card);color:var(--em);font:700 2.4rem Georgia,serif;cursor:pointer}
+.ref{background:var(--card);border:1px dashed var(--gold);border-radius:10px;padding:12px 16px}
+a.back{color:var(--em);cursor:pointer;text-decoration:none}
+.t{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px 14px 52px;margin:0 0 12px;position:relative}
+.t i{position:absolute;left:14px;top:14px;width:26px;height:26px;border-radius:50%;background:var(--em);color:var(--bg);font:700 .8rem/26px system-ui,sans-serif;text-align:center;font-style:normal}
+.t p{margin:0 0 8px}.t p:last-child{margin:0}.t b{color:var(--em)}.t ul{margin:6px 0 0;padding-left:20px}
+.q{margin:22px 0 6px}.q .ar.s{font-size:1.45rem}.src{display:block;margin-top:6px;font:.8rem/1.5 system-ui,sans-serif;font-style:normal;color:var(--gold)}
+.hook{font-size:1.15rem;border-left:4px solid var(--gold);padding:4px 14px;margin:0 0 22px}
+.ar.s{font-size:1.25rem;line-height:2}
+.nota{font:.85rem/1.6 system-ui,sans-serif;color:var(--mute)}
+footer{text-align:center;color:var(--mute);font-size:.85rem;margin-top:40px}
+header.top{background:var(--head);color:#fff;display:flex;justify-content:space-between;align-items:center;padding:12px 14px;border:0}
+header.top button{background:none;color:#fff;border:1px solid #ffffff55;border-radius:30px;padding:7px 14px;font:inherit;cursor:pointer}
+header.top a{color:#fff;text-decoration:none;font-weight:700}
+#app{font-size:calc(1rem*var(--fs))}
+.ar{font-size:calc(1.9rem*var(--afs))}.ar.s{font-size:calc(1.3rem*var(--afs))}.q .ar.s{font-size:calc(1.45rem*var(--afs))}
+h1,h2,h3{line-height:1.3}
+.hero{background:var(--hero);color:#fff;border-radius:22px;padding:24px 22px 0;overflow:hidden}.hero h1{color:#fff}.hero p{color:#d7eeee}.hero svg{display:block;width:100%;height:auto;margin-top:12px}
+.hero a{display:inline-block;background:#65d9d4;color:#12343a;border-radius:30px;padding:9px 18px;text-decoration:none;font-weight:700}
+aside{position:fixed;top:0;bottom:0;width:min(300px,85vw);background:var(--card);padding:calc(16px + env(safe-area-inset-top,0px)) 16px calc(16px + env(safe-area-inset-bottom,0px));overflow-y:auto;z-index:3;transition:transform .25s;visibility:hidden}
+#L{left:0;transform:translateX(-105%)}#R{right:0;transform:translateX(105%)}aside.open{transform:none;visibility:visible}
+#shade{position:fixed;inset:0;background:#0006;z-index:2}[hidden]{display:none!important}
+aside button{font:inherit;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:30px;padding:8px 15px;cursor:pointer}
+#list114 a,#list114 span{display:block;padding:10px 4px;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none}
+#list114 span{color:var(--mute)}#list114 small{float:right;color:var(--em)}
+</style>
+</head>
+<body>
+<header class="top"><button id="bl">☰ Surah</button><a href="#">NOTA NUR STUDIO</a><button id="br">Aa Tetapan</button></header>
+<div class="w">
+<main id="app"></main>
+<footer>Semak semula ayat dan rujukan dengan guru atau sumber muktabar sebelum berkongsi.</footer>
+</div>
+<div id="shade" hidden></div>
+<aside id="L" aria-label="Senarai surah"><h2>Surah</h2><input id="q" placeholder="Cari surah"><div id="list114"></div></aside>
+<aside id="R" aria-label="Tetapan bacaan">
+<h2>Tulisan rumi</h2><div class="row"><button data-s="fs,-0.1">−</button><button data-s="fs,0.1">+</button></div>
+<h2>Tulisan Arab</h2><div class="row"><button data-s="afs,-0.1">−</button><button data-s="afs,0.1">+</button></div>
+<h2>Jenis tulisan</h2><div class="row"><button data-f="system-ui,sans-serif">Biasa</button><button data-f="Georgia,serif">Buku</button></div>
+<h2>Paparan</h2><div class="row"><button data-t="light">Cerah</button><button data-t="dark">Gelap</button></div>
+</aside>
+<script>
+/* ===== TADABBUR: SURAH > BAHAGIAN > BAHAGIAN NOTA =====
+   Tambah bahagian baru dalam "parts" surah. Setiap "sections" ada tajuk (h), ayat Arab (ar),
+   terjemah, dan perenggan (t). "id" guna huruf kecil, nombor dan sempang sahaja. */
+const SURAHS=[
+{id:"al-kahf",name:"Al-Kahf",no:18,ayat:110,parts:[
+ {id:"al-kahf-muqaddimah-1",title:"Muqaddimah & Ayat 1",sub:"Nikmat Terbesar · 1 Disember 2026",html:`<p class="hook">Cuba tanya diri sendiri sekejap. Apa nikmat paling besar yang Allah pernah bagi pada aku? Surah ini bermula dengan jawapan yang mungkin tak pernah kita jangka.</p>
+<h2>Pengenalan Surah</h2>
+<p>Sebelum masuk ke ayat pertama, aku nak ajak kita bayangkan satu suasana. Surah Al-Kahf ialah surah Makkiyyah. Ia turun ketika Nabi ﷺ dan para sahabat sedang ditekan dan diseksa.</p>
+<p>Menurut Ustaz Abdul Muin, ahli tafsir menyebut surah ini turun ketika mereka diboikot. Ekonomi mereka disekat, pergaulan mereka diputuskan. Mereka dikepung di Syi‘ib Abi Talib selama tiga tahun, bermula Muharram tahun ketujuh kenabian hingga Muharram tahun kesepuluh.</p>
+<p>Puncanya, kaum Musyrikin Makkah sudah mencuba pelbagai cara untuk menyekat dakwah, tapi gagal. Malah tokoh-tokoh kuat mereka seperti Hamzah bin Abdul Muttalib dan Umar bin Al-Khattab memeluk Islam. Mereka makin tertekan, lalu memutuskan untuk memboikot. Satu surat pengisytiharan ditulis: jangan bergaul dengan Bani Hasyim dan Bani Abdul Muttalib, jangan bercakap, jangan berjual beli, jangan bernikah, sampai Nabi ﷺ dan sahabat berhenti berdakwah.</p>
+<p>Ada antara Bani Hasyim yang masih kafir, tapi mereka tetap bersimpati dan duduk bersama Nabi ﷺ di Syi‘ib Abi Talib. Hanya Abu Lahab yang tidak. Dalam tempoh itu, ada sahabat yang makan daun kayu dan kulit binatang. Anak-anak kecil menangis kelaparan. Sejarah ini mungkin jarang kita dengar, tapi inilah suasana ketika Surah Al-Kahf diturunkan.</p>
+<p>Jadi apa kaitannya? Surah ini ada empat kisah, empat fitnah, dan empat penyelamat. Kisah pemuda gua tentang fitnah agama, dan penyelamatnya ialah sahabat yang baik. Kisah pemilik dua kebun tentang fitnah harta, dan penyelamatnya ialah mengenal hakikat dunia. Kisah Nabi Musa dan Khidir tentang fitnah ilmu, dan penyelamatnya ialah tawaduk. Kisah Zulqarnain tentang fitnah kuasa, dan penyelamatnya ialah ikhlas.</p>
+<p>Seolah-olah Allah berkata kepada hati yang letih: kalau kamu dipaksa meninggalkan agama, ingatlah pemuda gua. Mereka orang biasa, anak muda sahaja, tapi sanggup meninggalkan kemewahan demi akidah, dan tinggal di gua yang sempit dan gelap. Mereka tahu agama lebih mahal di sisi Allah daripada harta.</p>
+<p>Surah ini ada 110 ayat, tapi kisah pemuda gua hanya sekitar 18 ayat. Kenapa dinamakan Al-Kahf? Pertama, sebagai penghibur dan panduan untuk Nabi ﷺ dan sahabat. Kedua, ia membawa dua mesej besar untuk Makkah, iaitu tauhid dan hari kebangkitan. Allah tidurkan mereka sekian lama, kemudian bangunkan mereka sihat seperti biasa:</p>
+<div class="q"><div class="ar s">وَلَبِثُوا فِي كَهْفِهِمْ ثَلَاثَ مِائَةٍ سِنِينَ وَازْدَادُوا تِسْعًا</div><blockquote>“Dan mereka tinggal dalam gua mereka tiga ratus tahun, dan ditambah sembilan tahun lagi.”<span class="src">Surah Al-Kahf, ayat 25</span></blockquote></div>
+<p>Kalau Allah mampu menidurkan manusia selama itu lalu membangunkannya, apa susahnya bagi-Nya menghidupkan kita selepas mati?</p>
+<h2>Kelebihan Surah Al-Kahf</h2>
+<p>Sekarang dengar apa yang Nabi ﷺ sabdakan tentang surah ini.</p>
+<div class="q"><div class="ar s">مَنْ حَفِظَ عَشْرَ آيَاتٍ مِنْ أَوَّلِ سُورَةِ الْكَهْفِ عُصِمَ مِنَ الدَّجَّالِ</div><blockquote>“Sesiapa yang menghafal sepuluh ayat pertama daripada Surah Al-Kahf, dia dilindungi daripada Dajjal.”<span class="src">Hadis riwayat Muslim, no. 809, daripada Abu Darda’ رضي الله عنه</span></blockquote></div>
+<p>Dalam riwayat lain disebut “membaca”, dan ada juga riwayat tentang sepuluh ayat terakhir. Ustaz menekankan, kenapa perlu hafal? Sebab kalau kita ditakdirkan bertemu Dajjal, di mana kita nak cari mushaf? Masa itu mungkin tiada talian telefon pun. Ayat yang sudah ada dalam dada boleh dibaca bila-bila masa. Kenapa sepuluh? Wallahu a‘lam, mungkin kerana Nabi ﷺ tahu kita tak mampu menghafal satu surah.</p>
+<div class="q"><div class="ar s">مَنْ قَرَأَ سُورَةَ الْكَهْفِ فِي يَوْمِ الْجُمُعَةِ أَضَاءَ لَهُ مِنَ النُّورِ مَا بَيْنَ الْجُمُعَتَيْنِ</div><blockquote>“Sesiapa yang membaca Surah Al-Kahf pada hari Jumaat, Allah menyinarkan cahaya untuknya antara dua Jumaat.”<span class="src">Riwayat Al-Hakim dan Al-Bayhaqi, daripada Abu Sa‘id Al-Khudri رضي الله عنه. Dinilai sahih oleh Al-Albani; Al-Dhahabi berpendapat riwayat mawquf lebih tepat.</span></blockquote></div>
+<p>Kenapa surah ini yang dikaitkan dengan Dajjal? Ustaz menjelaskan, empat fitnah dalam Al-Kahf hampir sama dengan empat fitnah yang Dajjal bawa: agama, harta, ilmu dan kuasa. Dan ada dua jenis Dajjal. Satu, Dajjal bermata satu yang akan muncul di akhir zaman. Satu lagi, pemikiran dan amalan Dajjal yang sudah ada hari ini. Berapa ramai manusia yang tertipu dengan harta, kuasa dan ilmu?</p>
+<p>Sebab itu, ustaz berpesan, siapa yang suka membaca dan menghafal Al-Kahf mesti pastikan dia faham. Kalau tak faham apa yang dibaca, macam mana nak hadapi fitnah? Ada orang yang Jumaat baca Al-Kahf, tapi hari-hari lain mengejar dunia sampai terlupa Allah. Dia baca, tapi tak faham.</p>
+<p>Dan Allah sendiri menyatakan kenapa Al-Quran diturunkan.</p>
+<div class="q"><div class="ar s">كِتَابٌ أَنزَلْنَاهُ إِلَيْكَ مُبَارَكٌ لِّيَدَّبَّرُوا آيَاتِهِ وَلِيَتَذَكَّرَ أُولُو الْأَلْبَابِ</div><blockquote>“Sebuah Kitab yang Kami turunkan kepadamu, yang diberkati, supaya mereka mentadabbur ayat-ayatnya, dan supaya orang yang berakal mengambil peringatan.”<span class="src">Surah Sad, ayat 29</span></blockquote></div>
+<p>Perhatikan satu perkataan: <b>لِيَدَّبَّرُوا</b>, “supaya mereka mentadabbur”. Huruf lam di situ menjelaskan tujuan. Allah tidak kata supaya mereka membaca. Tidak kata supaya mereka khatam. Tidak kata supaya mereka menghafal. Hanya satu: tadabbur. Kita membaca Al-Quran sejak kecil, tapi berapa kali kita terfikir tentang itu? Selalunya kita fikir tajwid, khatam, pahala dan berkat.</p>
+<p>Sebab itu Allah beri kelonggaran dalam bacaan, tapi tidak dalam tadabbur.</p>
+<div class="q"><div class="ar s">فَاقْرَءُوا مَا تَيَسَّرَ مِنَ الْقُرْآنِ</div><blockquote>“Maka bacalah apa yang mudah bagimu daripada Al-Quran.”<span class="src">Surah Al-Muzzammil, ayat 20</span></blockquote></div>
+<p>Baca apa yang mampu. Tapi untuk tadabbur, tiada kelonggaran. Malah Allah mencela mereka yang tidak melakukannya.</p>
+<div class="q"><div class="ar s">أَفَلَا يَتَدَبَّرُونَ الْقُرْآنَ أَمْ عَلَىٰ قُلُوبٍ أَقْفَالُهَا</div><blockquote>“Tidakkah mereka mentadabbur Al-Quran, atau adakah pada hati mereka ada kunci-kunci?”<span class="src">Surah Muhammad, ayat 24</span></blockquote></div>
+<p>Allah tidak mencela orang yang belum khatam. Allah tidak mencela orang yang belum menghafal. Allah mencela mereka yang tidak mentadabbur.</p>
+<h2>Ayat 1</h2>
+<div class="q"><div class="ar s">الْحَمْدُ لِلَّهِ الَّذِي أَنزَلَ عَلَىٰ عَبْدِهِ الْكِتَابَ وَلَمْ يَجْعَل لَّهُ عِوَجًا ۜ</div><blockquote>“Segala puji bagi Allah yang telah menurunkan Kitab kepada hamba-Nya, dan Dia tidak menjadikan padanya sebarang kebengkokan.”<span class="src">Surah Al-Kahf, ayat 1</span></blockquote></div>
+<p>Perhatikan sebab Allah dipuji di sini. Bukan kerana harta. Bukan kerana jawatan. Tapi kerana Kitab. Dan kita semua baca ayat ini. Maknanya, Al-Quran ialah nikmat yang sangat besar, kerana ia boleh membawa kita ke syurga. Ayat ini kita ulang-ulang, tapi pernahkah kita berhenti dan tanya: berapa banyak masa aku habiskan untuk nikmat yang terbesar ini?</p>
+<p>Kenapa Allah memuji diri-Nya sendiri? Kita tak boleh berbuat begitu. Dan Allah tidak memerlukan pujian kita. Maka Dia sedang memberitahu: Aku memang terpuji, sama ada kamu puji atau tidak. Tapi kalau kamu memuji-Ku, keuntungannya untuk kamu.</p>
+<div class="q"><div class="ar s">الطُّهُورُ شَطْرُ الْإِيمَانِ وَالْحَمْدُ لِلَّهِ تَمْلَأُ الْمِيزَانَ</div><blockquote>“Bersuci itu separuh iman, dan Alhamdulillah memenuhi timbangan.”<span class="src">Hadis riwayat Muslim, no. 223, daripada Abu Malik Al-Ash‘ari رضي الله عنه</span></blockquote></div>
+<p>Dua patah perkataan sahaja, dan ia boleh memberatkan timbangan kita di akhirat. Allah juga mengajar kita cara memuji-Nya. Kalau Allah suruh kita memuji dengan cara kita sendiri, orang kaya akan memuji panjang, orang miskin akan memuji sedikit. Maka Allah jadikannya sama untuk semua: sebut Alhamdulillah.</p>
+<p>Tapi pujian itu mesti ada roh. Ustaz menukilkan daripada Ibn Uthaymin bahawa al-hamd ialah menyifatkan yang dipuji dengan kesempurnaan, disertai dua perkara: <b>mahabbah</b> (cinta) dan <b>ta‘zim</b> (pengagungan). Cinta membuatkan kita taat. Rasa Allah itu Maha Hebat membuatkan kita takut melakukan apa yang Dia murkai. Ramai yang menyebut Alhamdulillah tapi tidak cinta kepada Allah. Kalau betul cinta, dia tak akan melakukan perkara yang Allah benci.</p>
+<p>Ada lima surah yang bermula dengan Alhamdulillah. Perhatikan apa yang disebut selepasnya.</p>
+<div class="q"><div class="ar s">الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ</div><blockquote>“Segala puji bagi Allah, Tuhan sekalian alam.”<span class="src">Surah Al-Fatihah, ayat 2</span></blockquote></div>
+<div class="q"><div class="ar s">الْحَمْدُ لِلَّهِ الَّذِي خَلَقَ السَّمَاوَاتِ وَالْأَرْضَ</div><blockquote>“Segala puji bagi Allah yang menciptakan langit dan bumi.”<span class="src">Surah Al-An‘am, ayat 1</span></blockquote></div>
+<p>Begitu juga Surah Saba’ (ayat 1) dan Surah Fatir (ayat 1), semuanya memuji Allah kerana penciptaan langit dan bumi. Tapi Al-Kahf lain. Ia memuji Allah kerana Dia menurunkan Al-Quran. Ustaz menggambarkannya begini: langit dan bumi ialah sekolah, dan Al-Quran ialah silabusnya. Kalau kita hidup di bumi dengan silabus Al-Quran, kita menjadi hamba yang bertakwa. Kalau tidak, kita jadi seperti binatang ternakan, malah lebih sesat. Mana lebih mahal, sekolah atau silabus? Tapi tanpa sekolah, kita pun tak boleh belajar. Nikmat terbesar selepas manusia dicipta ialah Al-Quran.</p>
+<p>Sekarang perhatikan perkataan <b>عَبْدِهِ</b>, “hamba-Nya”. Allah tidak kata “rasul-Nya” atau menyebut nama Muhammad. Allah pilih perkataan hamba, bukan jamak “hamba-hamba”. Kenapa? Kerana pangkat tertinggi di sisi Allah ialah menjadi hamba yang sebenar. Daripada bangun pagi hingga tidur malam, semuanya mengikut arahan Tuan. Hanya hamba sebenar yang menjadikan Al-Quran panduan hidup. Kalau kita ambil separuh dan tinggalkan separuh, kita bukan hamba Allah, kita hamba nafsu.</p>
+<div class="q"><div class="ar s">أَفَتُؤْمِنُونَ بِبَعْضِ الْكِتَابِ وَتَكْفُرُونَ بِبَعْضٍ</div><blockquote>“Adakah kamu beriman dengan sebahagian Kitab, dan kufur dengan sebahagian yang lain?”<span class="src">Surah Al-Baqarah, ayat 85</span></blockquote></div>
+<p>Sekarang, berapa nilai nikmat ini? Dengar bagaimana Nabi ﷺ memujuk hati ahli Suffah, sahabat-sahabat yang miskin dan tinggal di masjid Nabi.</p>
+<div class="q"><div class="ar s">أَيُّكُمْ يُحِبُّ أَنْ يَغْدُوَ كُلَّ يَوْمٍ إِلَى بُطْحَانَ أَوْ إِلَى الْعَقِيقِ فَيَأْتِيَ مِنْهُ بِنَاقَتَيْنِ كَوْمَاوَيْنِ فِي غَيْرِ إِثْمٍ وَلَا قَطْعِ رَحِمٍ؟ فَقُلْنَا: يَا رَسُولَ اللَّهِ، نُحِبُّ ذَلِكَ. قَالَ: أَفَلَا يَغْدُو أَحَدُكُمْ إِلَى الْمَسْجِدِ فَيَعْلَمُ أَوْ يَقْرَأُ آيَتَيْنِ مِنْ كِتَابِ اللَّهِ عَزَّ وَجَلَّ خَيْرٌ لَهُ مِنْ نَاقَتَيْنِ، وَثَلَاثٌ خَيْرٌ لَهُ مِنْ ثَلَاثٍ، وَأَرْبَعٌ خَيْرٌ لَهُ مِنْ أَرْبَعٍ</div><blockquote>“Siapa antara kamu yang suka keluar setiap pagi ke Buthan atau Al-‘Aqiq, lalu pulang dengan dua ekor unta yang besar, tanpa dosa dan tanpa memutuskan silaturahim?” Kami menjawab: “Wahai Rasulullah, kami suka.” Baginda bersabda: “Tidakkah seseorang kamu pergi ke masjid pada waktu pagi, lalu belajar atau membaca dua ayat daripada Kitab Allah? Itu lebih baik baginya daripada dua ekor unta. Tiga ayat lebih baik daripada tiga ekor, dan empat ayat lebih baik daripada empat ekor.”<span class="src">Hadis riwayat Muslim, no. 803, daripada ‘Uqbah bin ‘Amir رضي الله عنه</span></blockquote></div>
+<p>Di zaman itu, unta ialah harta yang paling mahal. Ustaz memberi anggaran, hari ini seekor unta mungkin sekitar RM10,000. Kita keluar bekerja setiap hari dan mungkin dapat RM500 sehari. Tapi satu ayat yang kita belajar, faham dan amalkan, nilainya jauh melebihi itu. Berapa ramai antara kita yang bekerja berjam-jam setiap hari, tapi tidak faham satu ayat pun? Rugi, bukan?</p>
+<p>Nabi ﷺ tidak berkata jangan sedih kerana kamu miskin. Baginda berkata, sedihlah kalau kamu tidak mendapat sesuatu yang lebih baik daripada unta. Besok di akhirat, siapa yang akan menyelamatkan kita? Unta, atau Al-Quran?</p>
+<p>Kalau kita betul-betul percaya Al-Quran nikmat terbesar, kenapa waktu terbaik kita jarang untuknya? Selalunya kita beri masa Al-Quran bila kita lapang, bila dah penat, bila dah letih. Seolah-olah Al-Quran bukan yang terbaik dalam hidup kita. Ubahlah cara kita berfikir.</p>
+<p>Kemudian Allah menyebut sifat pertama Al-Quran: <b>وَلَمْ يَجْعَل لَّهُ عِوَجًا</b>. Tidak bengkok, tidak menyimpang dari kebenaran, tidak ada percanggahan. Buku sains ada silapnya, buku geografi pun begitu. Tapi Al-Quran, selepas kita faham, tidak ada bengkoknya.</p>
+<div class="q"><div class="ar s">أَفَلَا يَتَدَبَّرُونَ الْقُرْآنَ ۚ وَلَوْ كَانَ مِنْ عِندِ غَيْرِ اللَّهِ لَوَجَدُوا فِيهِ اخْتِلَافًا كَثِيرًا</div><blockquote>“Tidakkah mereka mentadabbur Al-Quran? Kalau ia bukan daripada sisi Allah, nescaya mereka akan dapati padanya banyak percanggahan.”<span class="src">Surah An-Nisa’, ayat 82</span></blockquote></div>
+<p>Maka jangan pilih surah tertentu sahaja. Ustaz mengingatkan, kalau kita hanya membaca Al-Kahf dan Yasin kerana nafsu, kita sebenarnya bukan membaca kerana Allah. Seluruh Al-Quran ialah syifa’, rahmat dan peringatan. Baca semuanya.</p>
+<p>Satu perkara lagi. Di hujung ayat 1 ada tanda <b>ۜ</b>, saktah, iaitu berhenti sekejap tanpa menarik nafas. Ustaz berpesan, jangan disambung terus ke perkataan seterusnya, kerana maknanya akan berubah. Perkataan itu ialah <b>قَيِّمًا</b>, yang menegaskan bahawa Al-Quran lurus. Ia juga membawa makna penentu, iaitu apabila kita berselisih, Al-Quran yang memutuskan.</p>
+<div class="q"><div class="ar s">وَأَنزَلْنَا إِلَيْكَ الْكِتَابَ بِالْحَقِّ مُصَدِّقًا لِّمَا بَيْنَ يَدَيْهِ مِنَ الْكِتَابِ وَمُهَيْمِنًا عَلَيْهِ</div><blockquote>“Dan Kami turunkan kepadamu Kitab dengan benar, membenarkan Kitab-kitab sebelumnya dan menjadi penguasa terhadapnya.”<span class="src">Surah Al-Ma’idah, ayat 48</span></blockquote></div>
+<p>Al-Quran itu <b>muhaimin</b>, penguasa dan subjek utama. Tapi lihat realiti kita. Al-Quran selalunya menjadi subjek sampingan, dan hanya di maahad tahfiz. Sedangkan di zaman Nabi ﷺ, Al-Quran sahaja siang dan malam, dan itulah yang menjadikan mereka umat yang terbaik.</p>
+<h2>Refleksi diri</h2>
+<div class="ref">Kalau aku sendiri kata Al-Quran nikmat terbesar, bilakah kali terakhir aku beri masa terbaik aku untuknya, bukan sisa masa? Satu ayat yang aku faham minggu ini, apa dia? Dan siapa yang akan aku ajak bersama?</div>
+<h2>Rujukan</h2>
+<p class="nota">Sahih Muslim 809 · <a href="https://sunnah.com/muslim:809">sunnah.com/muslim:809</a><br>Sahih Muslim 803 · <a href="https://sunnah.com/muslim:803">sunnah.com/muslim:803</a><br>Sahih Muslim 223 · <a href="https://sunnah.com/muslim:223">sunnah.com/muslim:223</a><br>Hadis Jumaat · <a href="https://dorar.net/hadith/sharh/146478">dorar.net</a><br>Kuliah Surah Al-Kahf oleh Ustaz Abdul Muin Abdul Rahman.</p>
+`}
+]}
+];
+/* ===== NOTA LAIN: Asmaul Husna, Zikir, Kids ===== */
+const NOTES=[
+{id:"al-hayy-al-qayyum",cat:"Asmaul Husna",title:"Al-Hayy Al-Qayyum",ref:"Asmaul Husna",
+ ar:"الْحَيُّ الْقَيُّومُ",terjemah:"Yang Maha Hidup, Yang Maha Mengurus",
+ html:`<div class="ref"><b>Rumusan:</b> Al-Hayy, Yang Maha Hidup dan tidak akan mati. Al-Qayyum, Yang berdiri sendiri dan mengurus segala-galanya. Sandarlah kepada Dia, sebab Dia tak pernah tidur dan tak pernah cuai.</div>
+<h2>Berapa kali disebut?</h2>
+<p>“Al-Hayy” sebagai nama Allah disebut <b>5 kali</b> dalam Al-Quran. “Al-Qayyum” <b>3 kali</b>, dan ketiga-tiganya bersama Al-Hayy: Al-Baqarah 255, Ali ‘Imran 2 dan Taha 111.</p>
+<h2>Kenapa nama ni penting?</h2>
+<p>Suatu hari seorang lelaki berdoa, dan antara yang dia sebut ialah “Ya Hayyu Ya Qayyum”. Nabi ﷺ dengar, lalu bersabda:</p>
+<div class="q"><div class="ar s">لَقَدْ دَعَا اللَّهَ بِاسْمِهِ الْعَظِيمِ الَّذِي إِذَا دُعِيَ بِهِ أَجَابَ وَإِذَا سُئِلَ بِهِ أَعْطَى</div><blockquote>“Dia telah berdoa kepada Allah dengan nama-Nya yang agung. Bila diseru dengannya Dia menjawab, bila diminta dengannya Dia memberi.”<span class="src">Sunan Abi Dawud, no. 1495, daripada Anas bin Malik. Sahih menurut al-Albani</span></blockquote></div>
+<p>Dua nama ni juga ada dalam Ayat al-Kursi, ayat paling agung dalam Al-Quran. Ayat yang kita baca sebelum tidur tu. Jadi apa maksudnya?</p>
+<h2>Al-Hayy: Yang Maha Hidup</h2>
+<div class="q"><div class="ar s">الْحَيُّ الَّذِي لَهُ جَمِيعُ مَعَانِي الْحَيَاةِ الْكَامِلَةِ</div><blockquote>“Al-Hayy, yang memiliki segala makna kehidupan yang sempurna.”<span class="src">Syaikh as-Sa‘di, tafsir Al-Baqarah ayat 255</span></blockquote></div>
+<p>Dia mendengar, melihat dan berkuasa. Hidup kita ada permulaan dan ada tarikh tamat. Hidup Allah tidak.</p>
+<h2>Al-Qayyum: Yang mengurus segalanya</h2>
+<div class="q"><div class="ar s">الْقَيُّومُ الَّذِي قَامَ بِنَفْسِهِ وَاسْتَغْنَى عَنْ جَمِيعِ مَخْلُوقَاتِهِ وَقَامَ بِجَمِيعِ الْمَوْجُودَاتِ</div><blockquote>“Al-Qayyum, yang berdiri sendiri, tidak memerlukan makhluk-Nya, dan Dialah yang menegakkan segala yang wujud.”<span class="src">Syaikh as-Sa‘di, tafsir Al-Baqarah ayat 255</span></blockquote></div>
+<p>Bukan setakat cipta lepas tu tinggal. Dia jaga, setiap saat. Dan penjagaan-Nya tak ada rehat.</p>
+<div class="q"><div class="ar s">لَا تَأْخُذُهُۥ سِنَةٌ وَلَا نَوْمٌ</div><blockquote>“Dia tidak mengantuk dan tidak tidur.”<span class="src">Surah Al-Baqarah, ayat 255</span></blockquote></div>
+<p>Pengawal pukul 1 pagi pun boleh terlelap. Mak yang jaga anak pun ada masa tewas dengan mengantuk. Kita memandu jauh, mata boleh terpejam. Allah tidak. Jantung kau berdegup masa kau tidur, sebab yang menjaganya tak tidur.</p>
+<h2>Jadi kita ni siapa?</h2>
+<p>Kalau Allah yang menegakkan segala-galanya, kita ni yang ditegakkan. Nafas, kesihatan, akal, semua berdiri sebab Dia. Kita rasa boleh berdikari, sampailah satu hari demam teruk, nak bangun ambil air pun tak larat.</p>
+<p>Masa sihat pun kita sebenarnya perlukan Dia. Cuma masa tu kita tak perasan. Sebab tu Allah ingatkan:</p>
+<div class="q"><div class="ar s">يَا أَيُّهَا النَّاسُ أَنْتُمُ الْفُقَرَاءُ إِلَى اللَّهِ ۖ وَاللَّهُ هُوَ الْغَنِيُّ الْحَمِيدُ</div><blockquote>“Wahai manusia, kamulah yang memerlukan Allah, sedangkan Allah Maha Kaya, Maha Terpuji.”<span class="src">Surah Fatir, ayat 15</span></blockquote></div>
+<p>Dia Qayyum, kita fakir. Semua yang ada pada kita ni macam barang sewa. Tuan punya boleh ambil bila-bila masa. Jadi jaga elok-elok, dan jangan sombong.</p>
+<h2>Habis, siapa yang tanggung aku?</h2>
+<p>Orang yang sedar dia fakir mesti tertanya macam tu. Jawapannya:</p>
+<div class="q"><div class="ar s">وَمَا مِن دَآبَّةٍ فِى ٱلْأَرْضِ إِلَّا عَلَى ٱللَّهِ رِزْقُهَا</div><blockquote>“Tiada satu pun makhluk yang bergerak di bumi melainkan Allah yang menjamin rezekinya.”<span class="src">Surah Hud, ayat 6</span></blockquote></div>
+<p>Kita ingat bos yang bagi gaji. Padahal bos tu dan gaji tu, dua-dua daripada Allah. Sebab tu Dia suruh kita bersandar kepada-Nya:</p>
+<div class="q"><div class="ar s">وَتَوَكَّلْ عَلَى ٱلْحَىِّ ٱلَّذِى لَا يَمُوتُ</div><blockquote>“Bertawakallah kepada Yang Maha Hidup, yang tidak mati.”<span class="src">Surah Al-Furqan, ayat 58</span></blockquote></div>
+<p>Kedai boleh tutup, syarikat boleh bungkus, orang boleh hampakan kita. Yang Maha Hidup tidak.</p>
+<div class="q"><div class="ar s">لَوْ أَنَّكُمْ كُنْتُمْ تَوَكَّلُونَ عَلَى اللَّهِ حَقَّ تَوَكُّلِهِ لَرُزِقْتُمْ كَمَا تُرْزَقُ الطَّيْرُ تَغْدُو خِمَاصًا وَتَرُوحُ بِطَانًا</div><blockquote>“Kalau kamu bertawakal kepada Allah dengan sebenarnya, nescaya kamu diberi rezeki seperti burung: keluar pagi lapar, pulang petang kenyang.”<span class="src">Jami‘ at-Tirmidzi, no. 2344, daripada ‘Umar. Hasan sahih menurut at-Tirmidzi</span></blockquote></div>
+<p>Burung tu keluar cari. Dia tak duduk diam dalam sarang. Kita usaha, hasilnya serah.</p>
+<h2>Bila susah</h2>
+<p>Nabi ﷺ, apabila sesuatu perkara menyusahkannya, baginda berdoa:</p>
+<div class="q"><div class="ar s">يَا حَيُّ يَا قَيُّومُ بِرَحْمَتِكَ أَسْتَغِيثُ</div><blockquote>“Wahai Yang Maha Hidup, Yang Maha Mengurus, dengan rahmat-Mu aku memohon pertolongan.”<span class="src">Jami‘ at-Tirmidzi, no. 3524, daripada Anas bin Malik. Hasan, terbitan Darussalam</span></blockquote></div>
+<p>Pukul 2 pagi, kereta rosak, hati serabut. Kita segan nak kacau kawan. Dengan Allah, tak payah tunggu giliran macam telefon khidmat pelanggan.</p>
+<h2>Bila kehilangan</h2>
+<p>Cucu Nabi ﷺ sedang nazak. Baginda pesan kepada anak perempuannya:</p>
+<div class="q"><div class="ar s">إِنَّ لِلَّهِ مَا أَخَذَ وَلَهُ مَا أَعْطَى وَكُلٌّ عِنْدَهُ بِأَجَلٍ مُسَمًّى</div><blockquote>“Milik Allah apa yang Dia ambil, milik-Nya apa yang Dia beri, dan semuanya ada ajal yang ditetapkan.”<span class="src">Sahih al-Bukhari, no. 1284, daripada Usamah bin Zaid</span></blockquote></div>
+<p>Bila budak tu dibawa kepada baginda, air mata baginda mengalir. Menangis tu rahmat, bukan tanda tak reda.</p>
+<p>Bila Nabi ﷺ sendiri wafat, para sahabat terpukul. Abu Bakar berdiri dan berkata:</p>
+<div class="q"><div class="ar s">وَمَنْ كَانَ يَعْبُدُ اللَّهَ فَإِنَّ اللَّهَ حَيٌّ لَا يَمُوتُ</div><blockquote>“Sesiapa yang menyembah Allah, sesungguhnya Allah Maha Hidup dan tidak mati.”<span class="src">Sahih al-Bukhari, no. 3668, daripada ‘Aisyah</span></blockquote></div>
+<p>Orang yang kita sayang akan pergi. Tempat sandar kita tak pergi.</p>
+<h2>Dan bila senang?</h2>
+<p>Jangan ingat Dia masa ribut saja.</p>
+<div class="q"><div class="ar s">فَإِذَا رَكِبُوا۟ فِى ٱلْفُلْكِ دَعَوُا۟ ٱللَّهَ مُخْلِصِينَ لَهُ ٱلدِّينَ فَلَمَّا نَجَّىٰهُمْ إِلَى ٱلْبَرِّ إِذَا هُمْ يُشْرِكُونَ</div><blockquote>“Apabila mereka naik kapal, mereka berdoa kepada Allah dengan ikhlas. Tetapi apabila Dia selamatkan mereka ke darat, mereka kembali syirik.”<span class="src">Surah Al-‘Ankabut, ayat 65</span></blockquote></div>
+<p>Masa ombak besar, khusyuk. Bila selamat, lupa. Kita pun kadang macam tu bila demam dah kebah. Sebenarnya masa senang tu pun ujian.</p>
+<h2>Refleksi diri</h2>
+<div class="ref">Bila aku risau, aku bersandar pada siapa?</div>
+<h2>Amalan</h2>
+<p>Baca pagi dan petang, seperti yang Nabi ﷺ ajar Fatimah:</p>
+<div class="q"><div class="ar s">يَا حَيُّ يَا قَيُّومُ بِرَحْمَتِكَ أَسْتَغِيثُ، أَصْلِحْ لِي شَأْنِي كُلَّهُ، وَلَا تَكِلْنِي إِلَى نَفْسِي طَرْفَةَ عَيْنٍ</div><blockquote>“Wahai Yang Maha Hidup, Yang Maha Mengurus, dengan rahmat-Mu aku memohon pertolongan. Baikilah semua urusanku, dan jangan serahkan aku kepada diriku walau sekelip mata.”<span class="src">An-Nasa’i, as-Sunan al-Kubra, no. 10405, daripada Anas bin Malik. Hasan menurut al-Albani</span></blockquote></div>
+<h2>Rujukan</h2>
+<p>Tafsir as-Sa‘di; Sahih al-Bukhari; Sunan Abi Dawud; Jami‘ at-Tirmidzi; as-Sunan al-Kubra; Ustadh Hisham Abu Yusuf, <i>Names of Allah and His Attributes, Lesson 2</i>.</p>
+`},
+{id:"ar-rabb",cat:"Asmaul Husna",title:"Ar-Rabb",ref:"Asmaul Husna",
+ ar:"الرَّبُّ",terjemah:"Tuhan Yang Memiliki, Menjaga dan Mendidik",
+ html:`<div class="ref"><b>Rumusan:</b> Ar-Rabb ialah Tuhan yang memiliki, menjaga dan mendidik kita. Bila kita kenal Dia sebagai Rabb, kita kenal diri kita sebagai hamba. Dan hamba tahu ke mana dia patut pulang.</div>
+<h2>Berapa kali disebut?</h2>
+<p>Perkataan “Rabb” muncul <b>hampir seribu kali</b> dalam Al-Quran. Cuba fikir. Kalau mak pesan benda sama berkali-kali, kita tahu benda tu penting.</p>
+<h2>Nama yang kita sebut dari awal</h2>
+<div class="q"><div class="ar s">ٱلْحَمْدُ لِلَّهِ رَبِّ ٱلْعَـٰلَمِينَ</div><blockquote>“Segala puji bagi Allah, Tuhan sekalian alam.”<span class="src">Surah Al-Fatihah, ayat 2</span></blockquote></div>
+<p>Sekurang-kurangnya 17 kali sehari kita baca ayat ni dalam solat fardu. Tapi selalunya lidah jalan, hati entah ke mana. Macam jalan balik rumah, sampai-sampai tak perasan lalu mana. Hari ni, jom berhenti sekejap dekat perkataan “Rabb”.</p>
+<h2>Maksudnya: Tuhan yang mendidik</h2>
+<p>Senang nak ingat, Rabb itu <b>Pencipta, Pemilik dan Pengurus</b>.</p>
+<p>Dia <b>Pencipta</b>. Tengok kereta cantik pun kita tanya siapa yang reka. Inikan pula diri kita.</p>
+<p>Dia <b>Pemilik</b>. Pen kita, kita boleh guna ikut suka. Kita ni milik Allah, jadi Dia berhak tentukan apa saja untuk kita.</p>
+<p>Dia <b>Pengurus</b>. Jantung kita berdegup tanpa kita tekan apa-apa. Kalau kita kena urus sendiri, tak sempat nak buat kerja lain.</p>
+<p>Dan lebih daripada itu, Dia <b>Pendidik</b> kita.</p>
+<div class="q"><div class="ar s">الرَّبُّ فِي الْأَصْلِ مَصْدَرٌ بِمَعْنَى التَّرْبِيَةِ، وَهِيَ تَبْلِيغُ الشَّيْءِ إِلَى كَمَالِهِ شَيْئًا فَشَيْئًا</div><blockquote>“Rabb pada asalnya bermaksud tarbiyah, iaitu membawa sesuatu kepada kesempurnaannya sedikit demi sedikit.”<span class="src">Imam al-Baidawi, tafsir Al-Fatihah ayat 2</span></blockquote></div>
+<p>Sedikit demi sedikit. Tengok budak belajar jalan. Merangkak, berdiri, jatuh, bangun. Mak ayah tak marah sebab dia tak terus berlari. Cikgu pun ajar alif dulu, baru boleh baca Quran.</p>
+<div class="q"><div class="ar s">وَتَرْبِيَتُهُ تَعَالَى لِخَلْقِهِ نَوْعَانِ: عَامَّةٌ وَخَاصَّةٌ</div><blockquote>“Tarbiyah Allah kepada makhluk-Nya ada dua jenis: umum dan khusus.”<span class="src">Syaikh as-Sa‘di, tafsir Al-Fatihah ayat 2</span></blockquote></div>
+<p>Yang <b>umum</b> untuk semua. Dia cipta, Dia bagi rezeki. Orang yang tak pernah sujud pun masih dapat bernafas. Yang <b>khusus</b> untuk orang beriman yang Dia sayang. Dia pupuk iman mereka, bantu mereka buat baik, dan jauhkan penghalang.</p>
+<p>Jadi kalau hari ni hati kau tergerak nak solat, itu bukan kebetulan. Itu Rabb kau sedang didik kau.</p>
+<h2>Kenal Allah, kenal diri</h2>
+<p>Allah berfirman dalam Surah Adz-Dzariyat ayat 56 bahawa Dia menciptakan jin dan manusia supaya mereka beribadah kepada-Nya. Seorang ulama tafsir generasi tabi‘in, Mujahid, menjelaskannya begini:</p>
+<div class="q"><div class="ar s">إِلَّا لِيَعْرِفُونِي</div><blockquote>“Melainkan supaya mereka mengenali-Ku.”<span class="src">Mujahid, dinukilkan dalam Tafsir al-Baghawi, Adz-Dzariyat ayat 56</span></blockquote></div>
+<p>Kenal dulu, baru sayang. Macam kawan baru, makin kita kenal, makin kita percaya.</p>
+<div class="q"><div class="ar s">يَـٰٓأَيُّهَا ٱلنَّاسُ ٱعْبُدُوا۟ رَبَّكُمُ ٱلَّذِى خَلَقَكُمْ</div><blockquote>“Wahai manusia, sembahlah Tuhan kamu yang menciptakan kamu.”<span class="src">Surah Al-Baqarah, ayat 21</span></blockquote></div>
+<p>Perasan tak? Allah tak kata “sembahlah Allah” di sini. Dia kata “sembahlah <b>Tuhan kamu</b>”. Dia beri sebab sekali: Dia yang cipta kita, jaga kita dan didik kita.</p>
+<p>Belajar Asmaul Husna bukan sekadar kenal Allah. Kita juga kenal diri. Dia Rabb, kita hamba. Kita ni macam telefon yang bateri selalu nak habis. Sentiasa perlu. Allah tak pernah perlu dicas.</p>
+<p>Dia bagi kita hidup, Islam, mak ayah, udara. Satu pun kita tak beli. Kalau kawan belanja makan sekali pun kita rasa terhutang budi. Inikan pula Tuhan yang “belanja” kita setiap saat.</p>
+<p>Sebab tu Nabi ﷺ solat malam sampai kaki baginda pecah-pecah. Aisyah bertanya, kenapa sampai begitu, sedangkan dosa baginda sudah diampunkan? Baginda jawab:</p>
+<div class="q"><div class="ar s">أَفَلاَ أُحِبُّ أَنْ أَكُونَ عَبْدًا شَكُورًا</div><blockquote>“Tidakkah aku suka menjadi hamba yang bersyukur?”<span class="src">Sahih al-Bukhari, no. 4837, daripada ‘Aisyah</span></blockquote></div>
+<p>Hamba yang kenal Rabbnya beribadah bukan sebab takut semata-mata. Dia sayang. Dia bersyukur.</p>
+<h2>Cara Rabb mendidik: melalui musibah</h2>
+<p>Kadang-kadang kita ingat tarbiyah Allah tu datang dalam bentuk nikmat saja. Gaji masuk, badan sihat, semua lancar. Tak. Antara cara Rabb mendidik kita ialah melalui musibah.</p>
+<div class="q"><div class="ar s">وَلَنُذِيقَنَّهُم مِّنَ ٱلْعَذَابِ ٱلْأَدْنَىٰ دُونَ ٱلْعَذَابِ ٱلْأَكْبَرِ لَعَلَّهُمْ يَرْجِعُونَ</div><blockquote>“Dan sungguh, Kami akan rasakan kepada mereka azab yang dekat sebelum azab yang lebih besar, supaya mereka kembali.”<span class="src">Surah As-Sajdah, ayat 21</span></blockquote></div>
+<p>Ibn ‘Abbas menjelaskan “azab yang dekat” itu musibah dunia, penyakit dan ujian yang Allah timpakan supaya hamba bertaubat (Tafsir Ibn Kathir). Tengok hujung ayat tu. <b>“Supaya mereka kembali.”</b> Bukan supaya mereka hancur.</p>
+<p>Macam bunyi penggera kereta bila tali pinggang tak pasang. Bunyinya menyakitkan telinga. Tapi ia bunyi supaya kita selamat. Sakit sikit di dunia yang membuatkan kita balik, jauh lebih baik daripada terus lalai sampai akhirat.</p>
+<div class="q"><div class="ar s">إِنَّ عِظَمَ الْجَزَاءِ مَعَ عِظَمِ الْبَلاَءِ، وَإِنَّ اللَّهَ إِذَا أَحَبَّ قَوْمًا ابْتَلاَهُمْ، فَمَنْ رَضِيَ فَلَهُ الرِّضَا وَمَنْ سَخِطَ فَلَهُ السَّخَطُ</div><blockquote>“Besarnya ganjaran seiring dengan besarnya ujian. Sesungguhnya apabila Allah mencintai suatu kaum, Dia menguji mereka. Sesiapa yang reda, baginya keredaan. Sesiapa yang benci, baginya kemurkaan.”<span class="src">Riwayat at-Tirmidzi, no. 2396, daripada Anas bin Malik. Hasan menurut al-Albani</span></blockquote></div>
+<p>Jadi bila diuji, jangan terus kata, “Allah benci aku.” Ujian bukan tanda Dia benci. Syarah hadis ini di ad-Durar as-Saniyyah menyebut ujian itu tanda kebaikan <i>kalau disambut dengan reda</i>. Ia juga boleh menghapuskan dosa orang beriman, supaya dia bertemu Allah dalam keadaan bersih.</p>
+<p>Reda bukan bermakna tak boleh menangis. Budak kena suntik pun menangis. Tapi dia tetap peluk ibunya, bukan lari daripada ibunya. Menangislah, tapi menangis kepada Rabb. Jangan marah kepada-Nya.</p>
+<p>Malah orang yang paling berat ujiannya bukan orang yang Allah benci. Nabi ﷺ ditanya, siapa paling berat ujiannya? Baginda jawab:</p>
+<div class="q"><div class="ar s">الأَنْبِيَاءُ ثُمَّ الأَمْثَلُ فَالأَمْثَلُ</div><blockquote>“Para nabi, kemudian yang paling hampir dengan mereka, kemudian yang seterusnya.”<span class="src">Riwayat at-Tirmidzi, no. 2398, daripada Sa‘d bin Abi Waqqas. Hasan sahih menurut at-Tirmidzi</span></blockquote></div>
+<p>Ujian kecil pun tak sia-sia.</p>
+<div class="q"><div class="ar s">مَا مِنْ مُصِيبَةٍ تُصِيبُ الْمُسْلِمَ إِلاَّ كَفَّرَ اللَّهُ بِهَا عَنْهُ، حَتَّى الشَّوْكَةِ يُشَاكُهَا</div><blockquote>“Tiada musibah yang menimpa seorang Muslim melainkan Allah hapuskan dosanya dengan sebab itu, hatta duri yang mencucuknya.”<span class="src">Sahih al-Bukhari, no. 5640, daripada ‘Aisyah</span></blockquote></div>
+<p>Besarnya pahala sabar itu akan jelas di akhirat nanti.</p>
+<div class="q"><div class="ar s">يَوَدُّ أَهْلُ الْعَافِيَةِ يَوْمَ الْقِيَامَةِ حِينَ يُعْطَى أَهْلُ الْبَلاَءِ الثَّوَابَ لَوْ أَنَّ جُلُودَهُمْ كَانَتْ قُرِضَتْ فِي الدُّنْيَا بِالْمَقَارِيضِ</div><blockquote>“Pada hari kiamat, ketika orang yang diuji diberikan pahala, orang yang hidup selesa berharap alangkah baiknya kalau kulit mereka digunting-gunting di dunia dulu.”<span class="src">Riwayat at-Tirmidzi, no. 2402, daripada Jabir. Gharib menurut at-Tirmidzi, dinilai hasan dalam terbitan Darussalam</span></blockquote></div>
+<p>Ini bukan suruh kita cari sakit. Kita tetap minta ‘afiyah. Tapi kalau ujian datang, ketahuilah ia tak sia-sia.</p>
+<p>Ada satu kisah tentang isteri Fath al-Mausili. Dia tersadung sampai kukunya tercabut, tapi dia ketawa. Orang tanya, tak sakit ke? Dia jawab:</p>
+<div class="q"><div class="ar s">إِنَّ لَذَّةَ ثَوَابِهِ أَزَالَتْ عَنْ قَلْبِي مَرَارَةَ وَجَعِهِ</div><blockquote>“Manisnya pahala telah menghilangkan dari hatiku pahitnya rasa sakit.”<span class="src">Ad-Dinawari, al-Mujalasah; Ibn al-Jauzi, Sifat as-Safwah</span></blockquote></div>
+<p>Kita mungkin belum sampai tahap tu. Tak apa. Mula dengan tahan lidah daripada marah kepada Rabb kita.</p>
+<p>Jadi lain kali diuji, cuba tukar soalan. Daripada “Kenapa aku?”, kepada “Ya Rabb, Engkau nak aku balik kepada-Mu, kan?”</p>
+<hr>
+<h2>Sekarang, bawa Ar-Rabb dalam hidup kau</h2>
+<p>As-Sa‘di sebut, mungkin sebab tarbiyah khusus inilah kebanyakan doa para nabi guna nama “Rabb”. Semua yang kita hajatkan ada dalam jagaan-Nya.</p>
+<h3>Masa senang</h3>
+<p>Nabi Yusuf pernah dibuang ke dalam perigi, dijual, dan dipenjara. Akhirnya Allah beri dia kuasa di Mesir, dan keluarganya berkumpul semula. Di puncak gembira itu dia berkata:</p>
+<div class="q"><div class="ar s">رَبِّ قَدْ ءَاتَيْتَنِى مِنَ ٱلْمُلْكِ</div><blockquote>“Wahai Tuhanku, Engkau telah kurniakan kepadaku sebahagian kerajaan.”<span class="src">Surah Yusuf, ayat 101</span></blockquote></div>
+<p>Dapat kerja, lulus exam, anak sihat. Siapa kita ingat dulu? Jangan cari Rabb masa sangkut saja.</p>
+<h3>Masa susah</h3>
+<p>Nabi Zakariya sudah tua. Isterinya mandul. Bertahun-tahun rumah itu tanpa tangisan bayi. Tapi dia tak penat meminta.</p>
+<div class="q"><div class="ar s">رَبِّ لَا تَذَرْنِى فَرْدًا</div><blockquote>“Wahai Tuhanku, jangan biarkan aku keseorangan.”<span class="src">Surah Al-Anbiya’, ayat 89</span></blockquote></div>
+<p>Allah makbulkan, dan lahirlah Yahya. Doa yang lama belum dapat bukan bermakna tak didengar.</p>
+<p>Nabi Nuh pula berdakwah 950 tahun. Kaumnya menolak, malah menuduhnya gila. Dia dah cuba segala cara. Sampai satu tahap, <b>there’s no way out</b>. Tiada jalan lagi.</p>
+<p>Maka ketika tiada jalan keluar itulah, <b>فَدَعَا رَبَّهُ</b>, dia berdoa kepada Rabbnya.</p>
+<div class="q"><div class="ar s">فَدَعَا رَبَّهُۥٓ أَنِّى مَغْلُوبٌ فَٱنتَصِرْ</div><blockquote>“Lalu dia berdoa kepada Tuhannya, “Sesungguhnya aku telah dikalahkan, maka tolonglah aku.””<span class="src">Surah Al-Qamar, ayat 10</span></blockquote></div>
+<p>Tengok apa yang dia adukan. Keadaan dirinya. “Aku dah dikalahkan. Aku tak boleh buat apa dah.” Dia tak berselindung. Macam budak kecil yang jatuh, terus cari mak dia dan tunjuk, “Sini sakit.”</p>
+<p>Lepas doa tu, Allah bukakan pintu langit dengan air yang mencurah, dan Nuh diselamatkan.</p>
+<p>Pengajarannya, apa saja dalam hidup kita, <b>mengadulah kepada Allah</b>. Itu juga yang Nabi Ya‘qub buat ketika sedih kehilangan anaknya:</p>
+<div class="q"><div class="ar s">إِنَّمَآ أَشْكُواْ بَثِّى وَحُزْنِىٓ إِلَى ٱللَّهِ</div><blockquote>“Sesungguhnya hanya kepada Allah aku mengadukan kesusahan dan kesedihanku.”<span class="src">Surah Yusuf, ayat 86</span></blockquote></div>
+<p>Kita masih boleh minta nasihat kawan atau jumpa doktor. Itu usaha. Tapi tempat hati bergantung, tempat kita merayu dan berdoa, hanya Allah.</p>
+<p>Nabi Musa pula, selepas perjalanan jauh ke Madyan dan menolong orang memberi minum ternakan, berteduh keletihan lalu mengadu:</p>
+<div class="q"><div class="ar s">رَبِّ إِنِّى لِمَآ أَنزَلْتَ إِلَىَّ مِنْ خَيْرٍ فَقِيرٌ</div><blockquote>“Wahai Tuhanku, sesungguhnya aku sangat memerlukan apa jua kebaikan yang Engkau turunkan kepadaku.”<span class="src">Surah Al-Qasas, ayat 24</span></blockquote></div>
+<p>Dia tak senaraikan permintaan. Dia cuma mengaku, “Aku perlukan Engkau.” Itu adab seorang hamba.</p>
+<h3>Bila rasa ditinggalkan</h3>
+<p>Nabi ﷺ pernah sakit, lalu tak bangun solat malam dua tiga malam. Seorang perempuan datang mengejek, katanya “syaitan” baginda dah tinggalkan baginda. Lalu Allah turunkan (Sahih al-Bukhari, no. 4950, daripada Jundub):</p>
+<div class="q"><div class="ar s">مَا وَدَّعَكَ رَبُّكَ وَمَا قَلَىٰ</div><blockquote>“Tuhanmu tidak meninggalkanmu dan tidak membencimu.”<span class="src">Surah Ad-Duha, ayat 3</span></blockquote></div>
+<p>Bayangkan mesej kita kena “seen” saja, dah rasa sedih. Tapi Rabb kita tak pernah abaikan hamba-Nya. Diam bukan bermakna pergi.</p>
+<h3>Bila jalan nampak tertutup</h3>
+<p>Nabi Musa bawa kaumnya lari daripada Firaun yang zalim. Tiba-tiba mereka sampai di tepi laut. Depan air. Belakang tentera. Kaumnya menjerit:</p>
+<div class="q"><div class="ar s">إِنَّا لَمُدْرَكُونَ</div><blockquote>“Kita pasti akan tertangkap!”<span class="src">Surah Asy-Syu‘ara’, ayat 61</span></blockquote></div>
+<p>Ikut kira-kira manusia, memang habis. Tapi Musa jawab:</p>
+<div class="q"><div class="ar s">قَالَ كَلَّآ ۖ إِنَّ مَعِىَ رَبِّى سَيَهْدِينِ</div><blockquote>“Sekali-kali tidak! Sesungguhnya Tuhanku bersamaku, Dia akan menunjukkan jalan kepadaku.”<span class="src">Surah Asy-Syu‘ara’, ayat 62</span></blockquote></div>
+<p>Ibn Kathir jelaskan, Allah yang suruh Musa lalu di situ, dan Allah tak mungkiri janji. Lepas tu Allah suruh dia pukul laut dengan tongkat, dan laut pun terbelah.</p>
+<p>Musa belum nampak jalan masa dia cakap “Dia akan tunjukkan”. Macam naik kereta dengan ayah masa kecil. Kita tak tahu jalan, tapi boleh tidur lena sebab percaya pemandunya. Kalau kau sedang buntu, buat apa yang Allah suruh dulu. Jalan tu urusan Dia.</p>
+<h3>Walaupun dosa kita banyak</h3>
+<div class="q"><div class="ar s">كَتَبَ رَبُّكُمْ عَلَىٰ نَفْسِهِ ٱلرَّحْمَةَ</div><blockquote>“Tuhan kamu telah menetapkan rahmat atas diri-Nya.”<span class="src">Surah Al-An‘am, ayat 54</span></blockquote></div>
+<p>Nabi ﷺ ceritakan tentang seorang hamba yang berdosa, lalu berkata, “Wahai Tuhanku, aku telah berdosa, ampunkanlah.” Allah berfirman:</p>
+<div class="q"><div class="ar s">أَعَلِمَ عَبْدِي أَنَّ لَهُ رَبًّا يَغْفِرُ الذَّنْبَ وَيَأْخُذُ بِهِ؟ غَفَرْتُ لِعَبْدِي</div><blockquote>“Hamba-Ku tahu dia ada Tuhan yang mengampunkan dosa dan menghukum kerananya? Aku ampunkan hamba-Ku.”<span class="src">Sahih al-Bukhari, no. 7507, daripada Abu Hurairah</span></blockquote></div>
+<p>Dalam hadis tu, dia jatuh lagi, dan dia balik lagi. Ini bukan lesen untuk buat dosa. Ini harapan untuk orang yang betul-betul menyesal. Baju kotor kita basuh, bukan buang. Kotor lagi, basuh lagi.</p>
+<hr>
+<h2>Refleksi diri</h2>
+<div class="ref">Bila ada masalah, siapa aku cari dulu? Telefon, kawan, atau Rabb aku?</div>
+<h2>Amalan</h2>
+<p>Nabi ﷺ ajar Fatimah baca doa ni pagi dan petang:</p>
+<div class="q"><div class="ar s">يَا حَيُّ يَا قَيُّومُ بِرَحْمَتِكَ أَسْتَغِيثُ، أَصْلِحْ لِي شَأْنِي كُلَّهُ، وَلَا تَكِلْنِي إِلَى نَفْسِي طَرْفَةَ عَيْنٍ</div><blockquote>“Wahai Yang Maha Hidup, Yang Maha Mengurus segala sesuatu, dengan rahmat-Mu aku memohon pertolongan. Baikilah semua urusanku, dan jangan serahkan aku kepada diriku walau sekelip mata.”<span class="src">An-Nasa’i, as-Sunan al-Kubra, no. 10405, daripada Anas bin Malik. Hasan menurut al-Albani</span></blockquote></div>
+<p>“Hayy”, Dia hidup dan tak pernah tidur. “Qayyum”, Dia urus semuanya. “Semua urusanku” tu termasuk kerja, rumah, hati. “Jangan serahkan aku kepada diriku” tu pengakuan bahawa kita tak mampu sendiri. Macam anak kecil pegang tangan ayah masa lintas jalan. Jangan lepaskan, walau sekejap.</p>
+<h2>Rujukan</h2>
+<p>Tafsir al-Baidawi, as-Sa‘di dan Ibn Kathir; Sahih al-Bukhari; Sunan at-Tirmidzi; as-Sunan al-Kubra; ad-Durar as-Saniyyah; Ustadh Hisham Abu Yusuf, <i>Names of Allah, Lesson 1</i>.</p>
+`},
+{id:"ar-rahman",cat:"Asmaul Husna",title:"Ar-Rahman",ref:"Asmaul Husna",
+ ar:"الرَّحْمَٰنُ",terjemah:"Maha Pengasih",
+ tadabbur:"Kasih sayang Allah meliputi seluruh makhluk, tanpa mengira beriman atau tidak, di dunia ini.",
+ ibrah:"Jika Allah begitu pengasih, kita juga perlu berlemah-lembut dengan sesama manusia.",
+ refleksi:"Kepada siapa aku boleh tunjukkan kasih sayang hari ini?"},
+{id:"zikir-tasbih",cat:"Zikir",title:"Tasbih Harian",ref:"Zikir & Doa",counter:100,
+ ar:"سُبْحَانَ اللَّهِ وَبِحَمْدِهِ",terjemah:"Maha Suci Allah dan segala puji bagi-Nya."},
+{id:"kids-semut",cat:"Kids",title:"Semut Kecil Yang Bersyukur",ref:"Cerita untuk kanak-kanak",
+ tadabbur:"Pada suatu hari, seekor semut kecil menjumpai sebutir gula. Dia tidak mengeluh kerana kecil. Dia berkata, Alhamdulillah, rezeki daripada Allah. Lalu dia berkongsi dengan kawan-kawannya.",
+ ibrah:"Bersyukur dan berkongsi itu indah.",
+ refleksi:"Apa tiga perkara yang kamu syukuri hari ini?"}
+];
+const CATS=["Semua","Tadabbur","Asmaul Husna","Zikir","Kids"];
+let cat="Semua",q="";
+const app=document.getElementById("app");
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function store(k,v){try{if(v===undefined)return localStorage.getItem("studio-"+k);localStorage.setItem("studio-"+k,v)}catch(e){return null}}
+const back=(h,t)=>`<p><a class="back" href="#${h}">← ${t}</a></p>`;
+function titleOf(id){const n=NOTES.find(x=>x.id==id);if(n)return n.title;for(const x of SURAHS){const p=x.parts.find(y=>y.id==id);if(p)return "Surah "+x.name+": "+p.title}}
+const nc=n=>`<a class="card" href="#${n.id}"><small>${n.cat}</small><h3>${esc(n.title)}</h3><p>${esc(n.terjemah||n.ref)}</p></a>`;
+function home(){
+ const last=store("last"),first=SURAHS[0].parts[0].id,t=titleOf(last);
+ app.innerHTML=`<div class="hero"><h1 style="text-align:left">Koleksi ilmu Nota Nur</h1><p>Baca, renung dan amalkan.</p><a href="#${t?last:first}">${t?"Sambung baca: "+esc(t):"Mula membaca"}</a>
+<svg viewBox="0 0 400 110" aria-hidden="true"><circle cx="315" cy="38" r="20" fill="#f3e7b3"/><circle cx="324" cy="32" r="18" fill="#164b53"/><path d="M0 110V85Q90 40 180 82T400 70V110Z" fill="#147b80"/><path d="M0 110V100Q120 70 230 98T400 92V110Z" fill="#65d9d4"/></svg></div><input id="s" placeholder="Cari nota..." value="${esc(q)}"><div id="list"></div>`;
+ document.getElementById("s").oninput=e=>{q=e.target.value;list()};list();
+}
+function list(){
+ const t=q.toLowerCase(),has=x=>x.toLowerCase().includes(t);
+ const sec=(h,c)=>c?`<h2>${h}</h2>${c}`:"",by=f=>NOTES.filter(n=>f(n.cat)&&has(n.title+n.ref+(n.terjemah||"")+(n.tadabbur||""))).map(nc).join("");
+ const tad=SURAHS.filter(s=>has(s.name)).map(s=>`<a class="card" href="#surah-${s.id}"><small>Surah ${s.no}</small><h3>Surah ${s.name}</h3><p>${s.ayat} ayat</p></a>`).join("")+by(c=>c=="Tadabbur");
+ document.getElementById("list").innerHTML=sec("Tadabbur",tad)+sec("Pembelajaran",by(c=>c=="Asmaul Husna"))+sec("Zikir",by(c=>c=="Zikir"))+sec("Kids",by(c=>c=="Kids"))||"<p>Tiada nota dijumpai.</p>";
+}
+function surah(s){
+ app.innerHTML=back("","Semua nota")+`<small>Tadabbur Al-Quran · Surah ${s.no}</small><h1 style="text-align:left;font-size:1.7rem">Surah ${s.name}</h1>`+s.parts.map((p,i)=>`<a class="card" href="#${p.id}"><small>Bahagian ${i+1}</small><h3>${esc(p.title)}</h3></a>`).join("");
+ window.scrollTo(0,0);
+}
+function part(s,p){
+ app.innerHTML=back("surah-"+s.id,"Surah "+s.name)+`<small>Surah ${s.name} · ${esc(p.sub||"")}</small><h1 style="text-align:left;font-size:1.7rem">${esc(p.title)}</h1>`+p.html;
+ window.scrollTo(0,0);
+}
+function sec(h,t){return t?`<h2>${h}</h2><p>${esc(t)}</p>`:""}
+function note(n){
+ let h=back("","Semua nota")+`<small>${n.cat} · ${esc(n.ref)}</small><h1 style="text-align:left;font-size:1.7rem">${esc(n.title)}</h1>`;
+ if(n.ar)h+=`<div class="ar">${n.ar}</div>`;
+ if(n.terjemah)h+=`<blockquote>${esc(n.terjemah)}</blockquote>`;
+ if(n.counter)h+=`<div class="cnt"><button class="big" id="c">0</button><p>/ ${n.counter}</p><button class="btn" id="r">Set semula</button></div>`;
+ h+=sec("Tadabbur",n.tadabbur)+sec("Ibrah",n.ibrah);
+ if(n.refleksi)h+=`<h2>Refleksi diri</h2><div class="ref">${esc(n.refleksi)}</div>`;
+ app.innerHTML=h+(n.html||"");
+ if(n.counter){const k="cnt-"+n.id;let v=parseInt(store(k)||"0",10)||0;const b=document.getElementById("c");b.textContent=v;
+  b.onclick=()=>{v++;b.textContent=v;store(k,v)};document.getElementById("r").onclick=()=>{v=0;b.textContent=0;store(k,0)}}
+ window.scrollTo(0,0);
+}
+function route(){
+ const id=location.hash.slice(1);
+ const s=SURAHS.find(x=>"surah-"+x.id==id);if(s)return surah(s);
+ for(const x of SURAHS){const p=x.parts.find(y=>y.id==id);if(p)return part(x,p)}
+ const n=NOTES.find(x=>x.id==id);n?note(n):home();
+}
+const S="Al-Fatihah,Al-Baqarah,Ali 'Imran,An-Nisa',Al-Ma'idah,Al-An'am,Al-A'raf,Al-Anfal,At-Taubah,Yunus,Hud,Yusuf,Ar-Ra'd,Ibrahim,Al-Hijr,An-Nahl,Al-Isra',Al-Kahf,Maryam,Taha,Al-Anbiya',Al-Hajj,Al-Mu'minun,An-Nur,Al-Furqan,Asy-Syu'ara',An-Naml,Al-Qasas,Al-'Ankabut,Ar-Rum,Luqman,As-Sajdah,Al-Ahzab,Saba',Fatir,Yasin,As-Saffat,Sad,Az-Zumar,Ghafir,Fussilat,Asy-Syura,Az-Zukhruf,Ad-Dukhan,Al-Jasiyah,Al-Ahqaf,Muhammad,Al-Fath,Al-Hujurat,Qaf,Az-Zariyat,At-Tur,An-Najm,Al-Qamar,Ar-Rahman,Al-Waqi'ah,Al-Hadid,Al-Mujadilah,Al-Hasyr,Al-Mumtahanah,As-Saff,Al-Jumu'ah,Al-Munafiqun,At-Taghabun,At-Talaq,At-Tahrim,Al-Mulk,Al-Qalam,Al-Haqqah,Al-Ma'arij,Nuh,Al-Jinn,Al-Muzzammil,Al-Muddassir,Al-Qiyamah,Al-Insan,Al-Mursalat,An-Naba',An-Nazi'at,'Abasa,At-Takwir,Al-Infitar,Al-Mutaffifin,Al-Insyiqaq,Al-Buruj,At-Tariq,Al-A'la,Al-Ghasyiyah,Al-Fajr,Al-Balad,Asy-Syams,Al-Lail,Ad-Duha,Asy-Syarh,At-Tin,Al-'Alaq,Al-Qadr,Al-Bayyinah,Az-Zalzalah,Al-'Adiyat,Al-Qari'ah,At-Takasur,Al-'Asr,Al-Humazah,Al-Fil,Quraisy,Al-Ma'un,Al-Kausar,Al-Kafirun,An-Nasr,Al-Masad,Al-Ikhlas,Al-Falaq,An-Nas".split(",");
+const $=i=>document.getElementById(i),root=document.documentElement,v={fs:1,afs:1};
+function panel(id){["L","R"].forEach(x=>$(x).classList.toggle("open",x===id));$("shade").hidden=!id}
+function drawer(){const t=$("q").value.toLowerCase();$("list114").innerHTML=S.map((n,i)=>{if(!n.toLowerCase().includes(t))return "";const s=SURAHS.find(x=>x.no===i+1);return s?`<a href="#surah-${s.id}">${i+1}. ${n}<small>ada nota</small></a>`:`<span>${i+1}. ${n}</span>`}).join("")}
+function set(k,x){if(k=="t")root.dataset.theme=x;else if(k=="font")root.style.setProperty("--font",x);else root.style.setProperty("--"+k,v[k]=x);store(k,x)}
+["fs","afs"].forEach(k=>{const x=+store(k);if(x){v[k]=x;root.style.setProperty("--"+k,x)}});
+if(store("t"))set("t",store("t"));if(store("font"))set("font",store("font"));
+$("q").oninput=drawer;$("bl").onclick=()=>panel("L");$("br").onclick=()=>panel("R");$("shade").onclick=()=>panel();
+addEventListener("keydown",e=>{if(e.key==="Escape")panel()});
+addEventListener("click",e=>{if(e.target.closest("aside a"))return panel();const b=e.target.closest("button");if(!b)return;const d=b.dataset;
+ if(d.s){const[k,x]=d.s.split(",");set(k,Math.round(Math.min(1.4,Math.max(.8,v[k]+ +x))*10)/10)}else if(d.f)set("font",d.f);else if(d.t)set("t",d.t)});
+drawer();
+addEventListener("hashchange",()=>{const id=location.hash.slice(1);if(titleOf(id))store("last",id);panel()});
+if(titleOf(location.hash.slice(1)))store("last",location.hash.slice(1));
+window.addEventListener("hashchange",route);route();
+</script>
+</body>
+</html>
