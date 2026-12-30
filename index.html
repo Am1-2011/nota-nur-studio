@@ -2,125 +2,173 @@
 <html lang="ms">
 <head>
 <meta charset="utf-8">
-<title>Nota Nur Studio</title>
-<link href="https://fonts.googleapis.com/css2?family=Amiri&family=Amiri+Quran&family=Scheherazade+New&family=Noto+Naskh+Arabic&display=swap" rel="stylesheet">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nota Nur Studio</title>
+<meta name="description" content="Koleksi nota tadabbur Al-Quran, Asmaul Husna dan zikir untuk dibaca, direnung dan diamalkan.">
+<meta name="theme-color" content="#153b42">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Nota Nur Studio">
+<meta property="og:description" content="Koleksi nota tadabbur Al-Quran, Asmaul Husna dan zikir untuk dibaca, direnung dan diamalkan.">
+<meta property="og:url" content="https://am1-2011.github.io/nota-nur-studio/">
+<meta property="og:locale" content="ms_MY">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23153b42'/%3E%3Cpath d='M9 23V9l14 14V9' fill='none' stroke='%2365d9d4' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<script>try{var t=localStorage.getItem("studio-v2-t");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri&family=Amiri+Quran&family=Scheherazade+New&family=Noto+Naskh+Arabic&display=swap" rel="stylesheet">
 <style>
- :root{--bg:#f4f8f8;--card:#fff;--ink:#203539;--mute:#5a7276;--em:#147b80;--gold:#147b80;--line:#d5e2e2;--head:#153b42;--hero:#164b53;--fs:1;--afs:1;--font:system-ui,sans-serif;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
- @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0c2126;--card:#132f36;--ink:#e3f1f1;--mute:#9bbcbf;--em:#65d9d4;--gold:#65d9d4;--line:#25484f;color-scheme:dark}}
- :root[data-theme="dark"]{--bg:#0c2126;--card:#132f36;--ink:#e3f1f1;--mute:#9bbcbf;--em:#65d9d4;--gold:#65d9d4;--line:#25484f;color-scheme:dark}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
+:root{--bg:#f4f8f8;--card:#fff;--ink:#203539;--mute:#5a7276;--em:#147b80;--line:#d5e2e2;--head:#153b42;--hero:#164b53;--warm:#8a5f10;--mark:#fbe7b5;--fs:1;--afs:1;--font:system-ui,sans-serif;--afont:'Amiri';color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121c20;--card:#1b2a30;--ink:#e3f1f1;--mute:#9bbcbf;--em:#76c7c3;--line:#2e444b;--head:#20373d;--hero:#254a50;--warm:#e3c27a;--mark:#5b4a1c;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#121c20;--card:#1b2a30;--ink:#e3f1f1;--mute:#9bbcbf;--em:#76c7c3;--line:#2e444b;--head:#20373d;--hero:#254a50;--warm:#e3c27a;--mark:#5b4a1c;color-scheme:dark}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 var(--font)}
-.w{max-width:760px;margin:0 auto;padding:20px 18px 60px}
-header{text-align:center;padding:28px 0 12px;border-bottom:1px solid var(--line)}
-h1{font-size:2rem;margin:0;color:var(--em);letter-spacing:.5px}
-h1 span{color:var(--gold)}
-.sub{color:var(--mute);margin:4px 0 0;font-style:italic}
-input{width:100%;padding:12px 14px;margin:18px 0 10px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:inherit}
-.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
-.tabs button,.btn{border:1px solid var(--em);background:transparent;color:var(--em);padding:6px 14px;border-radius:999px;font:inherit;font-size:.9rem;cursor:pointer}
-.tabs button.on,.btn{background:var(--em);color:var(--bg)}
-.card{display:block;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:10px;padding:14px 16px;margin-bottom:12px;color:inherit;text-decoration:none}
-.card small{color:var(--gold);text-transform:uppercase;letter-spacing:1px;font-size:.72rem}
-.card h3{margin:2px 0;color:var(--em)}
-.card p{margin:0;color:var(--mute);font-size:.95rem}
-.ar{font-family:'Amiri','Scheherazade New','Traditional Arabic',serif;font-size:1.9rem;line-height:2.2;text-align:center;direction:rtl;color:var(--em);margin:18px 0}
-blockquote{margin:0 0 18px;padding:10px 16px;border-left:3px solid var(--gold);color:var(--mute);font-style:italic}
-h2{font-size:1.05rem;color:var(--gold);margin:26px 0 6px;text-transform:uppercase;letter-spacing:1px}
-.words{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.words div{background:var(--card);border:1px solid var(--line);border-radius:10px;text-align:center;padding:8px}
-.words b{display:block;font-size:1.5rem;direction:rtl;color:var(--em)}
-.cnt{text-align:center;margin:20px 0}
-.cnt button.big{width:150px;height:150px;border-radius:50%;border:4px solid var(--gold);background:var(--card);color:var(--em);font:700 2.4rem Georgia,serif;cursor:pointer}
-.ref{background:var(--card);border:1px dashed var(--gold);border-radius:10px;padding:12px 16px}
-a.back{color:var(--em);cursor:pointer;text-decoration:none}
-.t{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px 14px 52px;margin:0 0 12px;position:relative}
-.t i{position:absolute;left:14px;top:14px;width:26px;height:26px;border-radius:50%;background:var(--em);color:var(--bg);font:700 .8rem/26px system-ui,sans-serif;text-align:center;font-style:normal}
-.t p{margin:0 0 8px}.t p:last-child{margin:0}.t b{color:var(--em)}.t ul{margin:6px 0 0;padding-left:20px}
-.q{margin:22px 0 6px}.q .ar.s{font-size:1.45rem}.src{display:block;margin-top:6px;font:.8rem/1.5 system-ui,sans-serif;font-style:normal;color:var(--gold)}
-.hook{font-size:1.15rem;border-left:4px solid var(--gold);padding:4px 14px;margin:0 0 22px}
-.ar.s{font-size:1.25rem;line-height:2}
-.nota{font:.85rem/1.6 system-ui,sans-serif;color:var(--mute)}
-footer{text-align:center;color:var(--mute);font-size:.85rem;margin-top:40px}
-header.top{background:var(--head);color:#fff;display:flex;justify-content:space-between;align-items:center;padding:12px 14px;border:0}
-header.top button{background:none;color:#fff;border:1px solid #ffffff55;border-radius:30px;padding:7px 14px;font:inherit;cursor:pointer}
-header.top a{color:#fff;text-decoration:none;font-weight:700}
-#app{font-size:calc(1rem*var(--fs))}
-.ar{font-size:calc(1.9rem*var(--afs))}.ar.s{font-size:calc(1.3rem*var(--afs))}.q .ar.s{font-size:calc(1.45rem*var(--afs))}
-h1,h2,h3{line-height:1.3}
-.hero{background:var(--hero);color:#fff;border-radius:22px;padding:24px 22px 0;overflow:hidden}.hero h1{color:#fff}.hero p{color:#d7eeee}.hero svg{display:block;width:100%;height:auto;margin-top:12px}
-.hero a{display:inline-block;background:#65d9d4;color:#12343a;border-radius:30px;padding:9px 18px;text-decoration:none;font-weight:700}
-aside{position:fixed;top:0;bottom:0;width:min(300px,85vw);background:var(--card);padding:calc(16px + env(safe-area-inset-top,0px)) 16px calc(16px + env(safe-area-inset-bottom,0px));overflow-y:auto;z-index:3;transition:transform .25s;visibility:hidden}
-#L{left:0;transform:translateX(-105%)}#R{right:0;transform:translateX(105%)}aside.open{transform:none;visibility:visible}
-#shade{position:fixed;inset:0;background:#0006;z-index:2}[hidden]{display:none!important}
-aside button{font:inherit;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:30px;padding:8px 15px;cursor:pointer}
-#list114 a,#list114 span{display:block;padding:10px 4px;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none}
-#list114 span{color:var(--mute)}#list114 small{float:right;color:var(--em)}
+[hidden]{display:none!important}
+html{scroll-padding-top:84px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 var(--font);padding-bottom:env(safe-area-inset-bottom,0px)}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:var(--em)}
+:focus-visible{outline:3px solid var(--em);outline-offset:2px}
+h1:focus{outline:none}
+h1,h2,h3{line-height:1.3;text-wrap:balance}
+.skip{position:absolute;left:-999px;top:0;z-index:9;background:var(--card);padding:10px 16px}.skip:focus{left:8px;top:8px}
 
-/* v2: layout penuh */
-:root{--afont:'Amiri';--warm:#9a6b14}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121c20;--card:#1b2a30;--head:#20373d;--hero:#254a50;--em:#76c7c3;--gold:#76c7c3;--line:#2e444b;--warm:#e3c27a}}
-:root[data-theme="dark"]{--bg:#121c20;--card:#1b2a30;--head:#20373d;--hero:#254a50;--em:#76c7c3;--gold:#76c7c3;--line:#2e444b;--warm:#e3c27a}
-.ar,.words b{font-family:var(--afont),'Amiri',serif}.q .ar,.ayah .ar{color:var(--warm)}
-header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:2;justify-content:flex-start;gap:14px;padding:12px 20px}
-header.top a{letter-spacing:1px;margin-right:auto}
-header.top button{display:flex;align-items:center;gap:7px}
-.w{max-width:1120px;padding:24px 24px 60px}.w.read{max-width:860px}
-.hero{padding:clamp(26px,5vw,64px);border-radius:24px}.hero h1{font-size:clamp(2.2rem,5vw,3.6rem);margin:6px 0 10px;text-align:left}
-.hero .eye{color:#9fe0dc;letter-spacing:3px;font-size:.8rem;margin:0}.hero p{max-width:560px}
-.three,.notes{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}.three{margin-top:18px}
-.three .card,.notes .card{border-left-width:1px;border-left-color:var(--line);border-radius:18px;padding:20px;margin:0}
-.three .card h3{color:var(--ink)}.three .go{display:inline-block;margin-top:14px;border:1px solid var(--line);border-radius:30px;padding:8px 18px}
+/* bar atas */
+header.top{position:sticky;top:0;z-index:2;background:var(--head);color:#fff;display:flex;align-items:center;gap:14px;padding:calc(12px + env(safe-area-inset-top,0px)) 20px 12px}
+header.top a{color:#fff;text-decoration:none;font-weight:700;letter-spacing:1px;margin-right:auto;white-space:nowrap}
+header.top button{display:flex;align-items:center;gap:7px;background:none;color:#fff;border:1px solid #ffffff55;border-radius:30px;padding:7px 14px;white-space:nowrap}
+header.top :focus-visible{outline-color:#9fe0dc}
+#bar{position:absolute;left:0;bottom:0;height:3px;width:100%;background:#65d9d4;transform:scaleX(0);transform-origin:left}
+
+/* susun atur */
+.w{max-width:1120px;margin:0 auto;padding:24px 24px 60px}.w.read{max-width:860px}
+#app{font-size:calc(1rem*var(--fs));min-height:60vh}
+footer{text-align:center;color:var(--mute);font-size:.85rem;margin-top:40px}
+.hero{background:var(--hero);color:#fff;border-radius:24px;padding:clamp(26px,5vw,64px)}
+.hero h1{color:#fff;font-size:clamp(2.2rem,5vw,3.6rem);margin:6px 0 10px}
+.hero p{color:#d7eeee;max-width:560px}.hero .eye{color:#9fe0dc;letter-spacing:3px;font-size:.8rem;margin:0}
+.three,.notes{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr))}.three{margin-top:18px;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr))}
+.card{display:block;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px;color:inherit;text-decoration:none}
+.card:hover{border-color:var(--em)}
+.card small,.kick{color:var(--em);font-size:.8rem}
+.card h3{margin:2px 0;color:var(--em)}.card p{margin:0;color:var(--mute);font-size:.95rem}
+.three .card{display:flex;flex-direction:column;align-items:flex-start}.three .card h3{color:var(--ink)}
+.go{margin-top:auto;border:1px solid var(--line);border-radius:30px;padding:8px 18px}.three .card p{margin-bottom:14px}
 .three .card:first-child .go{background:var(--em);border-color:var(--em);color:var(--bg);font-weight:700}
-.notes .card:hover,.three .card:hover{border-color:var(--em)}
+.stack{display:grid;gap:12px}
+mark{background:var(--mark);color:inherit;border-radius:3px}
+h2{font-size:1.05rem;color:var(--em);margin:30px 0 6px;text-transform:uppercase;letter-spacing:1px}
 h2.big{text-transform:none;letter-spacing:0;color:var(--ink);font-size:1.4rem;margin-top:34px}
-#L.open,#R.open{transform:none}
-#L{width:min(330px,90vw);border-right:1px solid var(--line);z-index:4}
-.seg{display:flex;gap:4px;background:var(--bg);border-radius:30px;padding:4px;margin-bottom:12px}
-aside .seg button{flex:1;border:0;background:none;padding:7px 4px}aside .seg button.on{background:var(--em);color:var(--bg);font-weight:700}
-.cols{display:grid;grid-template-columns:1fr 92px;gap:10px}.cols input{margin:0 0 8px;padding:10px}
-#L .item{display:block;width:100%;text-align:left;border:0;border-radius:10px;background:none;padding:10px;color:var(--ink);text-decoration:none}
-#L .item.on,#L .item:hover{background:var(--bg);font-weight:700}
+input,textarea{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+input::placeholder,textarea::placeholder{color:var(--mute);opacity:1}
+.search{margin:14px 0 12px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.tabs button,.btn{border:1px solid var(--em);background:transparent;color:var(--em);padding:6px 14px;border-radius:999px;font-size:.9rem}
+.tabs button.on{background:var(--em);color:var(--bg)}
+.empty{color:var(--mute);grid-column:1/-1}
+
+/* halaman nota */
+.back{text-decoration:none}
+.title{color:var(--em);font-size:1.8em;margin:2px 0 4px}
+.meta{color:var(--mute);font-size:.9em;margin:0}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 20px}
+.btn[aria-pressed=true]{background:var(--em);color:var(--bg)}
+.isi{border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:0 0 22px;padding:10px 0}
+.isi summary{cursor:pointer;color:var(--em);font-weight:600}
+.isi ol{margin:8px 0 4px;padding-left:24px}.isi button{border:0;background:none;padding:4px 0;text-align:left;color:var(--ink)}.isi button:hover{color:var(--em);text-decoration:underline}
+.resume{display:block;width:100%;text-align:left;margin:0 0 20px;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:10px 16px;color:var(--em)}
+.ar{font-family:var(--afont),'Amiri','Scheherazade New','Traditional Arabic',serif;font-size:calc(1.9rem*var(--afs));line-height:2.2;text-align:center;direction:rtl;color:var(--em);margin:18px 0}
+.ar.s{font-size:calc(1.45rem*var(--afs));line-height:2.1;color:var(--warm)}
+.ari{font-family:var(--afont),'Amiri','Scheherazade New','Traditional Arabic',serif;font-size:1.2em;line-height:1.5;unicode-bidi:isolate}
+blockquote{margin:0 0 18px;padding:10px 16px;border-left:3px solid var(--em);color:var(--mute);font-style:italic}
+.q{margin:22px 0 6px}
+.src{display:block;margin-top:6px;font-size:.82em;line-height:1.5;font-style:normal;color:var(--em)}
+.cp{border:0;background:none;color:var(--mute);font-size:.8em;font-style:normal;padding:6px 0;text-decoration:underline;text-underline-offset:3px}.cp:hover{color:var(--em)}
+.hook{font-size:1.15em;border-left:4px solid var(--em);padding:4px 14px;margin:0 0 22px}
+.ref{background:var(--card);border:1px dashed var(--em);border-radius:10px;padding:12px 16px}
+.ref+.hook{margin-top:22px}
+.fakta{display:grid;grid-template-columns:auto 1fr;gap:4px 18px;margin:10px 0 18px}.fakta dt{color:var(--mute)}.fakta dd{margin:0}
+.jom{background:var(--hero);color:#fff;border-radius:18px;padding:18px 22px;margin:34px 0 0}.jom h2{color:#9fe0dc;margin:0 0 4px}.jom p{margin:0}
+.cat label{display:block;font-weight:600;margin:14px 0 6px}.cat textarea{min-height:110px;resize:vertical;line-height:1.6}.cat small{color:var(--mute)}
+.nota{font-size:.88em;color:var(--mute)}
+hr{border:0;border-top:1px solid var(--line);margin:34px 0}
+.pn{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:34px}.pn .card{padding:14px 18px}.pn .n{text-align:right;grid-column:2}
+.cnt{text-align:center;margin:20px 0}
+.cnt .big{width:190px;height:190px;border-radius:50%;border:0;padding:10px;background:conic-gradient(var(--em) calc(var(--p,0)*1%),var(--line) 0);touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.cnt .big span{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;background:var(--card);color:var(--em);font:700 3rem var(--font);font-variant-numeric:tabular-nums}
+.cnt .big:active span{background:var(--bg)}
+
+.btn:disabled{opacity:.7;cursor:progress}
+/* kertas PDF: sentiasa cerah dan saiz tetap, ikut A4 */
+.kertas{--bg:#f4f8f8;--card:#fff;--ink:#203539;--mute:#5a7276;--em:#147b80;--line:#d5e2e2;--hero:#164b53;--warm:#8a5f10;--fs:1;--afs:1;position:absolute;left:-9999px;top:0;width:794px;color:var(--ink);font:15px/1.65 var(--font)}
+.muka{width:794px;height:1123px;padding:64px 64px 0;background:#fff;overflow:hidden}.muka>div{display:flow-root}.muka>div>:first-child{margin-top:0}.muka .title{margin-bottom:18px}.muka .hook,.muka .ref{background:#fff}
+
+/* 114 surah */
+.s114{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(265px,100%),1fr));list-style:none;margin:0;padding:0}
+.s114 li>*{display:grid;grid-template-columns:30px 1fr auto;gap:8px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:10px 14px;height:100%;text-decoration:none;color:var(--mute)}
+.s114 a{background:var(--card);border-color:var(--em);color:var(--ink)}.s114 b{font-variant-numeric:tabular-nums;color:var(--em)}
+.s114 small{display:block;color:var(--mute);line-height:1.4}.s114 a small{color:var(--em)}.s114 .ari{font-size:1.35em}
+
+/* panel tepi */
+aside{position:fixed;top:0;bottom:0;background:var(--card);padding:calc(16px + env(safe-area-inset-top,0px)) 16px calc(16px + env(safe-area-inset-bottom,0px));overflow-y:auto;overscroll-behavior:contain;transition:transform .25s,visibility .25s;visibility:hidden}
+aside.open{transform:none!important;visibility:visible}
+#L{left:0;width:min(340px,90vw);border-right:1px solid var(--line);z-index:4;transform:translateX(-105%)}
+#R{right:0;width:min(360px,94vw);z-index:5;transform:translateX(105%)}
+#shade{position:fixed;inset:0;background:#0006;z-index:3}
+aside button{background:var(--card);border:1px solid var(--line);border-radius:30px;padding:8px 15px}
 .x{float:right}
-#R{width:min(360px,94vw);z-index:5}
-.pv{border:1px solid var(--line);border-radius:14px;padding:12px;margin:8px 0 16px;min-height:96px}
-.pv .ar{margin:0;color:var(--warm)}
+.seg{display:flex;gap:4px;background:var(--bg);border-radius:30px;padding:4px;margin-bottom:12px;clear:both}
+aside .seg button{flex:1;border:0;background:none;padding:7px 4px}aside .seg button.on{background:var(--em);color:var(--bg);font-weight:700}
+.cols{display:grid;grid-template-columns:1fr 124px;gap:10px}.cols input{margin:0 0 8px;padding:10px}
+#L .item{display:block;width:100%;text-align:left;border:0;border-radius:10px;background:none;padding:10px;color:var(--ink);text-decoration:none}
+#L .item.on,#L .item:hover{background:var(--bg)}#L .item.on{font-weight:700}#L .item small{color:var(--mute)}
+#R h2{margin:6px 0 14px}
+.pv{border:1px solid var(--line);border-radius:14px;padding:12px;margin:8px 0 16px;min-height:96px}.pv .ar{margin:0;color:var(--warm)}
+#pvr{font-size:calc(1rem*var(--fs))}
 .line{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:14px 0}
-aside select{font:inherit;padding:8px;border-radius:10px;background:var(--bg);color:var(--ink);border:1px solid var(--line);max-width:200px}
+.line b{display:inline-block;min-width:1.4em;text-align:center}
+aside select{padding:8px;border-radius:10px;background:var(--bg);border:1px solid var(--line);max-width:200px}
 .foot{display:flex;justify-content:space-between;margin-top:28px;border-top:1px solid var(--line);padding-top:16px}
-aside .foot .done{background:var(--em);color:var(--bg);border-color:var(--em);font-weight:700}
-@media(min-width:900px){#L{top:calc(62px + env(safe-area-inset-top,0px))}body.side .w,body.side footer{margin-left:330px;margin-right:auto}body.side #shade.l{display:none!important}}
+aside .done{background:var(--em);color:var(--bg);border-color:var(--em);font-weight:700}
+#toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);background:var(--ink);color:var(--bg);border-radius:30px;padding:10px 20px;opacity:0;transition:.2s;pointer-events:none;z-index:9;max-width:90vw;width:max-content}#toast.on{opacity:1;transform:translate(-50%,0)}
+
+@media(min-width:900px){#L{top:var(--hh,67px);padding-top:16px}body.side .w{margin-left:max(340px,calc((100vw - 780px)/2))}}
+@media(max-width:560px){.w{padding:16px 16px 48px}header.top{gap:10px;padding-left:14px;padding-right:14px}header.top button{padding:7px 11px}header.top a{letter-spacing:.3px;font-size:.95rem}.hero{padding:26px 22px}}
+@media(max-width:370px){header.top button span{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media print{header.top,aside,#shade,#toast,.acts,.isi,.resume,.cp,.pn,.cat,.back,footer{display:none!important}body{background:#fff;color:#000}.w,.w.read{max-width:none;margin:0!important;padding:0}.q,.ref{break-inside:avoid}.jom{background:none;color:#000;border:1px solid #999}.jom h2{color:#000}}
 </style>
 </head>
 <body>
-<header class="top"><button id="bl" aria-label="Senarai surah">☰ Surah</button><a href="#">NOTA NUR STUDIO</a><button id="br"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M19.1 4.9 17 7M7 17l-2.1 2.1"/><circle cx="12" cy="12" r="7"/></svg>Setting</button></header>
+<a class="skip" href="#app" onclick="event.preventDefault();var a=document.getElementById('app');a.tabIndex=-1;a.focus()">Terus ke kandungan</a>
+<header class="top"><button id="bl" aria-label="Senarai surah dan nota" aria-expanded="false" aria-controls="L">☰ <span>Surah</span></button><a href="#">NOTA NUR STUDIO</a><button id="br" aria-label="Setting" aria-expanded="false" aria-controls="R"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M19.1 4.9 17 7M7 17l-2.1 2.1"/><circle cx="12" cy="12" r="7"/></svg><span>Setting</span></button><div id="bar" aria-hidden="true"></div></header>
 <div class="w">
 <main id="app"></main>
+<noscript><p>Website ini perlukan JavaScript. Hidupkan JavaScript dalam browser untuk membaca nota.</p></noscript>
 <footer>Semak semula ayat dan rujukan dengan guru atau sumber muktabar sebelum berkongsi.</footer>
 </div>
 <div id="shade" hidden></div>
-<aside id="L" aria-label="Navigasi nota"><button class="x" data-close aria-label="Tutup">✕</button><div style="clear:both"></div>
-<div class="seg"><button data-tab="surah" class="on">Surah</button><button data-tab="ilmu">Pembelajaran</button></div>
-<div id="tsurah" class="cols"><div><input id="qs" placeholder="Cari surah"><div id="ls"></div></div><div><input id="qa" placeholder="Ayat" inputmode="numeric"><div id="la"></div></div></div>
-<div id="tilmu" hidden></div></aside>
+<div id="toast" role="status"></div>
+<aside id="L" aria-label="Navigasi nota"><button class="x" data-close aria-label="Tutup">✕</button><div style="clear:both;height:12px"></div>
+<div class="seg"><button data-tab="surah" class="on" aria-pressed="true">Surah</button><button data-tab="ilmu" aria-pressed="false">Pembelajaran</button><button data-tab="aku" aria-pressed="false">Nota Aku</button></div>
+<div id="tsurah" class="cols"><div><input id="qs" aria-label="Cari surah" placeholder="Cari surah"><div id="ls"></div></div><div><input id="qa" aria-label="Cari ayat" placeholder="Ayat" inputmode="numeric"><div id="la"></div></div></div>
+<div id="tilmu" hidden></div><div id="taku" hidden></div></aside>
 <aside id="R" aria-label="Setting"><button class="x" data-close aria-label="Tutup">✕</button><h2>Setting</h2>
-<div class="seg"><button data-tab="arab" class="on">Arab</button><button data-tab="rumi">Rumi</button><button data-tab="papar">Paparan</button></div>
-<div id="tarab"><div class="pv"><p class="ar">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p></div>
-<div class="line">Jenis font<select id="afont"><option value="Amiri">Amiri</option><option value="'Amiri Quran'">Amiri Quran</option><option value="'Scheherazade New'">Scheherazade</option><option value="'Noto Naskh Arabic'">Noto Naskh</option></select></div>
-<div class="line">Saiz font<span><button data-s="afs,-1">−</button> <b id="nafs"></b> <button data-s="afs,1">+</button></span></div></div>
+<div class="seg"><button data-tab="arab" class="on" aria-pressed="true">Arab</button><button data-tab="rumi" aria-pressed="false">Rumi</button><button data-tab="papar" aria-pressed="false">Paparan</button></div>
+<div id="tarab"><div class="pv"><p class="ar s" lang="ar" dir="rtl">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p></div>
+<div class="line"><label for="afont">Jenis font</label><select id="afont"><option value="Amiri">Amiri</option><option value="'Amiri Quran'">Amiri Quran</option><option value="'Scheherazade New'">Scheherazade</option><option value="'Noto Naskh Arabic'">Noto Naskh</option></select></div>
+<div class="line">Saiz font<span><button data-s="afs,-1" aria-label="Kecilkan tulisan Arab">−</button> <b id="nafs" aria-live="polite"></b> <button data-s="afs,1" aria-label="Besarkan tulisan Arab">+</button></span></div></div>
 <div id="trumi" hidden><div class="pv" id="pvr">Segala puji bagi Allah, Tuhan sekalian alam.</div>
-<div class="line">Jenis font<select id="font"><option value="system-ui,sans-serif">Moden</option><option value="Georgia,serif">Buku</option><option value="Verdana,sans-serif">Jelas</option></select></div>
-<div class="line">Saiz font<span><button data-s="fs,-1">−</button> <b id="nfs"></b> <button data-s="fs,1">+</button></span></div></div>
-<div id="tpapar" hidden><div class="line">Tema<span><button data-t="light">Cerah</button> <button data-t="dark">Gelap</button></span></div></div>
+<div class="line"><label for="font">Jenis font</label><select id="font"><option value="system-ui,sans-serif">Moden</option><option value="Georgia,serif">Buku</option><option value="Verdana,sans-serif">Jelas</option></select></div>
+<div class="line">Saiz font<span><button data-s="fs,-1" aria-label="Kecilkan tulisan Rumi">−</button> <b id="nfs" aria-live="polite"></b> <button data-s="fs,1" aria-label="Besarkan tulisan Rumi">+</button></span></div></div>
+<div id="tpapar" hidden><div class="seg" role="group" aria-label="Tema"><button data-t="">Ikut peranti</button><button data-t="light">Cerah</button><button data-t="dark">Gelap</button></div></div>
 <div class="foot"><button id="reset">Reset</button><button class="done" data-close>Selesai</button></div></aside>
 <script>
 /* ===== TADABBUR: SURAH > BAHAGIAN > BAHAGIAN NOTA =====
-   Tambah bahagian baru dalam "parts" surah. Setiap "sections" ada tajuk (h), ayat Arab (ar),
-   terjemah, dan perenggan (t). "id" guna huruf kecil, nombor dan sempang sahaja. */
+   Tambah bahagian baru dalam "parts" surah. Setiap bahagian: id (huruf kecil, nombor, sempang),
+   title ("Ayat 2" atau "Ayat 2-3" supaya keluar dalam panel ayat), rumusan (kotak di atas),
+   jom (ajakan di bawah) dan html (isi nota). */
 const SURAHS=[
 {id:"al-kahf",name:"Al-Kahf",no:18,ayat:110,parts:[
- {id:"al-kahf-muqaddimah-1",title:"Muqaddimah & Ayat 1",sub:"Nikmat Terbesar · 1 Disember 2026",html:`<p class="hook">Cuba tanya diri sendiri sekejap. Apa nikmat paling besar yang Allah pernah bagi pada aku? Surah ini bermula dengan jawapan yang mungkin tak pernah kita jangka.</p>
+ {id:"al-kahf-muqaddimah-1",title:"Muqaddimah & Ayat 1",sub:"Nikmat Terbesar · 1 Disember 2026",rumusan:"Surah Al-Kahf mengajar kita menghadapi fitnah agama, harta, ilmu dan kuasa. Allah dipuji kerana menurunkan Al-Quran yang lurus. Nikmat terbesar ini bukan sekadar untuk dibaca, tetapi untuk difahami dan dijadikan panduan hidup.",jom:"Luangkan masa minggu ini untuk memahami satu ayat Al-Quran dan amalkan satu pengajarannya.",html:`<p class="hook">Cuba tanya diri sendiri sekejap. Apa nikmat paling besar yang Allah pernah bagi pada aku? Surah ini bermula dengan jawapan yang mungkin tak pernah kita jangka.</p>
 <h2>Pengenalan Surah</h2>
 <p>Sebelum masuk ke ayat pertama, aku nak ajak kita bayangkan satu suasana. Surah Al-Kahf ialah surah Makkiyyah. Ia turun ketika Nabi ﷺ dan para sahabat sedang ditekan dan diseksa.</p>
 <p>Ahli tafsir menyebut surah ini turun ketika mereka diboikot. Ekonomi mereka disekat, pergaulan mereka diputuskan. Mereka dikepung di Syi‘ib Abi Talib selama tiga tahun, bermula Muharram tahun ketujuh kenabian hingga Muharram tahun kesepuluh.</p>
@@ -156,7 +204,7 @@ const SURAHS=[
 <p>Ada lima surah yang bermula dengan Alhamdulillah. Perhatikan apa yang disebut selepasnya.</p>
 <div class="q"><div class="ar s">الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ</div><blockquote>“Segala puji bagi Allah, Tuhan sekalian alam.”<span class="src">Surah Al-Fatihah, ayat 2</span></blockquote></div>
 <div class="q"><div class="ar s">الْحَمْدُ لِلَّهِ الَّذِي خَلَقَ السَّمَاوَاتِ وَالْأَرْضَ</div><blockquote>“Segala puji bagi Allah yang menciptakan langit dan bumi.”<span class="src">Surah Al-An‘am, ayat 1</span></blockquote></div>
-<p>Begitu juga Surah Saba’ (ayat 1) dan Surah Fatir (ayat 1), semuanya memuji Allah kerana penciptaan langit dan bumi. Tapi Al-Kahf lain. Ia memuji Allah kerana Dia menurunkan Al-Quran. Bayangkan begini: langit dan bumi ialah sekolah, dan Al-Quran ialah silabusnya. Kalau kita hidup di bumi dengan silabus Al-Quran, kita menjadi hamba yang bertakwa. Kalau tidak, kita jadi seperti binatang ternakan, malah lebih sesat. Mana lebih mahal, sekolah atau silabus? Tapi tanpa sekolah, kita pun tak boleh belajar. Nikmat terbesar selepas manusia dicipta ialah Al-Quran.</p>
+<p>Begitu juga Surah Fatir (ayat 1), memuji Allah yang mencipta langit dan bumi. Surah Saba’ (ayat 1) pula memuji Allah yang memiliki segala yang ada di langit dan di bumi. Tapi Al-Kahf lain. Ia memuji Allah kerana Dia menurunkan Al-Quran. Bayangkan begini: langit dan bumi ialah sekolah, dan Al-Quran ialah silabusnya. Kalau kita hidup di bumi dengan silabus Al-Quran, kita menjadi hamba yang bertakwa. Kalau tidak, kita jadi seperti binatang ternakan, malah lebih sesat. Mana lebih mahal, sekolah atau silabus? Tapi tanpa sekolah, kita pun tak boleh belajar. Nikmat terbesar selepas manusia dicipta ialah Al-Quran.</p>
 <p>Sekarang perhatikan perkataan <b>عَبْدِهِ</b>, “hamba-Nya”. Allah tidak kata “rasul-Nya” atau menyebut nama Muhammad. Allah pilih perkataan hamba, bukan jamak “hamba-hamba”. Kenapa? Kerana pangkat tertinggi di sisi Allah ialah menjadi hamba yang sebenar. Daripada bangun pagi hingga tidur malam, semuanya mengikut arahan Tuan. Hanya hamba sebenar yang menjadikan Al-Quran panduan hidup. Kalau kita ambil separuh dan tinggalkan separuh, kita bukan hamba Allah, kita hamba nafsu.</p>
 <div class="q"><div class="ar s">أَفَتُؤْمِنُونَ بِبَعْضِ الْكِتَابِ وَتَكْفُرُونَ بِبَعْضٍ</div><blockquote>“Adakah kamu beriman dengan sebahagian Kitab, dan kufur dengan sebahagian yang lain?”<span class="src">Surah Al-Baqarah, ayat 85</span></blockquote></div>
 <p>Sekarang, berapa nilai nikmat ini? Dengar bagaimana Nabi ﷺ memujuk hati ahli Suffah, sahabat-sahabat yang miskin dan tinggal di masjid Nabi.</p>
@@ -167,15 +215,96 @@ const SURAHS=[
 <p>Kemudian Allah menyebut sifat pertama Al-Quran: <b>وَلَمْ يَجْعَل لَّهُ عِوَجًا</b>. Tidak bengkok, tidak menyimpang dari kebenaran, tidak ada percanggahan. Buku sains ada silapnya, buku geografi pun begitu. Tapi Al-Quran, selepas kita faham, tidak ada bengkoknya.</p>
 <div class="q"><div class="ar s">أَفَلَا يَتَدَبَّرُونَ الْقُرْآنَ ۚ وَلَوْ كَانَ مِنْ عِندِ غَيْرِ اللَّهِ لَوَجَدُوا فِيهِ اخْتِلَافًا كَثِيرًا</div><blockquote>“Tidakkah mereka mentadabbur Al-Quran? Kalau ia bukan daripada sisi Allah, nescaya mereka akan dapati padanya banyak percanggahan.”<span class="src">Surah An-Nisa’, ayat 82</span></blockquote></div>
 <p>Maka jangan pilih surah tertentu sahaja. Kalau kita hanya membaca Al-Kahf dan Yasin kerana nafsu, kita sebenarnya bukan membaca kerana Allah. Seluruh Al-Quran ialah syifa’, rahmat dan peringatan. Baca semuanya.</p>
-<p>Satu perkara lagi. Di hujung ayat 1 ada tanda <b>ۜ</b>, saktah, iaitu berhenti sekejap tanpa menarik nafas. Jangan disambung terus ke perkataan seterusnya, kerana maknanya akan berubah. Perkataan itu ialah <b>قَيِّمًا</b>, yang menegaskan bahawa Al-Quran lurus. Ia juga membawa makna penentu, iaitu apabila kita berselisih, Al-Quran yang memutuskan.</p>
+<p>Satu perkara lagi. Di hujung ayat 1 ada tanda <b class="ari" lang="ar" dir="rtl">◌ۜ</b>, saktah, iaitu berhenti sekejap tanpa menarik nafas. Jangan disambung terus ke perkataan seterusnya, kerana maknanya akan berubah. Perkataan itu ialah <b>قَيِّمًا</b>, yang menegaskan bahawa Al-Quran lurus. Ia juga membawa makna penentu, iaitu apabila kita berselisih, Al-Quran yang memutuskan.</p>
 <div class="q"><div class="ar s">وَأَنزَلْنَا إِلَيْكَ الْكِتَابَ بِالْحَقِّ مُصَدِّقًا لِّمَا بَيْنَ يَدَيْهِ مِنَ الْكِتَابِ وَمُهَيْمِنًا عَلَيْهِ</div><blockquote>“Dan Kami turunkan kepadamu Kitab dengan benar, membenarkan Kitab-kitab sebelumnya dan menjadi penguasa terhadapnya.”<span class="src">Surah Al-Ma’idah, ayat 48</span></blockquote></div>
 <p>Al-Quran itu <b>muhaimin</b>, penguasa dan subjek utama. Tapi lihat realiti kita. Al-Quran selalunya menjadi subjek sampingan, dan hanya di maahad tahfiz. Sedangkan di zaman Nabi ﷺ, Al-Quran sahaja siang dan malam, dan itulah yang menjadikan mereka umat yang terbaik.</p>
 <h2>Refleksi diri</h2>
 <div class="ref">Kalau aku sendiri kata Al-Quran nikmat terbesar, bilakah kali terakhir aku beri masa terbaik aku untuknya, bukan sisa masa? Satu ayat yang aku faham minggu ini, apa dia? Dan siapa yang akan aku ajak bersama?</div>
 <h2>Rujukan</h2>
-<p class="nota">Sahih Muslim 809 · <a href="https://sunnah.com/muslim:809">sunnah.com/muslim:809</a><br>Sahih Muslim 803 · <a href="https://sunnah.com/muslim:803">sunnah.com/muslim:803</a><br>Sahih Muslim 223 · <a href="https://sunnah.com/muslim:223">sunnah.com/muslim:223</a><br>Hadis Jumaat · <a href="https://dorar.net/hadith/sharh/146478">dorar.net</a><br>Kuliah Surah Al-Kahf oleh Ustaz Abdul Muin Abdul Rahman.</p>
+<p class="nota">Sahih Muslim 809 · <a href="https://sunnah.com/muslim:809">sunnah.com/muslim:809</a><br>Sahih Muslim 803 · <a href="https://sunnah.com/muslim:803">sunnah.com/muslim:803</a><br>Sahih Muslim 223 · <a href="https://sunnah.com/muslim:223">sunnah.com/muslim:223</a><br>Hadis Jumaat · <a href="https://dorar.net/hadith/sharh/146478">dorar.net</a><br>Kuliah Surah Al-Kahf oleh Ustaz Abd Muien Abd Rahman.</p>
+`},
+ {id:"al-kahf-13",title:"Ayat 13: Pemuda Yang Beriman",rumusan:"Allah mengisahkan pemuda yang beriman kepada Tuhan mereka, lalu Allah menambah petunjuk kepada mereka. Usia muda bukan penghalang untuk menjaga iman.",jom:"Pilih satu amalan yang boleh membantu kita menjaga iman dan istiqamah minggu ini.",html:`<div class="q"><div class="ar s">نَحْنُ نَقُصُّ عَلَيْكَ نَبَأَهُم بِالْحَقِّ ۚ إِنَّهُمْ فِتْيَةٌ آمَنُوا بِرَبِّهِمْ وَزِدْنَاهُمْ هُدًى</div><blockquote>“Kami ceritakan kepadamu kisah mereka dengan benar. Sesungguhnya mereka ialah pemuda-pemuda yang beriman kepada Tuhan mereka, dan Kami tambahkan kepada mereka petunjuk.”<span class="src">Surah Al-Kahf, ayat 13</span></blockquote></div>
+<h2>Ibrah</h2>
+<p>Allah menyebut keimanan para pemuda ini. Usia muda bukan penghalang untuk kita menjaga iman dan mencari petunjuk.</p>
+<h2>Rujukan</h2>
+<p class="nota">Al-Quran, Surah Al-Kahf, ayat 13.</p>
 `}
-]}
+ ]},
+{id:"al-ankabut",name:"Al-‘Ankabut",no:29,ayat:69,parts:[
+ {id:"al-ankabut-8",title:"Ayat 8: Taat Pada Allah, Tetap Berbuat Baik",rumusan:"Kita diperintahkan berbuat baik kepada ibu bapa, tetapi tidak boleh taat dalam perkara yang Allah larang. Teguh pada Allah, tetap beradab dengan mereka.",jom:"Cari satu peluang hari ini untuk berbakti kepada mak ayah dengan cara yang baik.",html:`<h2>Bila mak ayah menjadi ujian iman</h2>
+<div class="q"><div class="ar s">الٓمٓ ﴿١﴾ أَحَسِبَ النَّاسُ أَن يُتْرَكُوا أَن يَقُولُوا آمَنَّا وَهُمْ لَا يُفْتَنُونَ ﴿٢﴾ وَلَقَدْ فَتَنَّا الَّذِينَ مِن قَبْلِهِمْ ۖ فَلَيَعْلَمَنَّ اللَّهُ الَّذِينَ صَدَقُوا وَلَيَعْلَمَنَّ الْكَاذِبِينَ ﴿٣﴾</div><blockquote>“Alif Lam Mim. Adakah manusia menyangka bahawa mereka akan dibiarkan berkata: Kami beriman, sedangkan mereka tidak diuji? Dan sungguh Kami telah menguji orang sebelum mereka, supaya nyata siapa yang benar dan siapa yang berdusta.”<span class="src">Surah Al-‘Ankabut, ayat 1–3</span></blockquote></div>
+<p>Sebelum kita masuk ke ayat 8, cuba ingat semula bagaimana surah ini bermula. Allah bercakap tentang ujian keimanan. Kita kata kita beriman, tapi adakah kita menyangka kita akan dibiarkan begitu sahaja tanpa diuji?</p>
+<p>Jadi, kenapa dalam surah yang bermula dengan ujian iman ini, Allah sebut pula tentang mak ayah? Cuba fikir. Kadang-kadang kita sangka ujian iman datang daripada orang yang jauh. Rupanya, antara ujian yang paling dekat dengan kita ialah cara kita melayan ibu bapa sendiri.</p>
+<h2>Wasiat yang mesti dijaga</h2>
+<div class="q"><div class="ar s">وَوَصَّيْنَا الْإِنسَانَ بِوَالِدَيْهِ حُسْنًا</div><blockquote>“Dan Kami wasiatkan kepada manusia agar berbuat baik kepada kedua ibu bapanya.”<span class="src">Surah Al-‘Ankabut, ayat 8</span></blockquote></div>
+<p>Perhatikan perkataan وَوَصَّيْنَا, ‘Kami wasiatkan’. Kenapa Allah gunakan bahasa wasiat? Wasiat itu mengingatkan kita kepada satu amanah yang perlu dijaga. Berbuat baik kepada mak ayah bukan sesuatu yang kita buat hanya bila kita rasa nak buat. Ia tanggungjawab yang Allah letakkan atas bahu kita.</p>
+<h2>Bila mereka mendesak</h2>
+<div class="q"><div class="ar s">وَإِن جَاهَدَاكَ لِتُشْرِكَ بِي مَا لَيْسَ لَكَ بِهِ عِلْمٌ فَلَا تُطِعْهُمَا</div><blockquote>“Jika kedua-duanya bersungguh-sungguh mendesakmu untuk mempersekutukan Aku dengan sesuatu yang engkau tidak mempunyai pengetahuan tentangnya, maka janganlah taati mereka.”<span class="src">Surah Al-‘Ankabut, ayat 8</span></blockquote></div>
+<p>Ambil pula perkataan جَاهَدَاكَ, ‘kedua-duanya bersungguh-sungguh mendesakmu’. Bayangkan, bukan sekadar mak ayah menyuruh sekali lalu. Mereka benar-benar mahu kita ikut. Di sinilah beratnya ujian itu. Kita sayang mereka, tetapi kita juga tahu hak Allah mesti didahulukan. Bila arahan mereka membawa kita kepada syirik, Allah ajar kita supaya tidak taat.</p>
+<h2>Tak taat bukan bererti boleh berlaku kasar</h2>
+<div class="q"><div class="ar s">وَصَاحِبْهُمَا فِي الدُّنْيَا مَعْرُوفًا</div><blockquote>“Dan bergaullah dengan kedua-duanya di dunia dengan cara yang baik.”<span class="src">Surah Luqman, ayat 15</span></blockquote></div>
+<p>Di sini kita kena tengok pula Surah Luqman. Walaupun ibu bapa mengajak kepada syirik, Allah tetap menyuruh kita bergaul dengan mereka secara baik. Perhatikan dua perkara ini berjalan serentak. Kita tak ikut arahan yang salah, tetapi kita juga tak jadikan kesalahan mereka sebagai alasan untuk kita meninggikan suara atau melupakan jasa mereka.</p>
+<h2>Bila Sa‘ad diuji oleh ibunya</h2>
+<div class="q"><div class="ar s">زَعَمْتَ أَنَّ اللَّهَ وَصَّاكَ بِوَالِدَيْكَ وَأَنَا أُمُّكَ وَأَنَا آمُرُكَ بِهَذَا</div><blockquote>“Engkau mengatakan Allah mewasiatkan kepadamu agar berbuat baik kepada ibu bapamu. Aku ini ibumu, dan aku menyuruhmu melakukan perkara ini.”<span class="src">Sahih Muslim, no. 1748, daripada Sa‘d bin Abi Waqqas رضي الله عنه</span></blockquote></div>
+<p>Ingat kisah Sa‘ad bin Abi Waqqas رضي الله عنه. Apabila beliau memeluk Islam, ibunya mendesaknya supaya meninggalkan agama itu. Ibunya enggan makan dan minum, malah mengingatkan Sa‘ad tentang perintah Allah supaya berbuat baik kepada ibu bapa.</p>
+<p>Bayangkan betapa beratnya keadaan Sa‘ad. Kalau dia menurut, dia meninggalkan agamanya. Kalau dia menolak, dia berdepan dengan desakan ibunya sendiri. Sa‘ad tetap teguh dengan imannya. Kisah ini mengajar kita bahawa kasih kepada ibu bapa tidak mengatasi ketaatan kepada Allah.</p>
+<h2>Bagaimana kita menjawab mereka?</h2>
+<div class="q"><div class="ar s">فَلَا تَقُل لَّهُمَا أُفٍّ وَلَا تَنْهَرْهُمَا وَقُل لَّهُمَا قَوْلًا كَرِيمًا</div><blockquote>“Janganlah engkau mengatakan ‘ah’ kepada kedua-duanya, jangan mengherdik mereka, dan ucapkanlah kepada mereka perkataan yang mulia.”<span class="src">Surah Al-Isra’, ayat 23</span></blockquote></div>
+<p>Kalau begitu, bagaimana pula kita nak menolak dengan baik? Allah ajar kita menjaga perkataan. Kadang-kadang kita tak sebut pun ‘ah’, tetapi nada suara dan cara kita menjawab sudah cukup untuk membuat mak ayah terasa. Bila kita tak boleh ikut sesuatu arahan, tetaplah bercakap dengan hormat.</p>
+<h2>Kepada Allah kita kembali</h2>
+<div class="q"><div class="ar s">إِلَيَّ مَرْجِعُكُمْ فَأُنَبِّئُكُم بِمَا كُنتُمْ تَعْمَلُونَ</div><blockquote>“Kepada-Ku tempat kembali kamu, lalu Aku akan memberitahu kamu apa yang telah kamu kerjakan.”<span class="src">Surah Al-‘Ankabut, ayat 8</span></blockquote></div>
+<p>Di hujung ayat, Allah ingatkan kita tentang tempat kembali. Bukan sahaja bagaimana kita menjaga iman, bahkan bagaimana kita melayan mak ayah juga akan dipersoalkan. Dunia ini medan ujian iman. Teguhlah pada Allah, dan dalam masa yang sama teruslah berbuat baik kepada mereka.</p>
+<h2>Refleksi diri</h2>
+<div class="ref">Bila mak ayah menyuruh aku melakukan perkara yang salah, bolehkah aku menolak dengan sopan tanpa meninggikan suara? Dan dalam perkara yang baik, adakah aku bersegera berbakti kepada mereka?</div>
+<h2>Rujukan</h2>
+<p class="nota">Surah Al-‘Ankabut, ayat 1–3 dan 8; Surah Luqman, ayat 15; Surah Al-Isra’, ayat 23–24; Tafsir Ibn Kathir, Al-‘Ankabut ayat 8–9.<br>Sahih Muslim 1748 · <a href="https://sunnah.com/muslim:1748c">sunnah.com/muslim:1748c</a></p>
+`},
+ {id:"al-ankabut-9",title:"Ayat 9: Bersama Golongan Orang Soleh",rumusan:"Iman dan amal soleh membawa harapan untuk dihimpunkan bersama orang soleh. Kejayaan akhirat lebih besar daripada kedudukan dunia.",jom:"Amalkan satu kebaikan dengan ikhlas dan berdoa agar dihimpunkan bersama orang soleh.",html:`<h2>Janji yang indah</h2>
+<div class="q"><div class="ar s">وَالَّذِينَ آمَنُوا وَعَمِلُوا الصَّالِحَاتِ لَنُدْخِلَنَّهُمْ فِي الصَّالِحِينَ</div><blockquote>“Dan orang-orang yang beriman serta mengerjakan amal soleh, pasti Kami akan masukkan mereka dalam kalangan orang soleh.”<span class="src">Surah Al-‘Ankabut, ayat 9</span></blockquote></div>
+<p>Dalam ayat 7, Allah menjanjikan keampunan dan balasan yang lebih baik kepada orang yang beriman dan beramal soleh. Sekarang, dalam ayat 9, Allah sebut pula bahawa mereka akan dimasukkan dalam kalangan orang soleh. Kenapa bersama orang soleh? Cuba kita lihat siapa yang termasuk dalam kalangan mereka.</p>
+<h2>Iman yang dibuktikan</h2>
+<div class="q"><div class="ar s">آمَنُوا وَعَمِلُوا الصَّالِحَاتِ</div><blockquote>“Mereka beriman dan mengerjakan amal soleh.”<span class="src">Surah Al-‘Ankabut, ayat 9</span></blockquote></div>
+<p>Perhatikan bagaimana iman disebut bersama amal soleh. Iman bukan sekadar apa yang kita dakwa. Ia perlu dibuktikan dengan amalan yang ikhlas kerana Allah dan selari dengan sunnah Rasulullah ﷺ.</p>
+<h2>Siapa orang soleh?</h2>
+<div class="q"><div class="ar s">وَإِنَّهُ فِي الْآخِرَةِ لَمِنَ الصَّالِحِينَ</div><blockquote>“Dan sesungguhnya dia di akhirat termasuk dalam kalangan orang soleh.”<span class="src">Surah Al-Baqarah, ayat 130</span></blockquote></div>
+<p>Allah menyebut Nabi Ibrahim dalam kalangan orang soleh di akhirat. Bayangkan, antara teman yang kita harapkan di akhirat ialah para nabi dan orang yang Allah kurniakan nikmat. Surah An-Nisa’ ayat 69 juga menyebut para nabi, siddiqin, syuhada dan orang soleh sebagai teman yang baik.</p>
+<h2>Doa Nabi Yusuf</h2>
+<div class="q"><div class="ar s">رَبِّ قَدْ آتَيْتَنِي مِنَ الْمُلْكِ وَعَلَّمْتَنِي مِن تَأْوِيلِ الْأَحَادِيثِ ۚ فَاطِرَ السَّمَاوَاتِ وَالْأَرْضِ أَنتَ وَلِيِّي فِي الدُّنْيَا وَالْآخِرَةِ تَوَفَّنِي مُسْلِمًا وَأَلْحِقْنِي بِالصَّالِحِينَ</div><blockquote>“Wahai Tuhanku, Engkau telah mengurniakan kepadaku sebahagian kekuasaan dan mengajarkanku tafsiran mimpi. Pencipta langit dan bumi, Engkaulah pelindungku di dunia dan akhirat. Wafatkanlah aku sebagai seorang Muslim dan himpunkanlah aku bersama orang soleh.”<span class="src">Surah Yusuf, ayat 101</span></blockquote></div>
+<p>Bayangkan Nabi Yusuf ketika Allah mengurniakan baginda kekuasaan. Baginda sudah melalui pelbagai ujian, dan kini berada pada kedudukan yang tinggi. Namun, apa yang baginda minta daripada Allah? Bukan supaya kekuasaan itu kekal, tetapi supaya diwafatkan sebagai seorang Muslim dan dihimpunkan bersama orang soleh.</p>
+<p>Ambil perkataan وَأَلْحِقْنِي بِالصَّالِحِينَ, ‘himpunkanlah aku bersama orang soleh’. Kalau seorang nabi pun memohon demikian, betapa kita lebih memerlukan pertolongan Allah untuk sampai ke sana.</p>
+<h2>Refleksi diri</h2>
+<div class="ref">Apa yang sedang aku kejar hari ini? Adakah aku hanya mahu kedudukan yang baik di dunia, atau aku juga berharap untuk dihimpunkan bersama orang soleh di akhirat? Teruskan beriman dan beramal soleh, dan mohonlah kepada Allah agar Dia menghimpunkan kita bersama mereka.</div>
+<h2>Rujukan</h2>
+<p class="nota">Surah Al-‘Ankabut, ayat 7–9; Surah Al-Baqarah, ayat 130; Surah Yusuf, ayat 101; Surah An-Nisa’, ayat 69; Tafsir Ibn Kathir, Al-‘Ankabut ayat 8–9.</p>
+`}
+ ]},
+{id:"al-hujurat",name:"Al-Hujurat",no:49,ayat:18,parts:[
+ {id:"al-hujurat-muqaddimah",title:"Muqaddimah: Iman dan Adab",rumusan:"Surah Al-Hujurat mendidik kita tentang adab terhadap Allah, Rasul dan sesama manusia. Iman perlu kelihatan dalam akhlak.",html:`<h2>Pengenalan Surah</h2>
+<dl class="fakta"><dt>Nama</dt><dd>Al-Hujurat (الحجرات)</dd><dt>Maksud nama</dt><dd>Bilik-bilik atau kamar-kamar</dd><dt>Nombor surah</dt><dd>49</dd><dt>Bilangan ayat</dt><dd>18</dd><dt>Kategori</dt><dd>Madaniyyah</dd><dt>Juzuk</dt><dd>26</dd></dl>
+<p>Surah Al-Hujurat mendidik kita tentang adab. Bermula dengan adab terhadap Allah dan Rasul-Nya, kemudian adab menerima berita, menjaga persaudaraan, menjaga lidah dan akhirnya memahami hakikat iman.</p>
+<p>Surah ini mengajar kita bahawa iman bukan sekadar apa yang kita ucapkan. Iman juga perlu kelihatan dalam cara kita melayan manusia.</p>
+<h2>Tema utama surah</h2>
+<dl class="fakta"><dt>Ayat 1–5</dt><dd>Adab terhadap Allah dan Rasulullah ﷺ</dd><dt>Ayat 6–8</dt><dd>Menilai berita dan menghargai nikmat iman</dd><dt>Ayat 9–10</dt><dd>Mendamaikan dan menjaga persaudaraan</dd><dt>Ayat 11–13</dt><dd>Menjaga kehormatan sesama manusia</dd><dt>Ayat 14–18</dt><dd>Memahami hakikat iman dan hidayah</dd></dl>
+<h2>Refleksi diri</h2>
+<div class="ref">Adakah semakin banyak ilmu al-Quran yang kita belajar, semakin baik juga adab kita?</div>
+<h2>Rujukan</h2>
+<p class="nota">Tafsir Ibn Kathir, Surah Al-Hujurat.</p>
+`},
+ {id:"al-hujurat-1",title:"Ayat 1: Jangan Mendahului Allah dan Rasul",rumusan:"Orang beriman mendahulukan petunjuk Allah dan Rasul-Nya daripada pandangan serta kehendak sendiri.",jom:"Sebelum berkongsi satu hukum agama hari ini, semak dahulu dalil dan penjelasannya.",html:`<div class="q"><div class="ar s">يَا أَيُّهَا الَّذِينَ آمَنُوا لَا تُقَدِّمُوا بَيْنَ يَدَيِ اللَّهِ وَرَسُولِهِ ۖ وَاتَّقُوا اللَّهَ ۚ إِنَّ اللَّهَ سَمِيعٌ عَلِيمٌ</div><blockquote>“Wahai orang-orang yang beriman! Janganlah kamu mendahului Allah dan Rasul-Nya. Bertakwalah kepada Allah. Sesungguhnya Allah Maha Mendengar lagi Maha Mengetahui.”<span class="src">Surah Al-Hujurat, ayat 1</span></blockquote></div>
+<h2>Jangan mendahului wahyu</h2>
+<div class="q"><div class="ar s">لَا تُقَدِّمُوا بَيْنَ يَدَيِ اللَّهِ وَرَسُولِهِ</div><blockquote>“Janganlah kamu mendahului Allah dan Rasul-Nya.”<span class="src">Surah Al-Hujurat, ayat 1</span></blockquote></div>
+<p>Kita tidak meletakkan pendapat sendiri di hadapan ketetapan Allah dan Rasul-Nya. Apabila datangnya dalil yang sahih dan jelas, tugas kita ialah berusaha memahami dan mentaatinya.</p>
+<p>Ibn Kathir menerangkan bahawa ayat ini melarang seseorang mendahului Allah dan Rasul-Nya dalam menentukan sesuatu perkara.</p>
+<h2>Takwa ketika berkata dan bertindak</h2>
+<div class="q"><div class="ar s">وَاتَّقُوا اللَّهَ</div><blockquote>“Bertakwalah kepada Allah.”<span class="src">Surah Al-Hujurat, ayat 1</span></blockquote></div>
+<p>Sebelum bercakap tentang agama, tanya diri: adakah apa yang aku sampaikan ini benar-benar berdasarkan ilmu?</p>
+<p>Wahyu menjadi panduan, bukan sesuatu yang kita sesuaikan semata-mata dengan kehendak kita.</p>
+<h2>Refleksi diri</h2>
+<div class="ref">Adakah aku mendahulukan dalil atau pendapat sendiri?</div>
+<h2>Rujukan</h2>
+<p class="nota">Tafsir Ibn Kathir, Surah Al-Hujurat ayat 1 · <a href="https://quran.com/49:1/tafsirs/ar-tafsir-ibn-kathir">quran.com</a></p>
+`}
+ ]}
 ];
 /* ===== NOTA LAIN: Asmaul Husna, Zikir, Kids ===== */
 const NOTES=[
@@ -232,7 +361,7 @@ const NOTES=[
 <h2>Rujukan</h2>
 <p>Tafsir as-Sa‘di; Sahih al-Bukhari; Sunan Abi Dawud; Jami‘ at-Tirmidzi; as-Sunan al-Kubra; Ustadh Hisham Abu Yusuf, <i>Names of Allah and His Attributes, Lesson 2</i>.</p>
 `},
-{id:"ar-rabb",cat:"Asmaul Husna",title:"Ar-Rabb",ref:"Asmaul Husna",
+{id:"ar-rabb",cat:"Asmaul Husna",jom:"Jadikan doa kepada Rabb sebagai amalan hari ini.",title:"Ar-Rabb",ref:"Asmaul Husna",
  ar:"الرَّبُّ",terjemah:"Tuhan Yang Memiliki, Menjaga dan Mendidik",
  html:`<div class="ref"><b>Rumusan:</b> Ar-Rabb ialah Tuhan yang memiliki, menjaga dan mendidik kita. Bila kita kenal Dia sebagai Rabb, kita kenal diri kita sebagai hamba. Dan hamba tahu ke mana dia patut pulang.</div>
 <h2>Berapa kali disebut?</h2>
@@ -294,7 +423,7 @@ const NOTES=[
 <p>Allah makbulkan, dan lahirlah Yahya. Doa yang lama belum dapat bukan bermakna tak didengar.</p>
 <p>Nabi Nuh pula berdakwah 950 tahun. Kaumnya menolak, malah menuduhnya gila. Dia dah cuba segala cara. Sampai satu tahap, <b>there’s no way out</b>. Tiada jalan lagi.</p>
 <p>Maka ketika tiada jalan keluar itulah, <b>فَدَعَا رَبَّهُ</b>, dia berdoa kepada Rabbnya.</p>
-<div class="q"><div class="ar s">فَدَعَا رَبَّهُۥٓ أَنِّى مَغْلُوبٌ فَٱنتَصِرْ</div><blockquote>“Lalu dia berdoa kepada Tuhannya, “Sesungguhnya aku telah dikalahkan, maka tolonglah aku.””<span class="src">Surah Al-Qamar, ayat 10</span></blockquote></div>
+<div class="q"><div class="ar s">فَدَعَا رَبَّهُۥٓ أَنِّى مَغْلُوبٌ فَٱنتَصِرْ</div><blockquote>“Lalu dia berdoa kepada Tuhannya, ‘Sesungguhnya aku telah dikalahkan, maka tolonglah aku.’”<span class="src">Surah Al-Qamar, ayat 10</span></blockquote></div>
 <p>Tengok apa yang dia adukan. Keadaan dirinya. “Aku dah dikalahkan. Aku tak boleh buat apa dah.” Dia tak berselindung. Macam budak kecil yang jatuh, terus cari mak dia dan tunjuk, “Sini sakit.”</p>
 <p>Lepas doa tu, Allah bukakan pintu langit dengan air yang mencurah, dan Nuh diselamatkan.</p>
 <p>Pengajarannya, apa saja dalam hidup kita, <b>mengadulah kepada Allah</b>. Itu juga yang Nabi Ya‘qub buat ketika sedih kehilangan anaknya:</p>
@@ -335,93 +464,337 @@ const NOTES=[
  ibrah:"Jika Allah begitu pengasih, kita juga perlu berlemah-lembut dengan sesama manusia.",
  refleksi:"Kepada siapa aku boleh tunjukkan kasih sayang hari ini?"},
 {id:"zikir-tasbih",cat:"Zikir",title:"Tasbih Harian",ref:"Zikir & Doa",counter:100,
- ar:"سُبْحَانَ اللَّهِ وَبِحَمْدِهِ",terjemah:"Maha Suci Allah dan segala puji bagi-Nya."},
+ ar:"سُبْحَانَ اللَّهِ وَبِحَمْدِهِ",terjemah:"Maha Suci Allah dan segala puji bagi-Nya.",
+ html:`<h2>Kelebihannya</h2>
+<div class="q"><div class="ar s">مَنْ قَالَ سُبْحَانَ اللَّهِ وَبِحَمْدِهِ فِي يَوْمٍ مِائَةَ مَرَّةٍ حُطَّتْ خَطَايَاهُ، وَإِنْ كَانَتْ مِثْلَ زَبَدِ الْبَحْرِ</div><blockquote>“Sesiapa yang mengucapkan Subhanallahi wa bihamdih seratus kali dalam sehari, dihapuskan dosa-dosanya walaupun sebanyak buih di lautan.”<span class="src">Sahih al-Bukhari, no. 6405, daripada Abu Hurairah رضي الله عنه</span></blockquote></div>
+<h2>Rujukan</h2>
+<p class="nota">Sahih al-Bukhari 6405 · <a href="https://sunnah.com/bukhari:6405">sunnah.com/bukhari:6405</a></p>`},
 {id:"kids-semut",cat:"Kids",title:"Semut Kecil Yang Bersyukur",ref:"Cerita untuk kanak-kanak",
  tadabbur:"Pada suatu hari, seekor semut kecil menjumpai sebutir gula. Dia tidak mengeluh kerana kecil. Dia berkata, Alhamdulillah, rezeki daripada Allah. Lalu dia berkongsi dengan kawan-kawannya.",
  ibrah:"Bersyukur dan berkongsi itu indah.",
  refleksi:"Apa tiga perkara yang kamu syukuri hari ini?"}
 ];
-const CATS=["Semua","Tadabbur","Asmaul Husna","Zikir","Kids"];
-let cat="Semua",q="";
-const app=document.getElementById("app");
+/* ===== SENARAI 114 SURAH: nombor, nama, nama Arab, bilangan ayat ===== */
+const SENARAI=[[1,"Al-Fatihah","الفاتحة",7],
+[2,"Al-Baqarah","البقرة",286],
+[3,"Ali ‘Imran","آل عمران",200],
+[4,"An-Nisa’","النساء",176],
+[5,"Al-Ma’idah","المائدة",120],
+[6,"Al-An‘am","الأنعام",165],
+[7,"Al-A‘raf","الأعراف",206],
+[8,"Al-Anfal","الأنفال",75],
+[9,"At-Taubah","التوبة",129],
+[10,"Yunus","يونس",109],
+[11,"Hud","هود",123],
+[12,"Yusuf","يوسف",111],
+[13,"Ar-Ra‘d","الرعد",43],
+[14,"Ibrahim","إبراهيم",52],
+[15,"Al-Hijr","الحجر",99],
+[16,"An-Nahl","النحل",128],
+[17,"Al-Isra’","الإسراء",111],
+[18,"Al-Kahf","الكهف",110],
+[19,"Maryam","مريم",98],
+[20,"Taha","طه",135],
+[21,"Al-Anbiya’","الأنبياء",112],
+[22,"Al-Hajj","الحج",78],
+[23,"Al-Mu’minun","المؤمنون",118],
+[24,"An-Nur","النور",64],
+[25,"Al-Furqan","الفرقان",77],
+[26,"Asy-Syu‘ara’","الشعراء",227],
+[27,"An-Naml","النمل",93],
+[28,"Al-Qasas","القصص",88],
+[29,"Al-‘Ankabut","العنكبوت",69],
+[30,"Ar-Rum","الروم",60],
+[31,"Luqman","لقمان",34],
+[32,"As-Sajdah","السجدة",30],
+[33,"Al-Ahzab","الأحزاب",73],
+[34,"Saba’","سبأ",54],
+[35,"Fatir","فاطر",45],
+[36,"Yasin","يس",83],
+[37,"As-Saffat","الصافات",182],
+[38,"Sad","ص",88],
+[39,"Az-Zumar","الزمر",75],
+[40,"Ghafir","غافر",85],
+[41,"Fussilat","فصلت",54],
+[42,"Asy-Syura","الشورى",53],
+[43,"Az-Zukhruf","الزخرف",89],
+[44,"Ad-Dukhan","الدخان",59],
+[45,"Al-Jathiyah","الجاثية",37],
+[46,"Al-Ahqaf","الأحقاف",35],
+[47,"Muhammad","محمد",38],
+[48,"Al-Fath","الفتح",29],
+[49,"Al-Hujurat","الحجرات",18],
+[50,"Qaf","ق",45],
+[51,"Adz-Dzariyat","الذاريات",60],
+[52,"At-Tur","الطور",49],
+[53,"An-Najm","النجم",62],
+[54,"Al-Qamar","القمر",55],
+[55,"Ar-Rahman","الرحمن",78],
+[56,"Al-Waqi‘ah","الواقعة",96],
+[57,"Al-Hadid","الحديد",29],
+[58,"Al-Mujadilah","المجادلة",22],
+[59,"Al-Hasyr","الحشر",24],
+[60,"Al-Mumtahanah","الممتحنة",13],
+[61,"As-Saff","الصف",14],
+[62,"Al-Jumu‘ah","الجمعة",11],
+[63,"Al-Munafiqun","المنافقون",11],
+[64,"At-Taghabun","التغابن",18],
+[65,"At-Talaq","الطلاق",12],
+[66,"At-Tahrim","التحريم",12],
+[67,"Al-Mulk","الملك",30],
+[68,"Al-Qalam","القلم",52],
+[69,"Al-Haqqah","الحاقة",52],
+[70,"Al-Ma‘arij","المعارج",44],
+[71,"Nuh","نوح",28],
+[72,"Al-Jinn","الجن",28],
+[73,"Al-Muzzammil","المزمل",20],
+[74,"Al-Muddaththir","المدثر",56],
+[75,"Al-Qiyamah","القيامة",40],
+[76,"Al-Insan","الإنسان",31],
+[77,"Al-Mursalat","المرسلات",50],
+[78,"An-Naba’","النبأ",40],
+[79,"An-Nazi‘at","النازعات",46],
+[80,"‘Abasa","عبس",42],
+[81,"At-Takwir","التكوير",29],
+[82,"Al-Infitar","الانفطار",19],
+[83,"Al-Mutaffifin","المطففين",36],
+[84,"Al-Insyiqaq","الانشقاق",25],
+[85,"Al-Buruj","البروج",22],
+[86,"At-Tariq","الطارق",17],
+[87,"Al-A‘la","الأعلى",19],
+[88,"Al-Ghasyiyah","الغاشية",26],
+[89,"Al-Fajr","الفجر",30],
+[90,"Al-Balad","البلد",20],
+[91,"Asy-Syams","الشمس",15],
+[92,"Al-Lail","الليل",21],
+[93,"Ad-Duha","الضحى",11],
+[94,"Asy-Syarh","الشرح",8],
+[95,"At-Tin","التين",8],
+[96,"Al-‘Alaq","العلق",19],
+[97,"Al-Qadr","القدر",5],
+[98,"Al-Bayyinah","البينة",8],
+[99,"Az-Zalzalah","الزلزلة",8],
+[100,"Al-‘Adiyat","العاديات",11],
+[101,"Al-Qari‘ah","القارعة",11],
+[102,"At-Takathur","التكاثر",8],
+[103,"Al-‘Asr","العصر",3],
+[104,"Al-Humazah","الهمزة",9],
+[105,"Al-Fil","الفيل",5],
+[106,"Quraisy","قريش",4],
+[107,"Al-Ma‘un","الماعون",7],
+[108,"Al-Kauthar","الكوثر",3],
+[109,"Al-Kafirun","الكافرون",6],
+[110,"An-Nasr","النصر",3],
+[111,"Al-Masad","المسد",5],
+[112,"Al-Ikhlas","الإخلاص",4],
+[113,"Al-Falaq","الفلق",5],
+[114,"An-Nas","الناس",6]];
+
+/* ===== ENJIN WEBSITE (tak perlu ubah untuk tambah nota) ===== */
+const $=i=>document.getElementById(i),root=document.documentElement,W=document.querySelector(".w"),app=$("app");
+const wide=()=>matchMedia("(min-width:900px)").matches;
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-function store(k,v){try{if(v===undefined)return localStorage.getItem("studio-"+k);localStorage.setItem("studio-"+k,v)}catch(e){return null}}
-const back=(h,t)=>`<p><a class="back" href="#${h}">← ${t}</a></p>`;
-function titleOf(id){const n=NOTES.find(x=>x.id==id);if(n)return n.title;for(const x of SURAHS){const p=x.parts.find(y=>y.id==id);if(p)return "Surah "+x.name+": "+p.title}}
-const nc=n=>`<a class="card" href="#${n.id}"><small>${n.cat}</small><h3>${esc(n.title)}</h3><p>${esc(n.terjemah||n.ref)}</p></a>`;
+function store(k,v){try{if(v===undefined)return localStorage.getItem("studio-"+k);if(v===null)localStorage.removeItem("studio-"+k);else localStorage.setItem("studio-"+k,v);return true}catch(e){return null}}
+const norm=s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f\u064b-\u065f\u0670\u0640\u06d6-\u06ed‘’'`]/g,"").replace(/[ٱأإآ]/g,"ا");
+const plain=h=>{const d=new DOMParser().parseFromString(h.replace(/<\/(p|h2|h3|div|blockquote|dd|dt)>|<br>/g," $&"),"text/html");return d.body.textContent.replace(/\s+/g," ").trim()};
+
+/* Semua nota dalam satu senarai, untuk carian, simpanan dan sebelum/seterusnya */
+const ALL=[];
+SURAHS.sort((a,b)=>a.no-b.no).forEach(s=>s.parts.forEach(p=>ALL.push({...p,cat:"Tadabbur",grp:s.id,s,full:"Surah "+s.name+": "+p.title,kick:"Tadabbur"+(p.sub?" · "+p.sub:"")})));
+NOTES.forEach(n=>ALL.push({...n,grp:n.cat,full:n.title,kick:n.cat+(n.ref&&n.ref!=n.cat?" · "+n.ref:"")}));
+ALL.forEach(n=>{n.text=[n.terjemah,n.rumusan,plain(n.html||""),n.tadabbur,n.ibrah,n.refleksi,n.jom].filter(Boolean).join(" ")});
+const find=id=>ALL.find(n=>n.id==id);
+const CATS=["Semua","Tadabbur","Asmaul Husna","Zikir","Kids","Nota Aku"];
+let cat="Semua",q="",homeY=0,cur=null,page="",saved=[];
+try{saved=JSON.parse(store("saved")||"[]")}catch(e){}
+
+function toast(t){const x=$("toast");x.textContent=t;x.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>x.classList.remove("on"),2200)}
+async function copy(t,msg){try{await navigator.clipboard.writeText(t)}catch(e){const a=document.createElement("textarea");a.value=t;a.style.cssText="position:fixed;opacity:0";document.body.append(a);a.select();const ok=document.execCommand("copy");a.remove();if(!ok)return toast("Tak dapat disalin")}toast(msg)}
+
+/* ----- Laman utama ----- */
 function home(){
- const last=store("last"),p=SURAHS[0].parts[0],t=titleOf(last),h=NOTES.find(n=>n.cat=="Asmaul Husna");
+ const last=find(store("last")),p=ALL[0].cat=="Tadabbur"?find("al-kahf-muqaddimah-1")||ALL[0]:ALL[0],a=last||p,n=NOTES[0];
  const c=(u,a,b,g)=>`<a class="card" href="#${u}"><h3>${a}</h3><p>${b}</p><span class="go">${g}</span></a>`;
  app.innerHTML=`<div class="hero"><p class="eye">KOLEKSI ILMU</p><h1>Nota Nur</h1><p>Koleksi nota tadabbur Al-Quran dan perkongsian ilmu untuk dibaca, direnung dan diamalkan.</p></div>
-<div class="three">${c(t?last:p.id,"Sambung Tadabbur",esc(t||"Surah Al-Kahf: "+p.title),"Sambung bacaan")}${c("surah-"+SURAHS[0].id,"Terokai Surah","Pilih surah dan ayat untuk direnungi.","Terokai surah")}${h?c(h.id,"Pembelajaran Terkini",esc(h.title),"Baca nota"):""}</div>
-<h2 class="big">Terokai nota</h2><input id="s" placeholder="Cari tajuk, surah atau kata kunci..." value="${esc(q)}"><div class="tabs">${CATS.map(x=>`<button class="${x==cat?'on':''}" data-c="${x}">${x}</button>`).join("")}</div><div id="list" class="notes"></div>`;
- document.getElementById("s").oninput=e=>{q=e.target.value;list()};
- app.querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>{cat=b.dataset.c;home()});list();
+<div class="three">${c(a.id,last?"Sambung Bacaan":"Mula Tadabbur",esc(a.full),last?"Sambung bacaan":"Mula baca")}${c("surah","Terokai Surah","Pilih surah dan ayat untuk direnungi.","Terokai surah")}${c(n.id,"Pembelajaran Terkini",esc(n.title),"Baca nota")}</div>
+<h2 class="big">Terokai nota</h2><input type="search" class="search" id="s" aria-label="Cari dalam semua nota" placeholder="Cari tajuk atau apa-apa perkataan dalam nota" value="${esc(q)}">
+<div class="tabs" role="group" aria-label="Kategori">${CATS.map(x=>`<button data-c="${x}">${x}</button>`).join("")}</div><div id="list" class="notes" aria-live="polite"></div>`;
+ $("s").oninput=e=>{q=e.target.value;list()};
+ app.querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>{cat=b.dataset.c;list()});list();
+}
+/* Potongan ayat di sekeliling perkataan yang dicari */
+function snip(n,t){
+ const words=n.text.split(" ");let i=-1;const w0=t.split(" ").filter(Boolean);
+ for(let k=0;k<words.length&&i<0;k++)if(norm(words.slice(k,k+w0.length).join(" ")).includes(t))i=k;
+ if(i<0)return "";
+ return (i>6?"… ":"")+esc(words.slice(Math.max(0,i-6),i).join(" "))+" <mark>"+esc(words.slice(i,i+w0.length).join(" "))+"</mark> "+esc(words.slice(i+w0.length,i+w0.length+12).join(" "))+" …";
 }
 function list(){
- const t=q.toLowerCase(),has=x=>x.toLowerCase().includes(t);let h="";
- if(cat=="Semua"||cat=="Tadabbur")h+=SURAHS.filter(x=>has(x.name)).map(x=>`<a class="card" href="#surah-${x.id}"><small>Tadabbur · Surah ${x.no}</small><h3>Surah ${x.name}</h3><p>${x.ayat} ayat</p></a>`).join("");
- h+=NOTES.filter(n=>(cat=="Semua"||n.cat==cat)&&has(n.title+n.ref+(n.terjemah||"")+(n.tadabbur||""))).map(nc).join("");
- document.getElementById("list").innerHTML=h||"<p>Tiada nota dijumpai.</p>";
+ app.querySelectorAll("[data-c]").forEach(b=>{const on=b.dataset.c==cat;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)});
+ const t=norm(q).trim().replace(/\s+/g," "),card=(n,s)=>`<a class="card" href="#${n.id}"><small>${esc(n.s?"Tadabbur":n.cat)}</small><h3>${esc(n.full)}</h3><p>${s}</p></a>`;let h="";
+ const mine=n=>saved.includes(n.id)||store("cat-"+n.id);
+ const pool=ALL.filter(n=>cat=="Semua"||(cat=="Nota Aku"?mine(n):n.cat==cat));
+ if(t)h=pool.map(n=>({n,a:norm(n.full+" "+n.cat).includes(t),b:snip(n,t)})).filter(x=>x.a||x.b).sort((x,y)=>y.a-x.a).map(x=>card(x.n,x.b||esc(x.n.terjemah||x.n.sub||x.n.ref||""))).join("");
+ else if(cat=="Nota Aku")h=pool.map(n=>{const c=store("cat-"+n.id);return card(n,[saved.includes(n.id)?"♥ Favorite":"",c?"Catatan aku: "+esc(c.length>140?c.slice(0,140)+"…":c):""].filter(Boolean).join("<br>"))}).join("");
+ else{if(cat=="Semua"||cat=="Tadabbur")h=SURAHS.map(x=>`<a class="card" href="#surah-${x.id}"><small>Tadabbur · Surah ${x.no}</small><h3>Surah ${x.name}</h3><p>${x.parts.length} nota</p></a>`).join("");
+  h+=pool.filter(n=>!n.s).map(n=>card(n,esc(n.terjemah||n.ref))).join("")}
+ $("list").innerHTML=h||`<p class="empty">${t?"Tiada nota dijumpai. Cuba perkataan lain.":"Belum ada apa-apa di sini. Tekan “♡ Favorite” pada nota yang kau suka, atau tulis “Catatan aku” di hujung nota. Semuanya akan terkumpul di sini."}</p>`;
+}
+
+/* ----- Senarai 114 surah ----- */
+function index(){
+ app.innerHTML=`<p><a class="back" href="#">← Semua nota</a></p><h1 class="title" tabindex="-1">Terokai Surah</h1><p class="meta">Surah yang bertanda sudah ada nota.</p><input type="search" class="search" id="s1" aria-label="Cari surah" placeholder="Cari nama atau nombor surah"><ul class="s114" id="l1"></ul>`;
+ const draw=()=>{const t=norm($("s1").value).trim();$("l1").innerHTML=SENARAI.filter(x=>!t||String(x[0])==t||norm(x[1]).replace(/-/g," ").includes(t.replace(/-/g," "))).map(([no,nm,ar,ay])=>{const s=SURAHS.find(y=>y.no==no),i=`<b>${no}</b><span>${nm}<small>${s?s.parts.length+" nota":ay+" ayat"}</small></span><span class="ari" lang="ar" dir="rtl">${ar}</span>`;return `<li>${s?`<a href="#surah-${s.id}">${i}</a>`:`<div>${i}</div>`}</li>`}).join("")||`<li class="empty">Tiada surah dijumpai.</li>`};
+ $("s1").oninput=draw;draw();
 }
 function surah(s){
- app.innerHTML=back("","Semua nota")+`<small>Tadabbur Al-Quran · Surah ${s.no}</small><h1 style="text-align:left;font-size:1.7rem">Surah ${s.name}</h1>`+s.parts.map((p,i)=>`<a class="card" href="#${p.id}"><small>Bahagian ${i+1}</small><h3>${esc(p.title)}</h3></a>`).join("");
- window.scrollTo(0,0);
+ app.innerHTML=`<p><a class="back" href="#surah">← Semua surah</a></p><p class="meta">Surah ${s.no} · ${s.ayat} ayat</p><h1 class="title" tabindex="-1">Surah ${s.name}</h1><div class="stack" style="margin-top:18px">`+s.parts.map((p,i)=>`<a class="card" href="#${p.id}"><small>Bahagian ${i+1}</small><h3>${esc(p.title)}</h3>${p.rumusan?`<p>${esc(p.rumusan)}</p>`:""}</a>`).join("")+`</div>`;
 }
-function part(s,p){
- app.innerHTML=back("surah-"+s.id,"Surah "+s.name)+`<small>Surah ${s.name} · ${esc(p.sub||"")}</small><h1 style="text-align:left;font-size:1.7rem">${esc(p.title)}</h1>`+p.html;
- window.scrollTo(0,0);
-}
+
+/* ----- Halaman nota ----- */
 function sec(h,t){return t?`<h2>${h}</h2><p>${esc(t)}</p>`:""}
-function note(n){
- let h=back("","Semua nota")+`<small>${n.cat} · ${esc(n.ref)}</small><h1 style="text-align:left;font-size:1.7rem">${esc(n.title)}</h1>`;
- if(n.ar)h+=`<div class="ar">${n.ar}</div>`;
- if(n.terjemah)h+=`<blockquote>${esc(n.terjemah)}</blockquote>`;
- if(n.counter)h+=`<div class="cnt"><button class="big" id="c">0</button><p>/ ${n.counter}</p><button class="btn" id="r">Set semula</button></div>`;
- h+=sec("Tadabbur",n.tadabbur)+sec("Ibrah",n.ibrah);
+/* Isi nota: dipakai oleh halaman dan juga PDF */
+function badan(n,web){let h="";
+ if(n.ar)h+=`<div class="ar${n.s?" s":""}">${n.ar}</div>`;
+ if(n.terjemah)h+=`<blockquote>${esc(n.terjemah)}${n.src?`<span class="src">${n.src}</span>`:""}</blockquote>`;
+ if(n.rumusan)h+=`<div class="ref"><b>Rumusan:</b> ${esc(n.rumusan)}</div>`;
+ if(web&&n.counter)h+=`<div class="cnt"><button class="big" id="c" aria-label="Tambah kiraan"><span id="cn">0</span></button><p id="cs" aria-live="polite"></p><button class="btn" id="cr">Set semula</button></div>`;
+ h+=sec("Tadabbur",n.tadabbur)+sec("Ibrah",n.ibrah)+(n.html||"");
  if(n.refleksi)h+=`<h2>Refleksi diri</h2><div class="ref">${esc(n.refleksi)}</div>`;
- app.innerHTML=h+(n.html||"");
- if(n.counter){const k="cnt-"+n.id;let v=parseInt(store(k)||"0",10)||0;const b=document.getElementById("c");b.textContent=v;
-  b.onclick=()=>{v++;b.textContent=v;store(k,v)};document.getElementById("r").onclick=()=>{v=0;b.textContent=0;store(k,0)}}
- window.scrollTo(0,0);
+ if(n.rujukan)h+=`<h2>Rujukan</h2><p class="nota">${n.rujukan}</p>`;
+ if(n.jom)h+=`<section class="jom"><h2>Jom mulakan</h2><p>${esc(n.jom)}</p></section>`;
+ return h;
 }
-function route(){
- const id=location.hash.slice(1);
- const s=SURAHS.find(x=>"surah-"+x.id==id);if(s)return surah(s);
- for(const x of SURAHS){const p=x.parts.find(y=>y.id==id);if(p)return part(x,p)}
- const n=NOTES.find(x=>x.id==id);n?note(n):home();
+function note(n){
+ const mins=Math.max(1,Math.round(n.text.split(" ").length/180)),long=n.text.length>1500;
+ let h=`<p><a class="back" href="#${n.s?"surah-"+n.s.id:""}">← ${n.s?"Surah "+n.s.name:"Semua nota"}</a></p><p class="meta">${esc(n.kick)}</p><h1 class="title" tabindex="-1">${esc(n.title)}</h1>${n.counter?"":`<p class="meta">Lebih kurang ${mins} minit bacaan</p>`}
+<div class="acts"><button class="btn" id="bs"></button><button class="btn" id="bp">Download PDF</button></div>`;
+ const pos=+store("pos-"+n.id)||0;
+ if(long&&pos>.06&&pos<.94)h+=`<button class="resume" id="rs">Sambung dari tempat kau berhenti (${Math.round(pos*100)}%) ↓</button>`;
+ if(long)h+=`<details class="isi"><summary>Isi nota</summary><ol id="isi"></ol></details>`;
+ h+=badan(n,true);
+ if(!n.counter)h+=`<div class="cat"><label for="ct">Catatan aku</label><textarea id="ct" placeholder="Apa yang nota ini buat kau terfikir?"></textarea><small id="cm">Disimpan dalam peranti ini sahaja. Orang lain tak nampak.</small></div>`;
+ const g=ALL.filter(x=>x.grp==n.grp),i=g.indexOf(n),b=(x,k,t)=>x?`<a class="card ${k}" href="#${x.id}"><small>${t}</small><br>${esc(x.title)}</a>`:"";
+ if(g.length>1)h+=`<nav class="pn" aria-label="Nota lain">${b(g[i-1],"","← Sebelum")}${b(g[i+1],"n","Seterusnya →")}</nav>`;
+ app.innerHTML=h;polish();
+
+ const bs=$("bs"),paint=()=>{const on=saved.includes(n.id);bs.textContent=on?"♥ Favorite":"♡ Favorite";bs.setAttribute("aria-pressed",on)};paint();
+ bs.onclick=()=>{saved=saved.includes(n.id)?saved.filter(x=>x!=n.id):[...saved,n.id];store("saved",JSON.stringify(saved));paint();drawer();toast(saved.includes(n.id)?"Masuk dalam Nota Aku":"Dibuang daripada favorite")};
+ $("bp").onclick=()=>pdf(n);
+ if($("rs"))$("rs").onclick=()=>{const y=pos*max();$("rs").remove();scrollTo({top:y,behavior:"smooth"})};
+ if($("ct")){const c=$("ct");c.value=store("cat-"+n.id)||"";c.oninput=()=>{const ok=store("cat-"+n.id,c.value.trim()?c.value:null);drawer();$("cm").textContent=ok?"Dah disimpan. Boleh jumpa semula dalam “Nota Aku”. Orang lain tak nampak.":"Tak dapat disimpan dalam browser ini. Salin dulu sebelum tutup."}}
+ if(n.counter)tasbih(n);
 }
-const $=i=>document.getElementById(i),root=document.documentElement,W=document.querySelector(".w"),wide=()=>matchMedia("(min-width:900px)").matches;
-let sel=SURAHS[0].no,v={};
-function side(on){document.body.classList.toggle("side",on);$("L").classList.toggle("open",on);$("shade").className="l";$("shade").hidden=!on||wide()}
-function closeAll(){side(false);$("R").classList.remove("open");$("shade").hidden=true}
-function verses(x){const o=[];x.parts.forEach(p=>{const m=p.title.match(/Ayat (\d+)(?:\s*[-–]\s*(\d+))?/);if(m)for(let i=+m[1];i<=+(m[2]||m[1]);i++)o.push([i,p.id])});return o}
-function drawer(){const qs=$("qs").value.toLowerCase(),qa=$("qa").value.trim();
- $("ls").innerHTML=SURAHS.filter(x=>(x.no+" "+x.name).toLowerCase().includes(qs)).map(x=>`<button class="item ${x.no==sel?"on":""}" data-su="${x.no}">${x.no}. ${x.name}</button>`).join("")||"<p>Belum ada nota.</p>";
- const x=SURAHS.find(y=>y.no==sel);
- $("la").innerHTML=verses(x).filter(a=>!qa||String(a[0]).startsWith(qa)).map(a=>`<a class="item" href="#${a[1]}">${a[0]}</a>`).join("")||"<p>Belum ada.</p>";
- $("tilmu").innerHTML=NOTES.map(n=>`<a class="item" href="#${n.id}">${esc(n.title)}<br><small>${n.cat}</small></a>`).join("")}
+/* Kemas teks Arab, butang salin dan isi kandungan */
+function arab(box){
+ box.querySelectorAll(".ar").forEach(e=>{e.lang="ar";e.dir="rtl"});
+ const re=/[\u0621-\u06ff](?:[\u0621-\u06ff\s]*[\u0621-\u06ff])?/g,tw=document.createTreeWalker(box,NodeFilter.SHOW_TEXT),ts=[];
+ while(tw.nextNode()){const e=tw.currentNode;if(re.test(e.data)&&!e.parentElement.closest(".ar,.ari"))ts.push(e);re.lastIndex=0}
+ ts.forEach(e=>{const t=document.createElement("template");t.innerHTML=esc(e.data).replace(re,m=>`<span class="ari" lang="ar" dir="rtl">${m}</span>`);e.replaceWith(t.content)});
+}
+function polish(){arab(app);
+ app.querySelectorAll(".q").forEach(x=>{const ar=x.querySelector(".ar").textContent.trim(),bq=x.querySelector("blockquote"),s=bq.querySelector(".src"),src=s?s.textContent.trim():"",tr=bq.textContent.replace(src,"").trim();
+  const b=document.createElement("button");b.className="cp";b.textContent="Salin petikan";b.onclick=()=>copy([ar,tr,src].filter(Boolean).join("\n\n"),"Petikan disalin");bq.append(b)});
+ app.querySelectorAll('a[href^="http"]').forEach(a=>{a.target="_blank";a.rel="noopener"});
+ const isi=$("isi");if(isi)app.querySelectorAll("h2").forEach(x=>{const l=document.createElement("li"),b=document.createElement("button");b.textContent=x.textContent;b.onclick=()=>{x.tabIndex=-1;x.focus({preventScroll:true});x.scrollIntoView({behavior:"smooth"})};l.append(b);isi.append(l)});
+}
+/* ----- Download PDF: susun nota ikut muka surat A4, kemudian simpan sebagai satu fail ----- */
+const LIB=[["https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js","sha384-ZZ1pncU3bQe8y31yfZdMFdSpttDoPmOZg2wguVK9almUodir1PghgT0eY7Mrty8H"],["https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.min.js","sha384-en/ztfPSRkGfME4KIm05joYXynqzUgbsG5nMrj/xEFAHXkeZfO3yMK8QQ+mP7p1/"]];
+const load=([u,i])=>new Promise((ok,no)=>{if(document.querySelector(`script[src="${u}"][data-ok]`))return ok();const s=document.createElement("script");s.src=u;s.integrity=i;s.crossOrigin="anonymous";s.onload=()=>{s.dataset.ok=1;ok()};s.onerror=()=>{s.remove();no(Error("lib"))};document.head.append(s)});
+let sibuk=false;
+async function pdf(n){
+ if(sibuk)return;sibuk=true;
+ const b=$("bp"),say=t=>{b.textContent=t};b.disabled=true;say("Menyediakan PDF…");
+ const box=document.createElement("div");box.className="kertas";box.setAttribute("aria-hidden","true");
+ try{
+  await Promise.all(LIB.map(load));
+  const src=document.createElement("div");src.innerHTML=`<p class="meta">${esc(n.s?"Tadabbur · Surah "+n.s.name+(n.sub?" · "+n.sub:""):n.kick)}</p><h1 class="title">${esc(n.title)}</h1>`+badan(n,false);arab(src);
+  document.body.append(box);
+  const baru=()=>{const m=document.createElement("div");m.className="muka";m.innerHTML="<div></div>";box.append(m);return m.firstChild};
+  await Promise.all(["Amiri",v.afont].map(f=>document.fonts.load(`24px ${f}`,"بِسْمِ").catch(()=>{})));await document.fonts.ready;
+  let m=baru();
+  for(const x of [...src.children]){m.append(x);
+   if(m.offsetHeight>TINGGI&&m.children.length>1){const bawa=[x];const ikut=y=>/^(H2|H3|HR)$/.test(y.tagName)||(y.tagName=="P"&&/:$/.test(y.textContent.trim())&&bawa[0].className=="q");while(m.children.length>2&&ikut(bawa[0].previousElementSibling))bawa.unshift(bawa[0].previousElementSibling);
+    m=baru();bawa.forEach(y=>m.append(y));if(m.firstChild.tagName=="HR")m.firstChild.remove()}}
+  const ms=[...box.children],d=new jspdf.jsPDF({unit:"px",format:[794,1123],hotfixes:["px_scaling"],compress:true});
+  d.setProperties({title:n.full,author:"Nota Nur Studio"});
+  for(let i=0;i<ms.length;i++){say(`Menyediakan PDF ${i+1}/${ms.length}`);
+   const c=await html2canvas(ms[i],{scale:2,backgroundColor:"#ffffff",logging:false,windowWidth:1000,scrollX:0,scrollY:0});
+   if(i)d.addPage([794,1123]);d.addImage(c.toDataURL("image/jpeg",.92),"JPEG",0,0,794,1123);
+   d.setFont("helvetica","normal");d.setFontSize(9);d.setTextColor(90,114,118);d.text("Nota Nur Studio  |  am1-2011.github.io/nota-nur-studio",64,1080);d.text(`${i+1} / ${ms.length}`,730,1080,{align:"right"})}
+  d.save("Nota Nur - "+n.full.replace(/[‘’]/g,"").replace(/[^\w\s().-]+/g," ").replace(/\s+/g," ").trim()+".pdf");toast("PDF siap");
+ }catch(e){toast("PDF tak dapat dibuat. Semak internet dan cuba lagi.")}
+ box.remove();sibuk=false;b.disabled=false;say("Download PDF");
+}
+const TINGGI=965;
+/* Kiraan tasbih: mula semula setiap hari */
+function tasbih(n){
+ const d=new Date(),day=[d.getFullYear(),d.getMonth()+1,d.getDate()].join("-"),k="cnt-"+n.id,old=(store(k)||"").split("|");
+ let v=old[0]==day?+old[1]||0:0;
+ const draw=()=>{$("cn").textContent=v;$("c").style.setProperty("--p",Math.min(100,v/n.counter*100));$("cs").textContent=v>=n.counter?`Alhamdulillah, cukup ${n.counter} hari ini.`:v?"":`Sasaran hari ini: ${n.counter}. Tekan bulatan untuk kira.`};
+ $("c").onclick=()=>{v++;store(k,day+"|"+v);draw();if(navigator.vibrate)navigator.vibrate(v==n.counter?[80,60,80]:12)};
+ $("cr").onclick=()=>{v=0;store(k,day+"|0");draw()};draw();
+}
+
+/* ----- Navigasi ----- */
+const bar=()=>root.style.setProperty("--hh",document.querySelector("header.top").offsetHeight+"px");bar();
+const max=()=>Math.max(1,root.scrollHeight-innerHeight);
+function progress(){if(!cur){$("bar").style.transform="scaleX(0)";if(page=="home")homeY=scrollY;return}const r=Math.min(1,scrollY/max());$("bar").style.transform=`scaleX(${r})`;clearTimeout(progress.t);const id=cur.id;if(r>.02)progress.t=setTimeout(()=>{if(cur&&cur.id==id)store("pos-"+id,r.toFixed(3))},250)}
+function route(first){
+ let id=location.hash.slice(1);try{id=decodeURIComponent(id)}catch(e){}
+ const s=SURAHS.find(x=>"surah-"+x.id==id),n=find(id),y=homeY;
+ cur=null;page="";if(progress.t)clearTimeout(progress.t);
+ if(s)surah(s);else if(id=="surah")index();else if(n)note(n);else home();
+ W.classList.toggle("read",!!(s||n));
+ const t=s?"Surah "+s.name:id=="surah"?"Terokai Surah":n?n.full:"";document.title=t?t+" | Nota Nur Studio":"Nota Nur Studio";
+ scrollTo(0,s||n||id=="surah"?0:y);
+ if(n){store("last",n.id);cur=n;sel=n.s?n.s.no:sel}else if(!s&&id!="surah")page="home";
+ if(s)sel=s.no;
+ if(first!==true){const h=app.querySelector("h1[tabindex]");if(h)h.focus({preventScroll:true})}
+ if(!wide())side(false);drawer();progress();
+}
+
+/* ----- Panel kiri dan setting ----- */
+let sel=18,v={},opener=null;
+function side(on){document.body.classList.toggle("side",on);$("L").classList.toggle("open",on);$("bl").setAttribute("aria-expanded",on);shade()}
+function shade(){$("shade").hidden=!($("R").classList.contains("open")||($("L").classList.contains("open")&&!wide()))}
+function setting(on){$("R").classList.toggle("open",on);$("br").setAttribute("aria-expanded",on);shade()}
+function closeAll(){const o=opener;setting(false);side(false);opener=null;if(o)o.focus({preventScroll:true})}
+function verses(x){const o=[];x.parts.forEach(p=>{const m=p.title.match(/Ayat (\d+)(?:\s*[-–]\s*(\d+))?/);if(/^Muqaddimah/.test(p.title)&&!m)o.push(["Muqaddimah",p.id]);if(m)for(let i=+m[1];i<=+(m[2]||m[1]);i++)o.push([i,p.id])});return o}
+function drawer(){const qs=norm($("qs").value).trim(),qa=$("qa").value.trim(),now=cur&&cur.id;
+ $("ls").innerHTML=(SURAHS.filter(x=>norm(x.no+" "+x.name).includes(qs)).map(x=>`<button class="item ${x.no==sel?"on":""}" aria-pressed="${x.no==sel}" data-su="${x.no}">${x.no}. ${x.name}</button>`).join("")||"<p>Belum ada nota.</p>")+`<a class="item" href="#surah"><small>Lihat semua 114 surah</small></a>`;
+ const x=SURAHS.find(y=>y.no==sel)||SURAHS[0];
+ $("la").innerHTML=verses(x).filter(a=>!qa||String(a[0]).startsWith(qa)).map(a=>`<a class="item ${a[1]==now?"on":""}" href="#${a[1]}">${a[0]=="Muqaddimah"?"<small>Muqaddimah</small>":a[0]}</a>`).join("")||"<p>Belum ada.</p>";
+ $("taku").innerHTML=ALL.filter(n=>saved.includes(n.id)||store("cat-"+n.id)).map(n=>`<a class="item ${n.id==now?"on":""}" href="#${n.id}">${esc(n.full)}<br><small>${[saved.includes(n.id)?"♥ Favorite":"",store("cat-"+n.id)?"Ada catatan":""].filter(Boolean).join(" · ")}</small></a>`).join("")||"<p>Tekan “♡ Favorite” pada mana-mana nota, nanti dia muncul di sini.</p>";
+ $("tilmu").innerHTML=NOTES.map(n=>`<a class="item ${n.id==now?"on":""}" href="#${n.id}">${esc(n.title)}<br><small>${n.cat}</small></a>`).join("")}
 const DEF={fs:4,afs:4,font:"system-ui,sans-serif",afont:"Amiri",t:""};
-function set(k,x,save=true){v[k]=x;if(k=="t"){if(x)root.dataset.theme=x;else delete root.dataset.theme}
+function set(k,x,save=true){v[k]=x;
+ if(k=="t"){if(x)root.dataset.theme=x;else delete root.dataset.theme;document.querySelectorAll("[data-t]").forEach(b=>{b.classList.toggle("on",b.dataset.t==x);b.setAttribute("aria-pressed",b.dataset.t==x)})}
  else if(k=="fs"||k=="afs"){root.style.setProperty("--"+k,1+(x-4)*.1);$("n"+k).textContent=x}
  else{root.style.setProperty("--"+k,x);$(k).value=x}
- $("pvr").style.cssText=`font-family:var(--font);font-size:calc(1rem*var(--fs))`;if(save)store("v2-"+k,x)}
-Object.keys(DEF).forEach(k=>{const x=store("v2-"+k);set(k,x?(k=="fs"||k=="afs"?+x:x):DEF[k],false)});
+ if(save)store("v2-"+k,x)}
+Object.keys(DEF).forEach(k=>{const x=store("v2-"+k);set(k,x?(k=="fs"||k=="afs"?Math.min(9,Math.max(1,+x||4)):x):DEF[k],false)});
 ["font","afont"].forEach(k=>$(k).onchange=e=>set(k,e.target.value));
 $("qs").oninput=$("qa").oninput=drawer;
-$("bl").onclick=()=>side(!$("L").classList.contains("open"));
-$("br").onclick=()=>{$("R").classList.add("open");$("shade").className="";$("shade").hidden=false};
+$("bl").onclick=()=>{const on=!$("L").classList.contains("open");opener=on?$("bl"):null;side(on);if(on)$("L").querySelector(".x").focus({preventScroll:true})};
+$("br").onclick=()=>{opener=$("br");setting(true);$("R").querySelector(".x").focus({preventScroll:true})};
 $("reset").onclick=()=>Object.keys(DEF).forEach(k=>set(k,DEF[k]));
-$("shade").onclick=closeAll;addEventListener("keydown",e=>{if(e.key==="Escape")closeAll()});
-addEventListener("click",e=>{if(e.target.closest("#L a")&&!wide())return side(false);const b=e.target.closest("aside button");if(!b)return;const d=b.dataset;
- if("close" in d){if(b.closest("#L"))side(false);else{$("R").classList.remove("open");$("shade").hidden=true}}
- else if(d.tab){const a=b.closest("aside");a.querySelectorAll("[data-tab]").forEach(x=>{x.classList.toggle("on",x===b);$("t"+x.dataset.tab).hidden=x!==b})}
- else if(d.su){sel=+d.su;drawer()}
+$("shade").onclick=closeAll;
+addEventListener("keydown",e=>{
+ if(e.key==="Escape"&&document.querySelector("aside.open"))closeAll();
+ if(e.key==="Tab"&&!$("shade").hidden){const a=$("R").classList.contains("open")?$("R"):$("L"),f=[...a.querySelectorAll("button,a,input,select")].filter(x=>x.offsetParent),i=f.indexOf(document.activeElement);if(i<0||(e.shiftKey?i==0:i==f.length-1)){e.preventDefault();f[e.shiftKey?f.length-1:0].focus()}}});
+document.querySelectorAll("aside").forEach(a=>a.addEventListener("click",e=>{
+ const b=e.target.closest("button");if(!b)return;const d=b.dataset;
+ if("close" in d)closeAll();
+ else if(d.tab)a.querySelectorAll("[data-tab]").forEach(x=>{x.classList.toggle("on",x===b);x.setAttribute("aria-pressed",x===b);$("t"+x.dataset.tab).hidden=x!==b});
+ else if(d.su){sel=+d.su;drawer();const f=$("ls").querySelector(".on");if(f)f.focus({preventScroll:true})}
  else if(d.s){const[k,x]=d.s.split(",");set(k,Math.min(9,Math.max(1,v[k]+ +x)))}
- else if(d.t)set("t",d.t)});
-function after(){const id=location.hash.slice(1);const read=!!titleOf(id)||id.startsWith("surah-");W.classList.toggle("read",read);if(titleOf(id))store("last",id);if(!wide())side(false)}
-drawer();
-addEventListener("hashchange",()=>{route();after()});route();after();
+ else if("t" in d)set("t",d.t)}));
+/* Tekan nota yang sama dalam panel telefon: tutup panel juga */
+$("L").addEventListener("click",e=>{if(e.target.closest("a")&&!wide())side(false)});
+addEventListener("scroll",progress,{passive:true});addEventListener("resize",()=>{bar();shade();progress()});
+if("scrollRestoration" in history)history.scrollRestoration="manual";
+addEventListener("hashchange",route);route(true);
 </script>
 </body>
 </html>
