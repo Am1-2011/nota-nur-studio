@@ -106,7 +106,7 @@ svg.ic{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-wid
 /* ===== BUTANG ===== */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:48px;padding:0 22px;border-radius:24px;font-weight:600;font-size:.97rem;text-decoration:none;border:1px solid var(--line);color:var(--ink);background:var(--card);transition:background var(--t),border-color var(--t),transform .15s}
 .btn:hover{border-color:var(--em)}.btn:active{transform:scale(.97)}
-.btn:disabled{opacity:.75;cursor:progress}
+#bte[hidden]{display:none}.btn:disabled{opacity:.75;cursor:progress}
 .gelap .btn{background:transparent;border-color:#ffffff3d;color:#fff}.gelap .btn:hover{border-color:#fff;background:#ffffff12}
 .rangka .btn{background:transparent;border-color:color-mix(in srgb,var(--rki) 28%,transparent);color:var(--rki)}.rangka .btn:hover{border-color:var(--rki);background:color-mix(in srgb,var(--rki) 7%,transparent)}.rangka .btn.utama{background:var(--btn);border-color:var(--btn);color:var(--btnk)}.rangka .btn.utama:hover{background:color-mix(in srgb,var(--btn) 88%,var(--rki))}
 .gelap .btn.utama{background:var(--cahaya);border-color:var(--cahaya);color:#2b1d2f}.gelap .btn.utama:hover{background:var(--cahaya-lembut);border-color:var(--cahaya-lembut)}
@@ -429,7 +429,7 @@ mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 2px}
 <div><h2>Tempat kami menyemak</h2><ul><li><a href="https://quran.com" target="_blank" rel="noopener">quran.com</a></li><li><a href="https://sunnah.com" target="_blank" rel="noopener">sunnah.com</a></li><li><a href="https://dorar.net" target="_blank" rel="noopener">dorar.net</a></li><li><a href="https://tafsir.app" target="_blank" rel="noopener">Al-Bahith Al-Qurani</a></li></ul></div>
 <div><h2>Belajar lagi</h2><ul><li><a href="https://www.youtube.com/@SyababWay" target="_blank" rel="noopener">YouTube Syabab Way</a></li><li><a href="https://www.youtube.com/c/GhulamAlDakwah" target="_blank" rel="noopener">YouTube Ghulam Al Dakwah</a></li><li><a href="https://shakinakushairi-code.github.io/ilm-notes/" target="_blank" rel="noopener">Ilm Class Notes</a></li></ul></div>
 </div><div class="tegur"><div><h2>Jumpa silap? Tolong tegur.</h2><p>Nota peribadi yang disusun oleh Syabab Way. Kalau ada yang silap, silap itu daripada kami. Beritahu kami, supaya kami boleh betulkan.</p><span class="walla" lang="ar" dir="rtl">وَاللَّهُ أَعْلَمُ</span></div>
-<form class="borang" id="bt" novalidate><label>Nama<input name="nama" type="text" autocomplete="name" required maxlength="80"></label><label>Email<input name="email" type="email" autocomplete="email" required maxlength="120" placeholder="nama@gmail.com"></label><label class="penuh">Teguran atau cadangan<textarea name="tegur" required maxlength="3000" placeholder="Nota mana, dan apa yang perlu dibetulkan?"></textarea></label><input class="madu" name="madu" tabindex="-1" autocomplete="off" aria-hidden="true"><div class="hantar"><button class="btn" type="submit">Hantar teguran</button><small id="btm" role="status">Email kamu hanya digunakan untuk membalas teguran.</small></div></form></div></div></footer>
+<form class="borang" id="bt" novalidate><label>Nama<input name="nama" type="text" autocomplete="name" required maxlength="80"></label><label>Email<input name="email" type="email" autocomplete="email" required maxlength="120" placeholder="nama@gmail.com"></label><label class="penuh">Teguran atau cadangan<textarea name="tegur" required maxlength="3000" placeholder="Nota mana, dan apa yang perlu dibetulkan?"></textarea></label><input class="madu" name="madu" tabindex="-1" autocomplete="off" aria-hidden="true"><div class="hantar"><button class="btn" type="submit">Hantar teguran</button><small id="btm" role="status">Email kamu hanya digunakan untuk membalas teguran.</small><a class="btn" id="bte" href="mailto:" hidden>Hantar guna email</a></div></form></div></div></footer>
 <nav class="bawah" aria-label="Pintasan"><a href="#" data-n=""><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 12 4l8 7v9h-5.500v-6h-5v6H4z"/></svg>Utama</a><a href="#surah" data-n="surah"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C10 5 7 4.5 4 5v13.5c3-.5 6 0 8 1.500 2-1.500 5-2 8-1.500V5c-3-.5-6 0-8 1.500zM12 6.500V20"/></svg>Surah</a><button data-buka="C"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14M16 16l4.5 4.5"/></svg>Cari</button><a href="#nota-aku" data-n="nota-aku"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20S4 15 4 9.300A4.300 4.300 0 0 1 12 7a4.300 4.300 0 0 1 8 2.300C20 15 12 20 12 20"/></svg>Nota Aku</a><button data-buka="L"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>Senarai</button></nav>
 <div id="toast" role="status"></div>
 <dialog id="L" class="tepi" aria-labelledby="hL"><header><h2 id="hL">Senarai nota</h2><button class="bulat" data-close aria-label="Tutup"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></header>
@@ -1412,18 +1412,25 @@ Object.keys(DEF).forEach(k=>{const x=store("v2-"+k);set(k,x?(k=="fs"||k=="afs"?M
 $("reset").onclick=()=>{Object.keys(DEF).forEach(k=>set(k,DEF[k]));toast("Setting asal dikembalikan")};
 
 /* ----- Borang tegur di footer -----
-   Isi TEGUR_EMAIL dengan email penerima. Teguran dihantar melalui formsubmit.co terus ke email itu. */
-const TEGUR_EMAIL=["amsyarmustafa2011","gmail.com"].join("@"); /* ditulis berasingan supaya bot spam susah mengutipnya */
-$("bt").onsubmit=async e=>{e.preventDefault();const f=e.target,m=$("btm"),b=f.querySelector("button"),D=k=>f.elements[k].value.trim();
+   Teguran dihantar melalui web3forms.com ke email yang didaftarkan di sana.
+   Tampal access key Web3Forms di antara tanda petik di bawah. Key ini memang selamat untuk umum. */
+const WEB3FORMS_KEY="3c087868-0c81-4abb-862e-c91038986e34";
+const TEGUR_EMAIL=["amsyarmustafa2011","gmail.com"].join("@"); /* untuk butang simpanan; ditulis berasingan supaya bot spam susah mengutipnya */
+$("bt").onsubmit=async e=>{e.preventDefault();const f=e.target,m=$("btm"),b=f.querySelector("button"),s=$("bte"),D=k=>f.elements[k].value.trim();
  ["nama","email","tegur"].forEach(k=>f.elements[k].classList.toggle("salah",!f.elements[k].value.trim()||!f.elements[k].checkValidity()));
  const x=f.querySelector(".salah");if(x){m.textContent=x.name=="email"&&D("email")?"Email itu nampak tak lengkap. Contohnya nama@gmail.com.":"Isi nama, email dan teguran dulu.";x.focus();return}
  if(f.elements.madu.value)return;
- const isi=`Nama: ${D("nama")}\nEmail: ${D("email")}\nHalaman: ${document.title}\n\n${D("tegur")}`;
- if(!TEGUR_EMAIL){await copy(isi,"Teguran disalin");m.textContent="Belum dihantar: borang ini belum disambungkan ke email. Teguran kamu sudah disalin.";return}
+ s.hidden=true;
+ const gagal=t=>{m.textContent=t;s.hidden=false};
+ if(!WEB3FORMS_KEY){gagal("Tekan butang ini untuk hantar terus dari app email kamu.");return}
  b.disabled=true;m.textContent="Menghantar…";
- try{const r=await fetch("https://formsubmit.co/ajax/"+encodeURIComponent(TEGUR_EMAIL),{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify({name:D("nama"),email:D("email"),message:D("tegur"),halaman:document.title,_subject:"Teguran untuk Nota Nur"})}),j=await r.json();if(!r.ok||String(j.success)!="true")throw 0;f.reset();m.textContent="Teguran sudah dihantar. Jazakallahu khairan."}
- catch(err){m.textContent="Teguran tak dapat dihantar. Tulisan kamu masih ada di sini, cuba lagi sebentar nanti."}
- b.disabled=false};
+ const k=new AbortController(),had=setTimeout(()=>k.abort(),20000);
+ try{const r=await fetch("https://api.web3forms.com/submit",{method:"POST",signal:k.signal,headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify({access_key:WEB3FORMS_KEY,subject:"Teguran untuk Nota Nur",from_name:"Nota Nur Studio",name:D("nama"),email:D("email"),message:D("tegur"),halaman:document.title})}),j=await r.json();if(!r.ok||String(j.success)!="true")throw 0;f.reset();m.textContent="Teguran sudah dihantar. Jazakallahu khairan."}
+ catch(err){gagal("Teguran tak dapat dihantar dari sini. Tulisan kamu masih ada, hantar guna email saja.")}
+ clearTimeout(had);b.disabled=false};
+/* Pautan email dibina semasa ditekan, supaya ikut tulisan terkini */
+$("bte").onclick=e=>{const f=$("bt"),D=k=>f.elements[k].value.trim();
+ e.currentTarget.href="mailto:"+TEGUR_EMAIL+"?subject="+encodeURIComponent("Teguran untuk Nota Nur")+"&body="+encodeURIComponent(`${D("tegur")}\r\n\r\nNama: ${D("nama")}\r\nEmail: ${D("email")}\r\nHalaman: ${document.title}`)};
 const gerak=()=>{if(!tick){tick=true;requestAnimationFrame(progress)}};
 addEventListener("scroll",gerak,{passive:true});addEventListener("resize",gerak);
 if("scrollRestoration" in history)history.scrollRestoration="manual";
