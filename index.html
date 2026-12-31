@@ -259,6 +259,8 @@ footer .tegur h2{font-size:clamp(1.35rem,2.2vw,1.7rem);letter-spacing:-.01em;mar
 .borang input:focus,.borang textarea:focus{border-color:var(--cahaya);box-shadow:0 0 0 3px #efbf5a3d}.borang .salah{border-color:#ffb3a7}
 .borang .hantar{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px}.borang .btn{background:var(--cahaya);border-color:var(--cahaya);color:#1d2a1c}.borang .btn:hover{background:var(--cahaya-lembut)}.borang small{font-size:.9rem;color:#ffffffd1;flex:1;min-width:200px}.borang .madu{position:absolute;left:-9999px}
 @media(max-width:800px){footer .tegur{grid-template-columns:1fr}}@media(max-width:480px){.borang{grid-template-columns:1fr}}
+footer .panduan{margin-top:18px;max-width:46ch}footer .panduan summary{cursor:pointer;color:#fff;font-weight:600;min-height:40px;display:flex;align-items:center;gap:8px;list-style:none}footer .panduan summary::-webkit-details-marker{display:none}footer .panduan summary::before{content:"";width:8px;height:8px;border:solid var(--cahaya);border-width:0 2px 2px 0;transform:rotate(-45deg);transition:transform var(--t) var(--ease)}footer .panduan[open] summary::before{transform:rotate(45deg)}footer .panduan ol{margin:8px 0 0;padding-left:1.3em;display:grid;gap:8px;color:#ffffffd1}
+.borang .kira{grid-column:1/-1;margin-top:-6px;text-align:right;font-size:.85rem;color:#ffffffb3;font-variant-numeric:tabular-nums}.borang .kira.dekat{color:var(--cahaya)}
 footer :focus-visible{outline-color:var(--cahaya)}
 @media(max-width:900px){footer .tiang{grid-template-columns:1fr 1fr}footer .tiang>:first-child{grid-column:1/-1}}
 
@@ -428,8 +430,8 @@ mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 2px}
 <div><h2>Pautan</h2><ul><li><a href="#surah">Tadabbur surah</a></li><li><a href="#asmaul-husna">Asmaul Husna</a></li><li><a href="#zikir">Zikir harian</a></li><li><a href="#kids">Cerita kids</a></li><li><a href="#nota-aku">Nota Aku</a></li></ul></div>
 <div><h2>Tempat kami menyemak</h2><ul><li><a href="https://quran.com" target="_blank" rel="noopener">quran.com</a></li><li><a href="https://sunnah.com" target="_blank" rel="noopener">sunnah.com</a></li><li><a href="https://dorar.net" target="_blank" rel="noopener">dorar.net</a></li><li><a href="https://tafsir.app" target="_blank" rel="noopener">Al-Bahith Al-Qurani</a></li></ul></div>
 <div><h2>Belajar lagi</h2><ul><li><a href="https://www.youtube.com/@SyababWay" target="_blank" rel="noopener">YouTube Syabab Way</a></li><li><a href="https://www.youtube.com/c/GhulamAlDakwah" target="_blank" rel="noopener">YouTube Ghulam Al Dakwah</a></li><li><a href="https://shakinakushairi-code.github.io/ilm-notes/" target="_blank" rel="noopener">Ilm Class Notes</a></li></ul></div>
-</div><div class="tegur"><div><h2>Jumpa silap? Tolong tegur.</h2><p>Nota peribadi yang disusun oleh Syabab Way. Kalau ada yang silap, silap itu daripada kami. Beritahu kami, supaya kami boleh betulkan.</p><span class="walla" lang="ar" dir="rtl">وَاللَّهُ أَعْلَمُ</span></div>
-<form class="borang" id="bt" novalidate><label>Nama<input name="nama" type="text" autocomplete="name" required maxlength="80"></label><label>Email<input name="email" type="email" autocomplete="email" required maxlength="120" placeholder="nama@gmail.com"></label><label class="penuh">Teguran atau cadangan<textarea name="tegur" required maxlength="3000" placeholder="Nota mana, dan apa yang perlu dibetulkan?"></textarea></label><input class="madu" name="madu" tabindex="-1" autocomplete="off" aria-hidden="true"><div class="hantar"><button class="btn" type="submit">Hantar teguran</button><small id="btm" role="status">Email kamu hanya digunakan untuk membalas teguran.</small><a class="btn" id="bte" href="mailto:" hidden>Hantar guna email</a></div></form></div></div></footer>
+</div><div class="tegur"><div><h2>Jumpa silap? Tolong tegur.</h2><p>Nota peribadi yang disusun oleh Syabab Way. Kalau ada yang silap, silap itu daripada kami. Beritahu kami, supaya kami boleh betulkan.</p><details class="panduan"><summary>Garis panduan teguran</summary><ol><li>Tegur dengan baik dan beradab. Teguran yang ada perkataan kesat tak akan dihantar.</li><li>Fokus pada isi nota: ayat, hadis, terjemahan, ejaan, atau cadangan untuk nota.</li><li>Sebut nota mana yang silap, dan sertakan rujukan kalau ada, contohnya nombor ayat atau hadis.</li><li>Setiap teguran paling panjang 1000 aksara. Setiap orang boleh hantar 3 teguran sehari, jadi kalau banyak, gabungkan dalam satu teguran.</li><li>Jangan hantar iklan, pautan yang tak berkaitan, atau teguran yang sama berulang kali.</li><li>Email kamu hanya digunakan untuk membalas teguran.</li></ol></details><span class="walla" lang="ar" dir="rtl">وَاللَّهُ أَعْلَمُ</span></div>
+<form class="borang" id="bt" novalidate><label>Nama<input name="nama" type="text" autocomplete="name" required maxlength="80"></label><label>Email<input name="email" type="email" autocomplete="email" required maxlength="120" placeholder="nama@gmail.com"></label><label class="penuh">Teguran atau cadangan<textarea name="tegur" required maxlength="1000" aria-describedby="btk" placeholder="Nota mana, dan apa yang perlu dibetulkan?"></textarea></label><small class="kira" id="btk">0 / 1000 aksara</small><input class="madu" name="madu" tabindex="-1" autocomplete="off" aria-hidden="true"><div class="hantar"><button class="btn" type="submit">Hantar teguran</button><small id="btm" role="status">Email kamu hanya digunakan untuk membalas teguran.</small><a class="btn" id="bte" href="mailto:" hidden>Hantar guna email</a></div></form></div></div></footer>
 <nav class="bawah" aria-label="Pintasan"><a href="#" data-n=""><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 12 4l8 7v9h-5.500v-6h-5v6H4z"/></svg>Utama</a><a href="#surah" data-n="surah"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C10 5 7 4.5 4 5v13.5c3-.5 6 0 8 1.500 2-1.500 5-2 8-1.500V5c-3-.5-6 0-8 1.500zM12 6.500V20"/></svg>Surah</a><button data-buka="C"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14M16 16l4.5 4.5"/></svg>Cari</button><a href="#nota-aku" data-n="nota-aku"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20S4 15 4 9.300A4.300 4.300 0 0 1 12 7a4.300 4.300 0 0 1 8 2.300C20 15 12 20 12 20"/></svg>Nota Aku</a><button data-buka="L"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>Senarai</button></nav>
 <div id="toast" role="status"></div>
 <dialog id="L" class="tepi" aria-labelledby="hL"><header><h2 id="hL">Senarai nota</h2><button class="bulat" data-close aria-label="Tutup"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></header>
@@ -1416,20 +1418,77 @@ $("reset").onclick=()=>{Object.keys(DEF).forEach(k=>set(k,DEF[k]));toast("Settin
    Tampal access key Web3Forms di antara tanda petik di bawah. Key ini memang selamat untuk umum. */
 const WEB3FORMS_KEY="3c087868-0c81-4abb-862e-c91038986e34";
 const TEGUR_EMAIL=["amsyarmustafa2011","gmail.com"].join("@"); /* untuk butang simpanan; ditulis berasingan supaya bot spam susah mengutipnya */
+/* ----- Kawalan teguran: had sehari, had aksara dan tapisan perkataan kesat -----
+   Semua kawalan ini berjalan dalam browser pelawat. */
+const TEGUR_HAD=3,TEGUR_AKSARA=1000;
+const tarikhTegur=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+function rekodTegur(){let o=null;try{o=JSON.parse(store("v2-tegur")||"null")}catch(e){}
+ if(!o||typeof o!="object")o={};if(o.d!=tarikhTegur()){o.d=tarikhTegur();o.n=0}o.n=Math.max(0,+o.n||0);return o}
+const capTegur=t=>{let h=5381;t=t.toLowerCase().replace(/\s+/g," ").trim();for(let i=0;i<t.length;i++)h=(h*33^t.charCodeAt(i))>>>0;return h.toString(36)};
+/* Senarai perkataan kesat. Perkataan yang ada dalam Al-Quran atau terjemahannya
+   (contohnya celaka, laknat, jahanam, bodoh, gila) sengaja tidak disekat. */
+const KESAT=(()=>{const rapat=w=>w.replace(/(.)\1+/g,"$1"),set=t=>new Set(t.split(" ").map(rapat));return{
+ tepat:set("pukimak pukimek pukimok puki kimak cibai lancau butoh pantat pepek pundek sundal jalang haramjadah jadah bangsat bangang bengap bahlul keparat sialan mampus lahanat hotak pondan bapuk pkm fck fcuk fking fcking fukin wtf stfu shit shitty shithead bullshit bitch biatch bastard asshole arsehole cunt dickhead whore slut pussy nigger nigga retard motherfucker"),
+ haiwan:set("babi anjing"),
+ hina:set("kau engkau ko hang lu kamu korang you macam mcm cam dasar"),
+ lepasBabi:set("daging lemak minyak kulit bulu najis hukum makan makanan seekor ekor khinzir tentang pasal mengenai haram"),
+ lepasSial:set("membawa bawa hari nasib malang kepercayaan percaya percayakan tanda angka bulan konsep tiada tak bukan bawak dianggap anggap"),
+ ekorHina:set("lah la kau ko lu betul punya sial"),
+ akhiran:["lah","la","kah","nya","ni","tu","s","es","ed","er","ing","an","y"]}})();
+function tapisKesat(teks){
+ const leet={0:"o",1:"i",3:"e",4:"a",5:"s",7:"t",8:"b","@":"a","$":"s","!":"i","|":"i"};
+ const t=String(teks).normalize("NFKD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+ /* Pecah kepada perkataan, tukar huruf samaran (b4b1, sh!t), buang huruf berulang (siaaal) */
+ const w=t.split(/[^a-z0-9@$!|]+/).map(x=>/[a-z]/.test(x)?x.replace(/[0-9@$!|]/g,c=>leet[c]||"").replace(/[^a-z]/g,"").replace(/(.)\1+/g,"$1"):"");
+ const kesat=x=>{if(!x)return false;if(x.includes("fuck")||/^fuk(ing|in|ed|er|ers)$/.test(x))return true;
+  if(KESAT.tepat.has(x))return true;return KESAT.akhiran.some(a=>x.length>a.length+2&&x.endsWith(a)&&KESAT.tepat.has(x.slice(0,-a.length)))};
+ for(let i=0;i<w.length;i++){const x=w[i];if(!x)continue;
+  if(kesat(x))return x;
+  /* Huruf dijarakkan: b a b i, f.u.c.k */
+  if(x.length==1){let j=i,g="";while(j<w.length&&w[j].length==1)g+=w[j++];g=g.replace(/(.)\1+/g,"$1");if(g.length>2&&(kesat(g)||KESAT.haiwan.has(g)))return g}
+  /* Dua potongan pendek: fu ck, ba bi */
+  const y=w[i+1];if(y&&x.length<=3&&y.length<=3){const g=(x+y).replace(/(.)\1+/g,"$1");if(g.length>3&&(kesat(g)||KESAT.haiwan.has(g)))return g}
+  /* "sial" juga dipakai bila bercakap tentang kepercayaan sial (tathayyur), jadi dibiar dalam konteks itu */
+  if(x=="sial"&&!KESAT.lepasSial.has(w[i-1]||"")&&!KESAT.lepasSial.has(w[i-2]||""))return x;
+  /* babi dan anjing ada dalam Al-Quran, jadi disekat hanya bila jelas dipakai untuk menghina */
+  const sebelum=w[i-1]||"",lepas=w[i+1]||"";
+  for(const h of KESAT.haiwan){
+   if(x!=h&&["lah","la","kau","ko"].some(a=>x==h+a))return x;
+   if(x!=h)continue;
+   if(KESAT.hina.has(sebelum)||KESAT.ekorHina.has(lepas))return x;
+   if(h=="babi"&&!KESAT.lepasBabi.has(sebelum)&&lepas!="hutan")return x}}
+ return null}
+const samarKata=x=>x.length<=2?"*".repeat(x.length):x[0]+"*".repeat(x.length-2)+x.slice(-1);
+/* Semak sebelum hantar. Pulangkan mesej kalau ada masalah, atau null kalau boleh dihantar. */
+function semakTegur(f){const D=k=>f.elements[k].value.trim();
+ if(f.elements.tegur.value.length>TEGUR_AKSARA){f.elements.tegur.classList.add("salah");return["tegur",`Teguran ini melebihi ${TEGUR_AKSARA} aksara. Ringkaskan sedikit, ya.`]}
+ for(const k of ["tegur","nama"]){const x=tapisKesat(D(k));if(x){f.elements[k].classList.add("salah");return[k,`Ada perkataan yang kurang sopan (${samarKata(x)}), jadi teguran ini tak dapat dihantar. Tolong tulis semula dengan bahasa yang baik.`]}}
+ return null}
+const kiraAksara=()=>{const n=$("bt").elements.tegur.value.length,k=$("btk");k.textContent=`${n} / ${TEGUR_AKSARA} aksara`;k.classList.toggle("dekat",n>=TEGUR_AKSARA*.9)};
+$("bt").elements.tegur.addEventListener("input",kiraAksara);
+$("bt").addEventListener("reset",()=>setTimeout(kiraAksara));
 $("bt").onsubmit=async e=>{e.preventDefault();const f=e.target,m=$("btm"),b=f.querySelector("button"),s=$("bte"),D=k=>f.elements[k].value.trim();
+ if(b.disabled)return;
  ["nama","email","tegur"].forEach(k=>f.elements[k].classList.toggle("salah",!f.elements[k].value.trim()||!f.elements[k].checkValidity()));
  const x=f.querySelector(".salah");if(x){m.textContent=x.name=="email"&&D("email")?"Email itu nampak tak lengkap. Contohnya nama@gmail.com.":"Isi nama, email dan teguran dulu.";x.focus();return}
+ const sm=semakTegur(f);if(sm){s.hidden=true;m.textContent=sm[1];f.elements[sm[0]].focus();return}
  if(f.elements.madu.value)return;
+ const r0=rekodTegur();
+ if(r0.n>=TEGUR_HAD){s.hidden=true;m.textContent=`Kamu sudah hantar ${TEGUR_HAD} teguran hari ini. Jazakallahu khairan. Boleh hantar lagi esok, ya.`;return}
+ if(r0.h&&r0.h==capTegur(D("tegur"))){s.hidden=true;m.textContent="Teguran yang sama sudah dihantar. Kami akan semak, insya-Allah.";return}
  s.hidden=true;
  const gagal=t=>{m.textContent=t;s.hidden=false};
  if(!WEB3FORMS_KEY){gagal("Tekan butang ini untuk hantar terus dari app email kamu.");return}
  b.disabled=true;m.textContent="Menghantar…";
  const k=new AbortController(),had=setTimeout(()=>k.abort(),20000);
- try{const r=await fetch("https://api.web3forms.com/submit",{method:"POST",signal:k.signal,headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify({access_key:WEB3FORMS_KEY,subject:"Teguran untuk Nota Nur",from_name:"Nota Nur Studio",name:D("nama"),email:D("email"),message:D("tegur"),halaman:document.title})}),j=await r.json();if(!r.ok||String(j.success)!="true")throw 0;f.reset();m.textContent="Teguran sudah dihantar. Jazakallahu khairan."}
+ try{const r=await fetch("https://api.web3forms.com/submit",{method:"POST",signal:k.signal,headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify({access_key:WEB3FORMS_KEY,subject:"Teguran untuk Nota Nur",from_name:"Nota Nur Studio",name:D("nama"),email:D("email"),message:D("tegur"),halaman:document.title})}),j=await r.json();if(!r.ok||String(j.success)!="true")throw 0;
+  const r1=rekodTegur();r1.n++;r1.h=capTegur(D("tegur"));store("v2-tegur",JSON.stringify(r1));
+  f.reset();m.textContent="Teguran sudah dihantar. Jazakallahu khairan."+(r1.n>=TEGUR_HAD?` Had ${TEGUR_HAD} teguran untuk hari ini sudah cukup.`:"")}
  catch(err){gagal("Teguran tak dapat dihantar dari sini. Tulisan kamu masih ada, hantar guna email saja.")}
  clearTimeout(had);b.disabled=false};
 /* Pautan email dibina semasa ditekan, supaya ikut tulisan terkini */
-$("bte").onclick=e=>{const f=$("bt"),D=k=>f.elements[k].value.trim();
+$("bte").onclick=e=>{const f=$("bt"),D=k=>f.elements[k].value.trim(),sm=semakTegur(f);
+ if(sm){e.preventDefault();$("btm").textContent=sm[1];f.elements[sm[0]].focus();return}
  e.currentTarget.href="mailto:"+TEGUR_EMAIL+"?subject="+encodeURIComponent("Teguran untuk Nota Nur")+"&body="+encodeURIComponent(`${D("tegur")}\r\n\r\nNama: ${D("nama")}\r\nEmail: ${D("email")}\r\nHalaman: ${document.title}`)};
 const gerak=()=>{if(!tick){tick=true;requestAnimationFrame(progress)}};
 addEventListener("scroll",gerak,{passive:true});addEventListener("resize",gerak);
