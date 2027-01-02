@@ -360,8 +360,8 @@ mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 2px}
 .rasa li>button:hover{color:var(--em)}.rasa li>[aria-pressed=true]{padding-left:26px;font-weight:500}.rasa li>[aria-pressed=true]::before{transform:none}.rasa .jwb h3{display:none}.rasa .jwb .ar{padding-top:0}
 .jwb{display:flex;flex-direction:column;background:var(--blok);color:var(--rki);border-radius:var(--r3);padding:clamp(24px,3.2vw,46px)}
 :root[data-theme=dark] .jwb{box-shadow:inset 0 0 0 1px var(--line)}
-.jwb>*{animation:masuk .5s var(--ease)}.jwb h3{font-size:1rem;color:color-mix(in srgb,var(--rki) 84%,transparent);letter-spacing:0}
-.jwb .ar{margin:auto 0 18px;padding-top:22px;text-align:right;color:var(--warna-ayat);font:clamp(2.1rem,3.5vw,3.15rem)/1.95 Amiri,serif}.jwb .ar.sdg{font-size:clamp(1.7rem,2.5vw,2.2rem)}
+.jwb>*{animation:masuk .5s var(--ease)}.jwb h3{margin:0;font:600 clamp(1.3rem,1.9vw,1.6rem)/1.3 var(--tajuk);color:var(--rki);letter-spacing:0}
+.jwb .ar{margin:14px 0 16px;padding-top:0;text-align:right;color:var(--warna-ayat);font:clamp(2.1rem,3.5vw,3.15rem)/1.95 Amiri,serif}.jwb .ar.sdg{font-size:clamp(1.7rem,2.5vw,2.2rem)}
 .jwb blockquote{margin:0;max-width:46ch;text-align:left;font:1.16rem/1.62 var(--tajuk);color:var(--rki)}.jwb .src{color:color-mix(in srgb,var(--rki) 80%,transparent)}
 .jwb .alatq{justify-content:flex-start;margin:12px 0 0 -10px}.jwb .cp{color:color-mix(in srgb,var(--rki) 86%,transparent)}.jwb .cp:hover,.jwb .cp[data-st=main]{color:var(--rki);background:color-mix(in srgb,var(--rki) 11%,transparent)}
 .jwb .renung{margin-top:18px;padding-top:20px;border-top:1px solid color-mix(in srgb,var(--rki) 18%,transparent);font:1.1rem/1.55 var(--tajuk)}.jwb .renung b{display:block;margin-bottom:4px;font:600 .88rem var(--ui);color:color-mix(in srgb,var(--rki) 80%,transparent)}
@@ -635,23 +635,203 @@ footer::before{content:"";display:block;height:22px;background:var(--pola);backg
 @media(max-width:1280px){.cari{width:44px;padding:0;gap:0;justify-content:center;font-size:0}.cari svg{width:20px;height:20px}.cari kbd{display:none}}
 @media(max-width:1100px){.top .dalam{gap:12px}.top nav a{padding:8px 11px;font-size:.86rem}.logo{font-size:1.2rem}}
 </style>
+<style id="aliran-baru">
+/* ===== PREVIEW ALIRAN BARU ===== */
+.pv-pita{position:relative;z-index:6;background:var(--cahaya);color:#1f2a1c;font:600 .86rem/1.4 var(--ui);text-align:center;padding:6px 16px}
+.pv-pita button{font:inherit;color:inherit;text-decoration:underline;text-underline-offset:3px;margin-left:6px;min-height:32px}
+.top nav .mm{position:relative;display:inline-flex;align-items:center;gap:3px;color:color-mix(in srgb,var(--rki) 82%,transparent);font-size:.94rem;padding:12px 9px 12px 12px;transition:color var(--t)}
+.top nav .mm svg.ic{width:15px;height:15px;opacity:.75;transition:transform var(--t) var(--ease)}
+.top nav .mm[aria-expanded=true] svg.ic{transform:rotate(180deg)}
+.top nav .mm:hover,.top nav .mm[aria-expanded=true],.top nav .mm[aria-current]{color:var(--rki)}
+.top nav .mm::after{content:"";position:absolute;left:50%;bottom:4px;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:var(--emas);transform:scale(0);transition:transform var(--t) var(--ease)}
+.top nav .mm[aria-current]::after{transform:none}
+.mega{position:absolute;left:0;right:0;top:100%;background:var(--rk);color:var(--rki);border-top:1px solid color-mix(in srgb,var(--rki) 12%,transparent);box-shadow:0 30px 50px -24px #0009;max-height:calc(100dvh - 100px);overflow:auto;overscroll-behavior:contain;transform-origin:top;animation:mega .3s var(--ease)}
+@keyframes mega{from{opacity:0;transform:translateY(-10px)}}
+@keyframes megaTutup{to{opacity:0;transform:translateY(-8px)}}
+@keyframes megaIsi{from{opacity:0;transform:translateY(10px)}}
+.mega.tutup{animation:megaTutup .19s ease-in forwards;pointer-events:none}
+.mega.ubah{overflow:hidden}
+.isi-m>*{animation:megaIsi .36s var(--ease) backwards}.isi-m>:nth-child(2){animation-delay:.05s}.isi-m>:nth-child(3){animation-delay:.1s}
+.top .mega .dalam{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(240px,.85fr);gap:28px clamp(28px,4vw,64px);height:auto;align-items:start;padding-block:26px 28px}
+.mega h3{font:600 .82rem/1.3 var(--ui);color:color-mix(in srgb,var(--rki) 62%,transparent);margin-bottom:10px}
+.mega ul{list-style:none;margin:0;padding:0}
+.mega li a,.mega li button{display:flex;align-items:center;gap:8px;min-height:38px;padding:4px 0;color:color-mix(in srgb,var(--rki) 86%,transparent);text-decoration:none;font-size:.98rem;text-align:left;transition:color var(--t)}
+.mega li a:hover,.mega li button:hover{color:var(--cahaya)}
+.mega li a:has(small){display:grid;gap:1px;align-content:center;padding:6px 0}
+.mega li small{color:color-mix(in srgb,var(--rki) 58%,transparent);font-size:.84rem}
+.mega a.kuat{font:500 1.24rem/1.3 var(--tajuk);color:var(--rki)}
+.mega li ul{margin:2px 0 14px;padding-left:14px;border-left:1px solid color-mix(in srgb,var(--rki) 16%,transparent)}
+.kadm{background:color-mix(in srgb,var(--rki) 7%,transparent);border-radius:var(--r2);padding:20px 22px}
+.kadm b{display:block;font:500 1.15rem/1.3 var(--tajuk);margin-bottom:6px}
+.kadm p{color:color-mix(in srgb,var(--rki) 78%,transparent);font-size:.92rem;line-height:1.55;margin-bottom:14px}
+.kadm .btn{min-height:42px;padding:0 18px;font-size:.92rem}
+.mega .btn.utama{background:var(--btn);border-color:var(--btn);color:var(--btnk)}
+.mega a.kakim{display:inline-flex;align-items:center;gap:6px;min-height:44px;margin-top:12px;color:var(--rki);font-weight:600;text-decoration:none;transition:color var(--t)}
+.mega a.kakim:hover{color:var(--cahaya)}
+.mega a.kakim svg.ic{width:17px;transition:transform var(--t) var(--ease)}
+.mega a.kakim:hover svg.ic{transform:translateX(3px)}
+.top nav .mm{transition:color var(--t),background-color var(--t)}
+@media(prefers-reduced-motion:reduce){.mega,.mega.tutup,.isi-m>*{animation:none}}
+/* Jejak laluan */
+.remah ol{list-style:none;margin:0 0 0 -2px;padding:0;display:flex;flex-wrap:wrap;align-items:center;font-size:.92rem;color:color-mix(in srgb,var(--rki) 72%,transparent)}
+.remah li{display:flex;align-items:center}
+.remah li+li::before{content:"/";margin:0 9px;opacity:.5}
+.remah a{display:inline-flex;align-items:center;min-height:44px;color:color-mix(in srgb,var(--rki) 84%,transparent);text-decoration:none}
+.remah a:hover{color:var(--rki);text-decoration:underline}
+.remah [aria-current]{color:var(--rki)}
+@media(min-width:761px){.kepala .balik.adajejak{display:none}}
+@media(max-width:760px){.remah{display:none}}
+.cipn{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.cipn a{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:20px;border:1px solid color-mix(in srgb,var(--rki) 30%,transparent);color:color-mix(in srgb,var(--rki) 88%,transparent);font:500 .88rem var(--ui);text-decoration:none;transition:border-color var(--t),color var(--t)}
+.cipn a:hover{border-color:var(--rki);color:var(--rki)}
+.cipn svg.ic{width:15px;height:15px}
+/* Pintasan laman utama */
+.pintas{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;margin:0 calc(var(--tepi)*-1);padding:28px var(--tepi) 0}
+.pintas::-webkit-scrollbar{display:none}
+.pintas a{flex:none;display:grid;justify-items:center;align-content:start;gap:8px;width:92px;padding:8px 2px;color:var(--ink);text-decoration:none;font:500 .86rem/1.3 var(--ui);text-align:center;transition:color var(--t)}
+.pintas a:first-child{margin-left:auto}.pintas a:last-child{margin-right:auto}
+.pintas i{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:var(--tint);color:var(--em);transition:background var(--t),color var(--t)}
+.pintas i svg.ic{width:24px;height:24px}
+.pintas a:hover{color:var(--em)}.pintas a:hover i{background:var(--em);color:var(--card)}
+.pintas+.hati{padding-top:clamp(36px,5vw,64px)}
+/* Terokai */
+.lompat{position:sticky;top:calc(68px + env(safe-area-inset-top,0px));z-index:3;background:var(--bg);border-bottom:1px solid var(--line)}
+@media(max-width:940px){.lompat{top:calc(58px + env(safe-area-inset-top,0px))}}
+.lompat .tabs button{flex:none;min-height:52px;padding:0 14px;color:var(--mute);font-weight:500;font-size:.95rem;transition:color var(--t)}
+.lompat .tabs button:hover{color:var(--em)}
+.lompat .tabs button:first-child{margin-left:-14px}
+.peta-n .bhg{scroll-margin-top:64px}
+.laluan{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr));gap:16px}
+.laluan a{display:grid;gap:8px;align-content:start;padding:24px;border-radius:var(--r2);background:var(--tint);color:var(--ink);text-decoration:none;transition:transform .2s var(--ease)}
+.laluan a:hover{transform:translateY(-2px)}
+.laluan svg.ic{width:26px;height:26px;color:var(--em)}
+.laluan b{font:500 1.3rem/1.3 var(--tajuk)}
+.laluan span{color:var(--mute)}
+.dsurah{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(360px,100%),1fr));gap:20px}
+.dsurah article{background:var(--card);border:1px solid var(--line);border-radius:var(--r2);padding:22px 24px 6px}
+.dsurah header{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.dsurah h3{font:500 1.45rem/1.25 var(--tajuk)}
+.dsurah h3 a{color:var(--ink);text-decoration:none}.dsurah h3 a:hover{color:var(--em)}
+.dsurah .ari{font-size:1.55rem;color:var(--arab)}
+.maju{height:6px;border-radius:3px;background:var(--tint);margin:14px 0 6px;overflow:hidden}
+.maju i{display:block;height:100%;background:var(--em);border-radius:3px}
+small.mj{color:var(--mute);font-size:.88rem}
+.drow{list-style:none;margin:12px 0 0;padding:0}
+.drow li{border-top:1px solid var(--line)}
+.drow a{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:60px;padding:10px 0;color:var(--ink);text-decoration:none}
+.drow a:hover{color:var(--em)}
+.drow b{display:block;font-weight:600;line-height:1.35}
+.drow small{display:flex;flex-wrap:wrap;align-items:center;gap:4px;color:var(--mute);font-size:.86rem;margin-top:3px}
+.drow small svg.ic{width:15px;height:15px}
+.drow>li>a>svg.ic{color:var(--mute)}
+.drow.dkol{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:0 clamp(28px,4vw,64px);margin:0}
+.cip{display:flex;flex-wrap:wrap;gap:10px;list-style:none;margin:0;padding:0}
+.cip a{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 18px;border-radius:23px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:500;text-decoration:none;transition:border-color var(--t),color var(--t)}
+.cip a:hover{border-color:var(--em);color:var(--em)}
+.cip small{color:var(--mute);font-size:.84rem}
+.nota2 .m,.nota2 .m2{grid-column:1/-1;color:var(--mute);font:500 .88rem/1.4 var(--ui)}
+.nota2 .m2{color:var(--em)}
+/* Video */
+.kira-v{color:var(--mute);font-size:.95rem}
+.ketv{color:var(--mute);margin:-12px 0 20px;max-width:60ch}
+.vid{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.vid li{display:grid;grid-template-columns:150px minmax(0,1fr) auto;gap:8px 22px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line)}
+.vid b{display:block;font:500 1.15rem/1.35 var(--tajuk)}
+.vid small{color:var(--mute);font-size:.88rem}
+.vaksi{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;align-items:center}
+.vaksi .btn svg.ic{width:16px;height:16px}
+.nanti{color:var(--mute);font-size:.88rem;padding:0 8px}
+.tb{position:relative;display:block;aspect-ratio:16/9;border-radius:var(--r1);overflow:hidden;background:linear-gradient(135deg,var(--k1),var(--k3))}
+.tb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tb i{position:absolute;inset:0;display:grid;place-items:center}
+.tb i svg.ic{width:40px;height:40px;padding:10px;border-radius:50%;background:#000000a6;color:#fff;fill:#fff;stroke:none}
+@media(max-width:700px){.vid li{grid-template-columns:112px minmax(0,1fr)}.vaksi{grid-column:1/-1;justify-content:flex-start}}
+/* Kad kuliah dan Ke mana lepas ini, dalam nota */
+.kuliah{margin:3.4em 0 0}
+.teks .kuliah h2{margin-top:0}
+.kv{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:20px;align-items:center;padding:14px;border:1px solid var(--line);border-radius:var(--r2);background:var(--card);color:var(--ink);text-decoration:none;font-family:var(--ui);transition:border-color var(--t)}
+.kv:hover{border-color:var(--em)}
+.kvt{display:grid;gap:6px}
+.kvt small{color:var(--mute);font-size:.86rem;line-height:1.4}
+.kvt b{font:500 1.25rem/1.3 var(--tajuk)}
+.kvt em{font-style:normal;color:var(--em);font-weight:600;font-size:.95rem;display:inline-flex;align-items:center;gap:6px}
+.kvt em svg.ic{width:16px;height:16px}
+.teks .kuliah p{font-size:.92em;color:var(--mute);margin:12px 0 0}
+@media(max-width:560px){.kv{grid-template-columns:1fr}}
+.teruskan{margin-top:48px;font-family:var(--ui)}
+.teks .teruskan .tlbl{font:600 .92rem var(--ui);color:var(--mute);margin:0 0 12px}
+.teruskan>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:12px}
+.teruskan a{display:grid;gap:4px;align-content:start;padding:16px 18px;border-radius:var(--r1);background:var(--tint);color:var(--ink);text-decoration:none;font-size:1rem;line-height:1.4;transition:background var(--t)}
+.teruskan a:hover{background:color-mix(in srgb,var(--em) 16%,var(--card))}
+.teruskan small{color:var(--mute);font-size:.84rem}
+.teruskan b{font-weight:600}
+/* Mula di sini */
+.soal{display:grid;gap:30px;max-width:860px}
+.soal fieldset{border:0;margin:0;padding:0;min-width:0}
+.soal legend{font:500 clamp(1.3rem,2.4vw,1.6rem)/1.3 var(--tajuk);margin-bottom:14px;padding:0}
+.soal legend small{display:block;font:500 .85rem var(--ui);color:var(--mute);margin-bottom:4px}
+.pilihq{display:flex;flex-wrap:wrap;gap:10px}
+.pilihq button{min-height:48px;padding:0 20px;border-radius:24px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:600;transition:background var(--t),border-color var(--t),color var(--t)}
+.pilihq button:hover{border-color:var(--em)}
+.pilihq button[aria-pressed=true]{background:var(--em);border-color:var(--em);color:var(--card)}
+.cadang{margin-top:44px;padding-top:34px;border-top:1px solid var(--line)}
+.cadang h2{font-size:clamp(1.6rem,3vw,2.2rem);margin-bottom:8px}
+.cadang>p{color:var(--mute);margin-bottom:22px;max-width:62ch}
+.cadang .ulang{margin-top:22px}
+/* Apa yang baru (preview sahaja) */
+.baru{list-style:none;margin:0;padding:0}
+.baru li{border-top:1px solid var(--line)}
+.baru a{display:block;padding:14px 4px;color:var(--ink);text-decoration:none}
+.baru a:hover b{color:var(--em)}
+.baru li:not(:has(a)){padding:14px 4px}
+.baru b{display:block;font-weight:600;margin-bottom:3px}
+.baru span{display:block;color:var(--mute);font-size:.92rem;line-height:1.5}
+/* Ikut design Lazuardi + Subuh: menu pil, kotak bucu tajam, garis emas */
+.top nav .mm{border-radius:999px;padding:8px 12px 8px 16px;font-weight:500;letter-spacing:0;font-size:.9rem;white-space:nowrap}
+.top nav .mm::after{display:none}
+.top nav .mm[aria-current]{background:color-mix(in srgb,var(--emas) 22%,transparent);color:var(--rki)}
+.top nav .mm[aria-expanded=true]{background:color-mix(in srgb,var(--rki) 10%,transparent);color:var(--rki)}
+@media(max-width:1100px){.top nav .mm{padding:8px 8px 8px 11px;font-size:.86rem}}
+.mega{border-top:1px solid color-mix(in srgb,var(--emas) 30%,transparent)}
+.kadm{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--emas) 30%,transparent)}
+.pintas i{border-radius:0;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--emas) 30%,transparent)}
+.dsurah article{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--emas) 22%,transparent)}
+.dsurah h3,.laluan b,.kadm b,.vid b,.kvt b{font-family:var(--tajuk);font-weight:600}
+.maju,.maju i{border-radius:0}
+.maju i{background:linear-gradient(90deg,var(--cahaya-lembut),var(--emas))}
+/* Perkataan ayat di laman utama: tiada kotak bila ditekan. Perkataan yang dipilih tetap bertukar emas */
+.ayat button{-webkit-tap-highlight-color:transparent;border-radius:0}
+.ayat button:focus,.ayat button:focus-visible{outline:none}
+/* Menu Tadabbur: nama surah di kiri, bahagiannya keluar di kanan bila disentuh cursor */
+.ss{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:0 24px;align-items:stretch}
+.mega .sn a.kuat{justify-content:space-between;width:100%;padding:6px 8px 6px 0}
+.sn a svg.ic{width:16px;height:16px;opacity:0;transform:translateX(-4px);transition:opacity var(--t),transform var(--t) var(--ease)}
+.mega .sn a.on{color:var(--cahaya)}
+.sn a.on svg.ic{opacity:1;transform:none}
+.sp{border-left:1px solid color-mix(in srgb,var(--rki) 16%,transparent);padding-left:20px}
+.sp .spt{font:600 .8rem/1.3 var(--ui);color:color-mix(in srgb,var(--rki) 58%,transparent);margin:10px 0 4px}
+.sp.baru{animation:megaIsi .3s var(--ease)}
+@media(prefers-reduced-motion:reduce){.sp.baru{animation:none}}
+/* Ayat utama: perkataan lain pudar sedikit, perkataan yang disentuh jadi emas */
+#ayat.pilih .ayat button:not(.a),#ayat.pilih .maksud span:not(.a){opacity:.42}
+</style>
 </head>
 <body>
 <a class="skip" href="#app" onclick="event.preventDefault();event.stopPropagation();document.getElementById('app').focus()">Terus ke kandungan</a>
 <header class="top"><div class="dalam"><a class="logo" href="#"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 12.500c-1 3-1 5-.500 6.500C6 24 10.500 26.500 16 26.500c7 0 11.500-4 11.500-10.500 0-2.500-.700-5-1.800-7.500" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><circle cx="15.500" cy="13" r="3" fill="#ffc64d"/></svg>Nota Nur Studio</a>
-<nav aria-label="Utama"><a href="#surah" data-n="surah">Surah</a><a href="#asmaul-husna" data-n="asmaul-husna">Asmaul Husna</a><a href="#zikir" data-n="zikir">Zikir</a><a href="#kids" data-n="kids">Kids</a><a href="#nota-aku" data-n="nota-aku">Nota Aku</a></nav>
+<nav aria-label="Utama"><button class="mm" type="button" data-mm="tadabbur" data-n="surah" aria-expanded="false" aria-controls="mega">Tadabbur<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><button class="mm" type="button" data-mm="asmaul" data-n="asmaul-husna" aria-expanded="false" aria-controls="mega">Asmaul Husna<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><button class="mm" type="button" data-mm="zikir" data-n="zikir" aria-expanded="false" aria-controls="mega">Zikir<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><button class="mm" type="button" data-mm="kids" data-n="kids" aria-expanded="false" aria-controls="mega">Kids<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><a href="#nota-aku" data-n="nota-aku">Nota Aku</a></nav>
 <button class="cari" data-buka="C"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14M16 16l4.5 4.5"/></svg>Cari dalam nota <kbd>/</kbd></button>
-<button class="bulat set" data-buka="L" aria-label="Senarai surah dan nota" title="Senarai surah dan nota"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button><button class="bulat set" data-buka="R" aria-label="Setting bacaan" title="Setting bacaan" style="margin:0 -10px 0 -16px"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9M15 4.8v4.4M9 14.8v4.4"/></svg></button><button class="bulat menu" data-buka="R" aria-label="Setting bacaan"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9M15 4.8v4.4M9 14.8v4.4"/></svg></button></div><div id="bar" aria-hidden="true"></div></header>
+<button class="bulat set" data-buka="L" aria-label="Senarai surah dan nota" title="Senarai surah dan nota"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button><button class="bulat set" data-buka="R" aria-label="Setting bacaan" title="Setting bacaan" style="margin:0 -10px 0 -16px"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9M15 4.8v4.4M9 14.8v4.4"/></svg></button><button class="bulat menu" data-buka="R" aria-label="Setting bacaan"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9M15 4.8v4.4M9 14.8v4.4"/></svg></button></div><div id="bar" aria-hidden="true"></div><div class="mega" id="mega" hidden></div></header>
 <main id="app" tabindex="-1"></main>
 <noscript><p style="padding:40px">Website ini perlukan JavaScript. Hidupkan JavaScript dalam browser untuk membaca nota.</p></noscript>
 <footer><div class="dalam"><div class="tiang">
 <div><a class="logo" href="#"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 12.500c-1 3-1 5-.500 6.500C6 24 10.500 26.500 16 26.500c7 0 11.500-4 11.500-10.500 0-2.500-.700-5-1.800-7.500" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><circle cx="15.500" cy="13" r="3" fill="#ffc64d"/></svg>Nota Nur Studio</a><p class="visi">Supaya kita bukan sekadar membaca Al-Quran, tapi berhenti dan memikirkannya.</p></div>
-<div><h2>Pautan</h2><ul><li><a href="#surah">Tadabbur surah</a></li><li><a href="#asmaul-husna">Asmaul Husna</a></li><li><a href="#zikir">Zikir harian</a></li><li><a href="#kids">Cerita kids</a></li><li><a href="#nota-aku">Nota Aku</a></li></ul></div>
+<div><h2>Terokai</h2><ul><li><a href="#mula">Mula di sini</a></li><li><a href="#terokai">Peta semua nota</a></li><li><a href="#surah">Tadabbur surah</a></li><li><a href="#asmaul-husna">Asmaul Husna</a></li><li><a href="#zikir">Zikir harian</a></li><li><a href="#kids">Cerita kids</a></li><li><a href="#topik">Ikut topik</a></li><li><a href="#video">Video kuliah</a></li><li><a href="#nota-aku">Nota Aku</a></li></ul></div>
 <div><h2>Tempat kami menyemak</h2><ul><li><a href="https://quran.com" target="_blank" rel="noopener">quran.com</a></li><li><a href="https://sunnah.com" target="_blank" rel="noopener">sunnah.com</a></li><li><a href="https://dorar.net" target="_blank" rel="noopener">dorar.net</a></li><li><a href="https://tafsir.app" target="_blank" rel="noopener">Al-Bahith Al-Qurani</a></li></ul></div>
 <div><h2>Belajar lagi</h2><ul><li><a href="https://www.youtube.com/@SyababWay" target="_blank" rel="noopener">YouTube Syabab Way</a></li><li><a href="https://www.youtube.com/c/GhulamAlDakwah" target="_blank" rel="noopener">YouTube Ghulam Al Dakwah</a></li><li><a href="https://shakinakushairi-code.github.io/ilm-notes/" target="_blank" rel="noopener">Ilm Class Notes</a></li></ul></div>
 </div><div class="tegur"><div><h2>Jumpa silap? Tolong tegur.</h2><p>Nota peribadi yang disusun oleh Syabab Way. Kalau ada yang silap, silap itu daripada kami. Beritahu kami, supaya kami boleh betulkan.</p><details class="panduan"><summary>Garis panduan teguran</summary><ol><li>Tegur dengan baik dan beradab. Teguran yang ada perkataan kesat tak akan dihantar.</li><li>Fokus pada isi nota: ayat, hadis, terjemahan, ejaan, atau cadangan untuk nota.</li><li>Sebut nota mana yang silap, dan sertakan rujukan kalau ada, contohnya nombor ayat atau hadis.</li><li>Setiap teguran paling panjang 1000 aksara. Setiap orang boleh hantar 3 teguran sehari, jadi kalau banyak, gabungkan dalam satu teguran.</li><li>Jangan hantar iklan, pautan yang tak berkaitan, atau teguran yang sama berulang kali.</li><li>Email kamu hanya digunakan untuk membalas teguran.</li></ol></details><span class="walla" lang="ar" dir="rtl">وَاللَّهُ أَعْلَمُ</span></div>
 <form class="borang" id="bt" novalidate><label>Nama<input name="nama" type="text" autocomplete="name" required maxlength="80"></label><label>Email<input name="email" type="email" autocomplete="email" required maxlength="120" placeholder="nama@gmail.com"></label><label class="penuh">Teguran atau cadangan<textarea name="tegur" required maxlength="1000" aria-describedby="btk" placeholder="Nota mana, dan apa yang perlu dibetulkan?"></textarea></label><small class="kira" id="btk">0 / 1000 aksara</small><input class="madu" name="madu" tabindex="-1" autocomplete="off" aria-hidden="true"><div class="hantar"><button class="btn" type="submit">Hantar teguran</button><small id="btm" role="status">Email kamu hanya digunakan untuk membalas teguran.</small><a class="btn" id="bte" href="mailto:" hidden>Hantar guna email</a></div></form></div></div></footer>
-<nav class="bawah" aria-label="Pintasan"><a href="#" data-n=""><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 12 4l8 7v9h-5.500v-6h-5v6H4z"/></svg>Utama</a><a href="#surah" data-n="surah"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C10 5 7 4.5 4 5v13.5c3-.5 6 0 8 1.500 2-1.500 5-2 8-1.500V5c-3-.5-6 0-8 1.500zM12 6.500V20"/></svg>Surah</a><button data-buka="C"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14M16 16l4.5 4.5"/></svg>Cari</button><a href="#nota-aku" data-n="nota-aku"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20S4 15 4 9.300A4.300 4.300 0 0 1 12 7a4.300 4.300 0 0 1 8 2.300C20 15 12 20 12 20"/></svg>Nota Aku</a><button data-buka="L"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>Senarai</button></nav>
+<nav class="bawah" aria-label="Pintasan"><a href="#" data-n=""><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 12 4l8 7v9h-5.500v-6h-5v6H4z"/></svg>Utama</a><a href="#terokai" data-nb="terokai"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18M15.5 8.5l-2 5-5 2 2-5z"/></svg>Terokai</a><button data-buka="C"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14M16 16l4.5 4.5"/></svg>Cari</button><a href="#nota-aku" data-n="nota-aku"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20S4 15 4 9.300A4.300 4.300 0 0 1 12 7a4.300 4.300 0 0 1 8 2.300C20 15 12 20 12 20"/></svg>Nota Aku</a><button data-buka="L"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>Senarai</button></nav>
 <div id="toast" role="status"></div>
 <dialog id="L" class="tepi" aria-labelledby="hL"><header><h2 id="hL">Senarai nota</h2><button class="bulat" data-close aria-label="Tutup"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></header>
 <div class="seg"><button data-tab="surah" class="on" aria-pressed="true">Surah</button><button data-tab="ilmu" aria-pressed="false">Lain-lain</button><button data-tab="aku" aria-pressed="false">Nota Aku</button></div>
@@ -1282,7 +1462,7 @@ function home(){
 <div class="ayat" lang="ar" dir="rtl">${AYAT.map((w,i)=>`<button data-i="${i}" style="--i:${i}">${w[0]}</button>`).join(" ")}</div>
 <div class="kaki"><div><p class="maksud">${AYAT.map((w,i)=>`<span data-i="${i}" style="--i:${i}">${w[1]}</span>`).join(" ")} <span data-i="6" style="--i:6">mengambil peringatan.</span></p><small>Surah Sad, ayat 29. Sentuh satu perkataan untuk lihat maksudnya.</small></div>
 <div class="aksi"><a class="btn utama" href="#${a.id}"><span>${last?"Sambung: "+esc(last.title):"Mula dengan Surah Al-Kahf"}</span></a><a class="btn" href="#surah">Pilih surah</a></div></div></div></div></section>
-<div class="dalam">${bahagianHati()}
+<div class="dalam">${pintas()}${bahagianHati()}
 <section class="bhg"><header><h2>Tadabbur surah</h2><a class="lihat" href="#surah">Semua surah ${ic("kanan")}</a></header><div class="surah3">${SURAHS.map(s=>`<article class="panel gelap" data-tema="${temaS(s)}"><a class="lukis" data-lukis href="#surah-${s.id}" tabindex="-1" aria-hidden="true">${lukis(s.id)}</a><div class="isi3"><h3><a href="#surah-${s.id}">Surah ${s.name}</a><span lang="ar" dir="rtl">${namaArab(s.no)}</span></h3><ul class="senarai">${s.parts.map(p=>`<li><a href="#${p.id}">${esc(p.title)}${sdh(p)||ic("kanan")}</a></li>`).join("")}</ul></div></article>`).join("")}</div></section>
 <section class="bhg" id="b-asmaul-husna"><header><h2>Asmaul Husna</h2></header><div class="nama">${by("Asmaul Husna").map(n=>`<a href="#${n.id}"><div><h3>${esc(n.title)}${sdh(n)}</h3><p>${esc(n.terjemah||"")}</p></div><span class="g" data-lukis lang="ar" dir="rtl">${n.ar||""}</span></a>`).join("")}</div></section>
 <section class="bhg" id="b-zikir">${by("Zikir").map(n=>`<a class="zik gelap" data-tema="zikir" href="#${n.id}"><span class="lukis" data-lukis>${lukis(n.id)}</span><div><h2>${esc(n.title)}</h2><p>${esc(n.terjemah||"")}</p><span class="btn utama">Mula berzikir</span></div></a>`).join("")}</section></div>
@@ -1294,7 +1474,7 @@ function home(){
 }
 
 /* ----- Kepala halaman ----- */
-const kepala=(o)=>`<header class="kepala rangka ${o.art?"ada":""} ${o.art||o.huruf?"":"kecil"}">${o.art?`<div class="lukis">${lukis(o.art)}</div>`:""}<div class="dalam"><div>${o.balik?`<a class="balik" href="#${o.balik[0]}">${ic("kiri")}${o.balik[1]}</a>`:""}<h1 tabindex="-1">${esc(o.t)}</h1>${o.meta?`<p class="meta">${o.meta}</p>`:""}${o.aksi||""}</div>${o.huruf?`<div class="huruf" lang="ar" dir="rtl">${o.huruf}</div>`:""}${o.sisi?`<div class="sisi">${o.sisi}</div>`:""}</div></header>`;
+const kepala=(o)=>`<header class="kepala rangka ${o.art?"ada":""} ${o.art||o.huruf?"":"kecil"}">${o.art?`<div class="lukis">${lukis(o.art)}</div>`:""}<div class="dalam"><div>${o.balik?`<a class="balik${o.jejak?" adajejak":""}" href="#${o.balik[0]}">${ic("kiri")}${o.balik[1]}</a>`:""}${o.jejak?`<nav class="remah" aria-label="Laluan"><ol>${o.jejak.map(j=>`<li><a href="#${j[0]}">${esc(j[1])}</a></li>`).join("")}<li aria-current="page">${esc(o.t)}</li></ol></nav>`:""}<h1 tabindex="-1">${esc(o.t)}</h1>${o.meta?`<p class="meta">${o.meta}</p>`:""}${o.chip||""}${o.aksi||""}</div>${o.huruf?`<div class="huruf" lang="ar" dir="rtl">${o.huruf}</div>`:""}${o.sisi?`<div class="sisi">${o.sisi}</div>`:""}</div></header>`;
 
 /* ----- Senarai 114 surah ----- */
 let tapis="semua";
@@ -1307,8 +1487,8 @@ function index(){
 }
 /* ----- Halaman surah: nota yang ada, dan peta semua ayatnya ----- */
 function surah(no,s){const[,nm,ar,ay]=SENARAI[no-1],ada=new Map(s?verses(s).filter(a=>a[0]!="Muqaddimah"):[]);
- app.innerHTML=kepala({t:"Surah "+nm,...(s?{art:s.id}:{huruf:ar}),balik:["surah","Semua surah"],meta:`Surah ke-${no}, ${ay} ayat. ${s?s.parts.length+" nota setakat ini.":"Belum ada nota, tapi setiap ayatnya boleh dibaca."}`,aksi:`<div class="aksi"><a class="btn ${s?"":"utama"}" href="#ayat-${no}-1">${ic("dalam")}Baca dari ayat 1</a></div>`})+`<div class="dalam isi-hal">${s?`<section class="bhg"><header><h2>Nota</h2></header><ul class="nota2">${s.parts.map(p=>`<li><a href="#${p.id}"><b>${esc(p.title)}</b>${sdh(p)||ic("kanan")}${p.rumusan?`<p>${esc(p.rumusan)}</p>`:""}</a></li>`).join("")}</ul></section>`:""}
-<section class="bhg"><header><h2>Pilih ayat</h2></header><p class="ketpeta">${ada.size?"Kotak emas membuka nota. Yang lain membuka ayat itu dengan terjemahan, perkata, audio dan tafsir.":"Setiap nombor membuka ayat itu dengan terjemahan, perkata, audio dan tafsir."}</p><ol class="peta">${[...Array(ay)].map((_,i)=>{const a=i+1,n=ada.get(a);return `<li><a ${n?'class="ada"':""} href="#${n||`ayat-${no}-${a}`}" aria-label="Ayat ${a}${n?", ada nota":""}">${a}</a></li>`}).join("")}</ol></section></div>`;
+ app.innerHTML=kepala({t:"Surah "+nm,...(s?{art:s.id}:{huruf:ar}),balik:["surah","Semua surah"],jejak:[["","Utama"],["terokai~tadabbur","Tadabbur"]],meta:`Surah ke-${no}, ${ay} ayat. ${s?s.parts.length+" nota setakat ini.":"Belum ada nota, tapi setiap ayatnya boleh dibaca."}`,aksi:`<div class="aksi"><a class="btn ${s?"":"utama"}" href="#ayat-${no}-1">${ic("dalam")}Baca dari ayat 1</a></div>`})+`<div class="dalam isi-hal">${s?`<section class="bhg"><header><h2>Nota</h2></header><ul class="nota2">${s.parts.map(p=>`<li><a href="#${p.id}"><b>${esc(p.title)}</b>${sdh(p)||ic("kanan")}${p.rumusan?`<p>${esc(p.rumusan)}</p>`:""}</a></li>`).join("")}</ul></section>`:""}
+<section class="bhg"><header><h2>Pilih ayat</h2></header><p class="ketpeta">${ada.size?"Kotak emas membuka nota. Yang lain membuka ayat itu dengan terjemahan, perkata, audio dan tafsir.":"Setiap nombor membuka ayat itu dengan terjemahan, perkata, audio dan tafsir."}</p><ol class="peta">${[...Array(ay)].map((_,i)=>{const a=i+1,n=ada.get(a);return `<li><a ${n?'class="ada"':""} href="#${n||`ayat-${no}-${a}`}" aria-label="Ayat ${a}${n?", ada nota":""}">${a}</a></li>`}).join("")}</ol></section>${kuliahSurah(no)}</div>`;
 }
 /* ----- Nota Aku: favorite dan catatan ----- */
 const minggu=()=>{const h=["Ahd","Isn","Sel","Rab","Kha","Jum","Sab"],k=new Date();return `<ul class="minggu" aria-label="Hari membaca minggu ini">${[...Array(7)].map((_,i)=>{const d=new Date(k.getFullYear(),k.getMonth(),k.getDate()-6+i),on=hariBaca.includes(tarikh(d));return `<li class="${on?"on":""} ${i==6?"kini":""}"><i aria-hidden="true"></i>${h[d.getDay()]}<span class="vh">${on?", membaca":", tiada bacaan"}</span></li>`}).join("")}</ul>`};
@@ -1346,13 +1526,14 @@ function note(n){
  const mins=Math.max(1,Math.round(n.text.split(" ").length/180)),long=n.text.length>1500,g=ALL.filter(x=>x.grp==n.grp),i=g.indexOf(n),pos=+store("pos-"+n.id)||0,name=n.cat=="Asmaul Husna"&&n.ar;
  const meta=[n.s?n.sub:name?n.terjemah:"",n.counter?"":`Lebih kurang ${mins} minit bacaan`].filter(Boolean).map(esc).join(". ").replace(" · ",", ");
  const nb=(x,k,t)=>x?`<a class="${k}" href="#${x.id}"><small>${t}</small>${esc(x.title)}</a>`:"";
- app.innerHTML=kepala({t:n.title,art:name?"":n.s?n.s.id:n.id,huruf:name,balik:n.s?["surah-"+n.s.id,"Surah "+n.s.name]:[{"Asmaul Husna":"asmaul-husna",Zikir:"zikir",Kids:"kids"}[n.cat]||"",n.cat],meta,aksi:`<div class="aksi"><button class="btn" id="bs">${ic("hati")}<span></span></button><button class="btn" id="bp">${ic("pdf")}<span>Download PDF</span></button></div>`})
+ app.innerHTML=kepala({t:n.title,art:name?"":n.s?n.s.id:n.id,huruf:name,balik:n.s?["surah-"+n.s.id,"Surah "+n.s.name]:[{"Asmaul Husna":"asmaul-husna",Zikir:"zikir",Kids:"kids"}[n.cat]||"",n.cat],jejak:jejakN(n),chip:chipN(n),meta,aksi:`<div class="aksi"><button class="btn" id="bs">${ic("hati")}<span></span></button><button class="btn" id="bp">${ic("pdf")}<span>Download PDF</span></button>${VID.has(n.id)?`<button class="btn" id="bv">${ic("video")}<span>Tonton kuliah</span></button>`:""}</div>`})
  +(n.s&&g.length>1?`<nav class="jalur" aria-label="Bahagian surah"><div class="dalam"><div class="tabs">${g.map(x=>`<a href="#${x.id}" ${x==n?'aria-current="page"':""}>${esc(x.title.split(":")[0])}</a>`).join("")}</div></div></nav>`:"")
  +`<div class="dalam baca">${long?`<details class="toc" id="toc"><summary>Isi nota ${ic("kanan")}</summary><div><b>Isi nota</b></div></details>`:""}<article class="teks">${long&&pos>.06&&pos<.94?`<button class="sambung" id="rs"><span>Sambung dari tempat kau berhenti</span>${ic("bawah")}</button>`:""}${badan(n,true)}
- ${n.counter?"":`<div class="cat"><label for="ct">Catatan aku</label><textarea id="ct" placeholder="Apa yang nota ini buat kau terfikir?"></textarea><small id="cm">Disimpan dalam browser ini sahaja. Orang lain tak nampak.</small></div>`}
- ${g.length>1?`<nav class="pn" aria-label="Nota lain">${nb(g[i-1],"","Sebelum")}${nb(g[i+1],"n","Seterusnya")}</nav>`:""}</article>${n.counter?"":`<aside class="rel" aria-label="Alat bacaan"><div><p id="bk"></p><button class="cp" id="rf">${ic("hati")}<span>Favorite</span></button><button class="cp" id="rp">${ic("pdf")}<span>Download PDF</span></button><button class="cp" id="rt">${ic("setting")}<span>Setting</span></button></div></aside>`}</div>`;
+ ${kuliah(n)}${n.counter?"":`<div class="cat"><label for="ct">Catatan aku</label><textarea id="ct" placeholder="Apa yang nota ini buat kau terfikir?"></textarea><small id="cm">Disimpan dalam browser ini sahaja. Orang lain tak nampak.</small></div>`}
+ ${g.length>1?`<nav class="pn" aria-label="Nota lain">${nb(g[i-1],"","Sebelum")}${nb(g[i+1],"n","Seterusnya")}</nav>`:""}${teruskan(n)}</article>${n.counter?"":`<aside class="rel" aria-label="Alat bacaan"><div><p id="bk"></p><button class="cp" id="rf">${ic("hati")}<span>Favorite</span></button><button class="cp" id="rp">${ic("pdf")}<span>Download PDF</span></button><button class="cp" id="rt">${ic("setting")}<span>Setting</span></button></div></aside>`}</div>`;
  kemas();
  favBtn(n);
+ if($("bv"))$("bv").onclick=()=>{const k=$("s-tonton-kuliah");if(k)k.scrollIntoView({behavior:tenang()?"auto":"smooth"})};
  $("bp").onclick=()=>pdf(n);
  if($("rf")){$("rf").onclick=()=>$("bs").click();$("rp").onclick=()=>pdf(n);$("rt").onclick=()=>buka("R");app.querySelector(".rel").dataset.min=mins}
  if($("rs"))$("rs").onclick=()=>{const y=pos*max();$("rs").remove();scrollTo({top:y,behavior:tenang()?"auto":"smooth"})};
@@ -1570,18 +1751,19 @@ function progress(){tick=false;
  clearTimeout(progress.t);if(r>.02)progress.t=setTimeout(()=>{if(cur&&cur.id==id)store("pos-"+id,r.toFixed(3))},250)}
 const hash=()=>{if(alamat!=null)return alamat;let id=location.hash.slice(1);try{id=decodeURIComponent(id)}catch(e){}return id};
 function render(first){
- const penuh=hash(),id=penuh.split("~")[0],bhgn=penuh.split("~")[1],sn=+(id.match(/^surah-(\d{1,3})$/)||[])[1]||0,s=SURAHS.find(x=>"surah-"+x.id==id||x.no==sn),no=s?s.no:SENARAI[sn-1]?sn:0,n=find(id),b=BHG.includes(id),y=homeY,ay=id.match(/^ayat-(\d+)-(\d+)$/);henti();root.classList.remove("turun");lepasY=0;
+ const penuh=hash(),id=penuh.split("~")[0],bhgn=penuh.split("~")[1],sn=+(id.match(/^surah-(\d{1,3})$/)||[])[1]||0,s=SURAHS.find(x=>"surah-"+x.id==id||x.no==sn),no=s?s.no:SENARAI[sn-1]?sn:0,n=find(id),b=BHG.includes(id),y=homeY,ay=id.match(/^ayat-(\d+)-(\d+)$/);henti();tutupMega();root.classList.remove("turun");lepasY=0;
  cur=null;page="";clearTimeout(progress.t);if(mata){mata.disconnect();mata=null}
- if(no)surah(no,s);else if(id=="surah")index();else if(id=="nota-aku")aku();else if(n)note(n);else if(!id||b||ay){home();page="home"}else tiada();
- const t=no?"Surah "+namaS(no):id=="surah"?"Pilih surah":id=="nota-aku"?"Nota Aku":n?n.full:"";document.title=t?t+" | Nota Nur Studio":"Nota Nur Studio";
+ if(no)surah(no,s);else if(id=="surah")index();else if(id=="nota-aku")aku();else if(id=="terokai")terokai();else if(id=="mula")mula();else if(id=="video")video();else if(id=="topik"||id.startsWith("topik-"))topik(id.slice(6));else if(n)note(n);else if(!id||b||ay){home();page="home"}else tiada();
+ const t=no?"Surah "+namaS(no):id=="surah"?"Pilih surah":id=="nota-aku"?"Nota Aku":n?n.full:tajukBaru(id);document.title=t?t+" | Nota Nur Studio":"Nota Nur Studio";
  if(n){mulaBaca=Date.now();clearTimeout(render.t);render.t=setTimeout(()=>progress(),9500);if(!n.kisah)cur=n;store("last",n.id);if(n.s)sel=n.s.no}if(s)sel=s.no;
- const kini=no||n&&n.s||id=="surah"?"surah":n?{"Asmaul Husna":"asmaul-husna",Zikir:"zikir",Kids:"kids"}[n.cat]:id;
+ const kini=no||n&&n.s||id=="surah"?"surah":n?{"Asmaul Husna":"asmaul-husna",Zikir:"zikir",Kids:"kids"}[n.cat]:/^(topik|mula|video)/.test(id)?"terokai":id;
  document.querySelectorAll("[data-n]").forEach(a=>{if(a.dataset.n==kini)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+ document.querySelectorAll("[data-nb]").forEach(a=>{if(kini=="surah"||kini=="terokai")a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
  const sasar=b&&$("b-"+id);if(sasar)sasar.scrollIntoView();else scrollTo(0,page=="home"?y:0);
  const ke=bhgn&&$("s-"+bhgn);if(ke){const r=$("rs");if(r)r.remove();ke.scrollIntoView()}
  if(ay)setTimeout(()=>dalami(+ay[1],+ay[2]));
  if(!first){const h=app.querySelector("h1[tabindex]");if(h)h.focus({preventScroll:true})}
- drawer();progress();
+ drawer();progress();gambarYT();
 }
 /* Lukisan pada kad yang ditekan bertukar menjadi lukisan kepala nota */
 let asal=null,sibukTukar=false,alamat=null;
@@ -1638,7 +1820,7 @@ function cariAyat(q){q=q.trim();let c,a=1,m=q.match(/^(\d{1,3})\s*[:.]\s*(\d{1,3
 function hasil(){
  const sa=cariAyat($("qc").value);
  const t=norm($("qc").value).trim().replace(/\s+/g," "),r=t?ALL.map(n=>({n,a:norm(n.full+" "+n.cat).includes(t),b:snip(n,t)})).filter(x=>x.a||x.b).sort((x,y)=>y.a-x.a):ALL.map(n=>({n,b:""}));
- $("hasil").innerHTML=sa.replace("<a ",'<a class="on" ')+r.map((x,i)=>`<a class="${t&&!i&&!sa?"on":""}" href="#${x.n.id}"><b>${esc(x.n.full)}</b>${x.b?`<p>${x.b}</p>`:""}</a>`).join("")||(sa?"":`<div class="kosong">Tiada nota dengan perkataan itu. Cuba perkataan lain, contohnya “sabar” atau “doa”.</div>`);$("hasil").scrollTop=0;
+ $("hasil").innerHTML=sa.replace("<a ",'<a class="on" ')+(t?TOPIK.filter(x=>norm(x.t+" "+x.d).includes(t)).map(x=>`<a href="#topik-${x.id}"><b>Topik: ${esc(x.t)}</b><p>${esc(x.d)}</p></a>`).join(""):"")+r.map((x,i)=>`<a class="${t&&!i&&!sa?"on":""}" href="#${x.n.id}"><b>${esc(x.n.full)}</b>${x.b?`<p>${x.b}</p>`:""}</a>`).join("")||(sa?"":`<div class="kosong">Tiada nota dengan perkataan itu. Cuba perkataan lain, contohnya “sabar” atau “doa”.</div>`);$("hasil").scrollTop=0;
 }
 $("qc").oninput=hasil;
 $("C").addEventListener("keydown",e=>{const a=[...$("hasil").querySelectorAll("a")];let i=a.findIndex(x=>x.classList.contains("on"));
@@ -1740,6 +1922,181 @@ $("bte").onclick=e=>{const f=$("bt"),D=k=>f.elements[k].value.trim(),sm=semakTeg
 const gerak=()=>{if(!tick){tick=true;requestAnimationFrame(progress)}};
 addEventListener("scroll",gerak,{passive:true});addEventListener("resize",gerak);
 if("scrollRestoration" in history)history.scrollRestoration="manual";
+
+/* ===== PREVIEW ALIRAN BARU =====
+   Menu atas bertingkat, halaman Terokai, Mula di sini, Ikut topik dan Video kuliah.
+   Data video dan topik di bawah. Tambah baris baru bila ada kuliah atau nota baru. */
+Object.assign(IC,{luar:"M14 5h5v5M19 5l-8 8M17 14v5H5V7h5",kompas:"M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18M15.5 8.5l-2 5-5 2 2-5z",video:"M4 6.5h11v11H4zM15 10.5l5-3v9l-5-3",topik:"M4 4h7l9 9-7 7-9-9zM8.5 8.5h.01",mula:"M5 21V4M5 4h11l-2.5 4L16 12H5",nur:"M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4",tasbih:"M12 4.5a7.5 7.5 0 1 0 0 15 7.5 7.5 0 0 0 0-15M12 8v.01M8 12v.01M16 12v.01M12 16v.01",senyum:"M12 3.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17M9 10v.01M15 10v.01M8.8 14.2a4.5 4.5 0 0 0 6.4 0",turun:"m6 9 6 6 6-6"});
+const YT=id=>"https://www.youtube.com/watch?v="+id;
+/* Siri kuliah: [id video YouTube, tajuk, tarikh, id nota (kosong kalau nota belum ada)] */
+const VIDEO=[
+ {id:"hujurat",surah:49,t:"Tadabbur Surah Al-Hujurat",d:"Kuliah mingguan Syabab Way, ayat demi ayat, setiap hari Sabtu.",v:[
+  ["5WZya-HCSkQ","Ayat 1-3","17 Januari 2026","al-hujurat-1"],
+  ["k1zSNtnvz9E","Ayat 4-6","31 Januari 2026",""],
+  ["bro1kE-iDS0","Ayat 7-8","18 April 2026",""],
+  ["i37iwrworBc","Ayat 9-10","2 Mei 2026",""],
+  ["lRWtvcX2a4A","Ayat 11: Biasa Dicela Tapi Tidak Mencela","16 Mei 2026",""],
+  ["SlNXkvbq7_E","Ayat 12: Dosa Besar Tanpa Berjumpa","6 Jun 2026",""],
+  ["RF7hgWIVZp0","Ayat 13: Orang Paling Mulia Di Sisi Allah","20 Jun 2026",""],
+  ["lg9EgyO0klY","Ayat 14-15: Muslim Atau Mu’min?","4 Julai 2026",""],
+  ["uP79gVNfSns","Ayat 16-18: Hidayah Kurniaan Dari Allah","1 Ogos 2026",""]]},
+ {id:"asmaul-husna",t:"Siri Asmaul Husna",d:"Mengenal Allah melalui nama-nama-Nya.",v:[
+  ["xqXEglBx2Ck","Ep 2: Allah ~ Ar-Rahman","3 Disember 2026","ar-rahman"],
+  ["txRt5fii3cA","Ep 4: Ar-Rabb","","ar-rabb"]]}];
+const VID=new Map();VIDEO.forEach(s=>s.v.forEach(v=>{if(v[3])VID.set(v[3],{yt:v[0],t:v[1],tarikh:v[2],siri:s.t})}));
+/* Topik: [id nota, tajuk bahagian dalam nota itu (kosong = seluruh nota)] */
+const TOPIK=[
+ {id:"kenal-allah",t:"Kenal Allah",d:"Nama-nama Allah, dan apa maknanya untuk hidup kita.",i:[["al-hayy-al-qayyum"],["ar-rabb"],["ar-rahman"]]},
+ {id:"bila-diuji",t:"Bila diuji",d:"Untuk saat hidup terasa berat.",i:[["ar-rabb","Cara Rabb mendidik: melalui musibah"],["ar-rabb","Masa susah"],["al-hayy-al-qayyum","Bila susah"],["al-hayy-al-qayyum","Bila kehilangan"],["al-ankabut-8","Bila mak ayah menjadi ujian iman"]]},
+ {id:"ibu-bapa",t:"Ibu bapa dan keluarga",d:"Berbakti, berbeza pendapat, dan tetap berbuat baik.",i:[["al-ankabut-8"],["al-ankabut-9"],["kisah-mak-ayah"]]},
+ {id:"adab",t:"Adab",d:"Adab dengan Allah, dengan Rasul ﷺ dan dengan manusia.",i:[["al-hujurat-muqaddimah"],["al-hujurat-1"],["al-ankabut-8","Tak taat bukan bererti boleh berlaku kasar"]]},
+ {id:"pemuda",t:"Pemuda dan iman",d:"Anak muda yang berpegang pada iman.",i:[["al-kahf-13"],["kisah-pemuda-gua"],["al-kahf-muqaddimah-1","Pengenalan Surah"]]},
+ {id:"syukur",t:"Syukur dan masa senang",d:"Supaya nikmat tak membuat kita lupa.",i:[["al-hayy-al-qayyum","Dan bila senang?"],["ar-rabb","Masa senang"],["kids-semut"]]},
+ {id:"taubat",t:"Dosa dan taubat",d:"Jalan pulang kepada Allah sentiasa terbuka.",i:[["ar-rabb","Walaupun dosa kita banyak"]]},
+ {id:"rezeki",t:"Rezeki dan tawakal",d:"Siapa sebenarnya yang menanggung kita.",i:[["al-hayy-al-qayyum","Habis, siapa yang tanggung aku?"]]},
+ {id:"al-quran",t:"Al-Quran dan tadabbur",d:"Kenapa Al-Quran diturunkan, dan cara kita mendekatinya.",i:[["al-kahf-muqaddimah-1","Ayat 1"],["al-kahf-muqaddimah-1","Kelebihan Surah Al-Kahf"],["al-hujurat-1","Jangan mendahului wahyu"]]},
+ {id:"zikir-doa",t:"Zikir dan doa",d:"Zikir harian, dan doa yang diajar dalam Al-Quran.",i:[["zikir-tasbih"],["al-ankabut-9","Doa Nabi Yusuf"]]}];
+const minit=n=>Math.max(1,Math.round(n.text.split(" ").length/180));
+const topikN=n=>TOPIK.filter(t=>t.i.some(x=>x[0]==n.id));
+const pautI=x=>x[1]?x[0]+"~"+slug(x[1]):x[0];
+const tajukI=x=>{const n=find(x[0]);return x[1]?x[1]:n.full};
+const kidsUntuk=n=>ALL.filter(k=>k.cat=="Kids"&&k.nota&&k.nota[0]==n.id);
+const KATKEY={"Asmaul Husna":"asmaul-husna",Zikir:"zikir",Kids:"kids"};
+const byCat=c=>ALL.filter(n=>n.cat==c);
+const tbYT=yt=>`<span class="tb" aria-hidden="true"><img alt="" loading="lazy" src="https://i.ytimg.com/vi/${yt}/mqdefault.jpg"><i>${ic("main")}</i></span>`;
+/* Gambar kecil YouTube: kalau tak dapat dimuat, tinggal latar berwarna dengan butang main */
+function gambarYT(){document.querySelectorAll(".tb img").forEach(i=>{if(i.dataset.ok)return;i.dataset.ok=1;const b=()=>i.remove();if(i.complete&&!i.naturalWidth)b();else i.addEventListener("error",b)})}
+const jejakN=n=>n.s?[["","Utama"],["terokai~tadabbur","Tadabbur"],["surah-"+n.s.id,"Surah "+n.s.name]]:[["","Utama"],["terokai~"+(KATKEY[n.cat]||"tadabbur"),n.cat=="Zikir"?"Zikir & Doa":n.cat]];
+const chipN=n=>{const t=topikN(n);return t.length?`<p class="cipn"><span class="vh">Topik: </span>${t.map(x=>`<a href="#topik-${x.id}">${ic("topik")}${esc(x.t)}</a>`).join("")}</p>`:""};
+/* Kad kuliah di hujung nota */
+function kuliah(n){const v=VID.get(n.id);if(!v)return "";
+ return `<section class="kuliah"><h2>Tonton kuliah</h2><a class="kv" href="${YT(v.yt)}" target="_blank" rel="noopener">${tbYT(v.yt)}<span class="kvt"><small>${esc(v.siri)}${v.tarikh?" · "+esc(v.tarikh):""}</small><b>${esc(v.t)}</b><em>Tonton di YouTube${ic("luar")}</em></span></a><p>Dengar penerangan penuh tentang tajuk ini dalam kuliah Syabab Way. Lepas tu, kembali ke nota ini untuk ulang kaji.</p></section>`}
+/* Ke mana lepas ini: kuliah, topik berkaitan, cerita untuk anak */
+function teruskan(n){const v=VID.get(n.id),o=[];
+ if(v)o.push(`<a href="${YT(v.yt)}" target="_blank" rel="noopener"><small>Tonton kuliah</small><b>${esc(v.t)}</b></a>`);
+ topikN(n).slice(0,2).forEach(t=>{const x=t.i.find(y=>y[0]!=n.id);if(x)o.push(`<a href="#${pautI(x)}"><small>Topik: ${esc(t.t)}</small><b>${esc(tajukI(x))}</b></a>`)});
+ kidsUntuk(n).forEach(k=>o.push(`<a href="#${k.id}"><small>Cerita untuk anak</small><b>${esc(k.title)}</b></a>`));
+ o.push(`<a href="#terokai"><small>Terokai</small><b>Semua nota</b></a>`);
+ return `<nav class="teruskan" aria-label="Ke mana lepas ini"><p class="tlbl">Ke mana lepas ini?</p><div>${o.join("")}</div></nav>`}
+/* Baris ikon di laman utama, macam deretan produk di apple.com */
+const PINTAS=[["mula","mula","Mula di sini"],["terokai~tadabbur","dalam","Tadabbur"],["asmaul-husna","nur","Asmaul Husna"],["zikir","tasbih","Zikir"],["kids","senyum","Kids"],["topik","topik","Topik"],["video","video","Video kuliah"],["nota-aku","hati","Nota Aku"]];
+const pintas=()=>`<nav class="pintas" aria-label="Pintasan">${PINTAS.map(p=>`<a href="#${p[0]}"><i>${ic(p[1])}</i>${p[2]}</a>`).join("")}</nav>`;
+const barisN=x=>`<li><a href="#${x.id}"><span><b>${esc(x.title)}</b><small>${x.cat=="Kids"?esc(x.ref):x.counter?"Dengan kiraan":minit(x)+" minit bacaan"}${VID.has(x.id)?` · ${ic("video")}Ada kuliah`:""}</small></span>${sdh(x)||ic("kanan")}</a></li>`;
+const vidBaris=v=>`<li><a href="${YT(v[0])}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">${tbYT(v[0])}</a><div><b>${esc(v[1])}</b><small>Syabab Way${v[2]?" · "+esc(v[2]):""}</small></div><div class="vaksi">${v[3]?`<a class="btn kecil" href="#${v[3]}">Baca nota</a>`:`<span class="nanti">Nota belum ada</span>`}<a class="btn kecil" href="${YT(v[0])}" target="_blank" rel="noopener">YouTube${ic("luar")}<span class="vh">: ${esc(v[1])}</span></a></div></li>`;
+
+/* ----- Terokai: peta semua nota ----- */
+function terokai(){
+ const semua=ALL.filter(x=>!x.counter&&x.cat!="Kids"),dah=semua.filter(x=>baca[x.id]).length;
+ const SEK=[["tadabbur","Tadabbur surah"],["asmaul-husna","Asmaul Husna"],["zikir","Zikir & Doa"],["kids","Kids"],["topik","Topik"],["video","Video kuliah"]];
+ const bh=(id,t,isi,x="")=>`<section class="bhg" id="s-${id}"><header><h2>${t}</h2>${x}</header>${isi}</section>`;
+ app.innerHTML=kepala({t:"Terokai semua nota",jejak:[["","Utama"]],meta:`${ALL.length} nota dan cerita, dalam ${SURAHS.length} surah, ${byCat("Asmaul Husna").length} nama Allah, zikir dan cerita kids. ${dah?`Kau dah baca ${dah} daripada ${semua.length} nota.`:""}`})
+ +`<nav class="lompat" aria-label="Bahagian halaman"><div class="dalam"><div class="tabs">${SEK.map(s=>`<button type="button" data-ke="s-${s[0]}">${s[1]}</button>`).join("")}</div></div></nav>`
+ +`<div class="dalam isi-hal peta-n"><div class="laluan"><a href="#mula">${ic("mula")}<b>Mula di sini</b><span>Tiga soalan pendek, kemudian cadangan nota ikut masa dan keadaan kau.</span></a><a href="#topik">${ic("topik")}<b>Ikut topik</b><span>Bahagian daripada nota yang berlainan, dikumpul ikut tema.</span></a><a href="#video">${ic("video")}<b>Video kuliah</b><span>Tonton kuliah asal, kemudian baca notanya.</span></a></div>`
+ +bh("tadabbur","Tadabbur surah",`<div class="dsurah">${SURAHS.map(s=>{const d=s.parts.filter(p=>baca[p.id]).length;return `<article><header><h3><a href="#surah-${s.id}">Surah ${esc(s.name)}</a></h3><span class="ari" lang="ar" dir="rtl">${namaArab(s.no)}</span></header><div class="maju" role="img" aria-label="${d} daripada ${s.parts.length} bahagian dibaca"><i style="width:${Math.round(d/s.parts.length*100)}%"></i></div><small class="mj">${d} daripada ${s.parts.length} bahagian dibaca</small><ul class="drow">${s.parts.map(p=>barisN(find(p.id))).join("")}</ul></article>`}).join("")}</div>`,`<a class="lihat" href="#surah">Semua 114 surah ${ic("kanan")}</a>`)
+ +bh("asmaul-husna","Asmaul Husna",`<ul class="drow dkol">${byCat("Asmaul Husna").map(barisN).join("")}</ul>`)
+ +bh("zikir","Zikir & Doa",`<ul class="drow dkol">${byCat("Zikir").map(barisN).join("")}</ul>`)
+ +bh("kids","Kids",`<ul class="drow dkol">${byCat("Kids").map(barisN).join("")}</ul>`)
+ +bh("topik","Topik",`<ul class="cip">${TOPIK.map(t=>`<li><a href="#topik-${t.id}">${esc(t.t)}<small>${t.i.length}</small></a></li>`).join("")}</ul>`,`<a class="lihat" href="#topik">Semua topik ${ic("kanan")}</a>`)
+ +bh("video","Video kuliah",`<ul class="drow dkol">${VIDEO.map(s=>`<li><a href="#video~${s.id}"><span><b>${esc(s.t)}</b><small>${s.v.length} kuliah · ${s.v.filter(v=>v[3]).length} ada nota</small></span>${ic("kanan")}</a></li>`).join("")}</ul>`)
+ +`</div>`;
+ app.querySelectorAll("[data-ke]").forEach(b=>b.onclick=()=>{const x=$(b.dataset.ke);if(x)x.scrollIntoView({behavior:tenang()?"auto":"smooth"})});
+}
+
+/* ----- Mula di sini: tiga soalan, kemudian cadangan ----- */
+let M={siapa:"",cari:"",masa:""};
+const SOAL=[["siapa","Kau baca untuk siapa?",[["diri","Untuk diri sendiri"],["anak","Bersama anak"]]],
+ ["cari","Apa yang kau cari hari ini?",[["quran","Faham ayat Al-Quran"],["allah","Kenal Allah"],["hati","Tenangkan hati"],["amal","Amalan untuk dibuat"]]],
+ ["masa","Berapa lama masa kau ada?",[["5","Lebih kurang 5 minit"],["15","Lebih kurang 15 minit"],["99","Lebih lama"]]]];
+const kadN=(n,lebih="")=>`<li><a href="#${n.id}"><b>${esc(n.full)}</b>${sdh(n)||ic("kanan")}<small class="m">${n.cat=="Kids"?"Cerita interaktif":minit(n)+" minit bacaan"}${VID.has(n.id)?" · ada kuliah":""}${baca[n.id]?" · dah dibaca":""}</small>${n.rumusan||n.terjemah?`<p>${esc(n.rumusan||n.terjemah)}</p>`:""}${lebih}</a></li>`;
+function cadang(){const q=M;
+ if(!q.siapa)return `<p class="kosong">Pilih jawapan di atas. Cadangan akan keluar di sini.</p>`;
+ if(q.siapa=="anak"){const k=byCat("Kids");return `<h2>Cerita untuk dibaca bersama anak</h2><p>Duduk bersama anak, biar dia yang menyentuh skrin. Setiap cerita ada soalan untuk dibincang sebelum jawapan dibuka.</p><ul class="nota2">${k.map(n=>{const d=n.nota&&find(n.nota[0]);return kadN(n,d?`<span class="m2">Untuk mak ayah: baca dulu nota ${esc(d.full)}</span>`:"")}).join("")}</ul>`}
+ if(!q.cari)return `<p class="kosong">Satu lagi soalan: apa yang kau cari hari ini?</p>`;
+ if(q.cari=="hati")return `<h2>Mula dengan satu ayat untuk hati</h2><p>Pilih yang paling dekat dengan apa yang kau rasa. Setiap satu membuka bahagian nota yang menjawabnya.</p><ul class="drow dkol">${HATI.map(h=>{const n=find(h[1]);return n?`<li><a href="#${h[1]}~${slug(h[2])}"><span><b>${esc(h[0])}</b><small>${esc(h[2])} · ${esc(n.full)}</small></span>${ic("kanan")}</a></li>`:""}).join("")}</ul>`;
+ if(q.cari=="amal"){const j=ALL.filter(n=>n.jom),z=byCat("Zikir");return `<h2>Satu amalan untuk dimulakan</h2><p>Setiap nota berakhir dengan satu ajakan. Pilih satu, dan buat minggu ini.</p><ul class="nota2">${z.map(n=>kadN(n)).join("")}${j.map(n=>`<li><a href="#${n.id}"><b>${esc(n.full)}</b>${ic("kanan")}<small class="m">Jom mulakan</small><p>${esc(n.jom)}</p></a></li>`).join("")}</ul>`}
+ if(!q.masa)return `<p class="kosong">Soalan terakhir: berapa lama masa kau ada?</p>`;
+ const had=+q.masa,pool=ALL.filter(n=>!n.counter&&(q.cari=="quran"?n.cat=="Tadabbur":n.cat=="Asmaul Husna"));
+ const skor=n=>(baca[n.id]?100:0)+(minit(n)<=had?0:50)+Math.abs(minit(n)-Math.min(had,30))/10;
+ const r=[...pool].sort((a,b)=>skor(a)-skor(b)).slice(0,3),panjang=r.length&&minit(r[0])>had;
+ return `<h2>${q.cari=="quran"?"Nota tadabbur untuk kau":"Kenal Allah melalui nama-Nya"}</h2><p>${panjang?"Nota yang sesuai lebih panjang sikit daripada masa kau. Tak apa, baca separuh dulu. Bila kau buka semula, laman ini tawarkan untuk sambung dari tempat kau berhenti.":"Nota yang belum kau baca diletakkan dulu."}</p><ul class="nota2">${r.map(n=>kadN(n)).join("")}</ul>`}
+function mula(){
+ app.innerHTML=kepala({t:"Mula di sini",jejak:[["","Utama"],["terokai","Terokai"]],meta:"Jawab tiga soalan pendek. Aku cadangkan nota yang sesuai dengan masa dan keadaan kau. Jawapan tak disimpan di mana-mana."})+`<div class="dalam isi-hal"><div class="soal" id="mq"></div><section class="cadang" id="hm" aria-live="polite"></section></div>`;
+ lukisMula();
+}
+function lukisMula(fk){
+ const tunjuk=k=>k=="siapa"||(M.siapa=="diri"&&(k=="cari"||(k=="masa"&&(M.cari=="quran"||M.cari=="allah"))));
+ $("mq").innerHTML=SOAL.filter(s=>tunjuk(s[0])).map((s,i)=>`<fieldset><legend><small>Soalan ${i+1}</small>${s[1]}</legend><div class="pilihq">${s[2].map(p=>`<button type="button" data-q="${s[0]}" data-v="${p[0]}" aria-pressed="${M[s[0]]==p[0]}">${p[1]}</button>`).join("")}</div></fieldset>`).join("")
+  +(M.siapa?`<div><button type="button" class="btn kecil" id="mr">Mula semula</button></div>`:"");
+ $("hm").innerHTML=cadang()+(M.siapa?`<p class="ulang"><a class="lihat" href="#terokai">Atau terokai semua nota ${ic("kanan")}</a></p>`:"");
+ $("mq").querySelectorAll("[data-q]").forEach(b=>b.onclick=()=>{const k=b.dataset.q;M={...M,[k]:M[k]==b.dataset.v?"":b.dataset.v};if(k=="siapa"&&M.siapa!="diri")M.cari=M.masa="";if(k=="cari")M.masa="";lukisMula(k+"="+b.dataset.v)});
+ if($("mr"))$("mr").onclick=()=>{M={siapa:"",cari:"",masa:""};lukisMula("siapa=diri")};
+ if(fk){const[k,v]=fk.split("="),b=$("mq").querySelector(`[data-q="${k}"][data-v="${v}"]`);if(b)b.focus()}
+}
+
+/* ----- Ikut topik ----- */
+function topik(id){
+ const tp=TOPIK.find(t=>t.id==id);
+ if(id&&!tp)return tiada();
+ if(!tp){app.innerHTML=kepala({t:"Ikut topik",jejak:[["","Utama"],["terokai","Terokai"]],meta:"Satu topik mengumpulkan bahagian daripada nota yang berlainan. Pilih satu, kemudian baca terus bahagian yang berkaitan."})+`<div class="dalam isi-hal"><ul class="nota2">${TOPIK.map(t=>`<li><a href="#topik-${t.id}"><b>${esc(t.t)}</b>${ic("kanan")}<small class="m">${t.i.length} bahagian</small><p>${esc(t.d)}</p></a></li>`).join("")}</ul></div>`;return}
+ app.innerHTML=kepala({t:tp.t,balik:["topik","Semua topik"],jejak:[["","Utama"],["terokai","Terokai"],["topik","Topik"]],meta:esc(tp.d)+` ${tp.i.length} bahagian daripada nota yang berlainan.`})
+ +`<div class="dalam isi-hal"><ul class="nota2">${tp.i.map(x=>{const n=find(x[0]);return `<li><a href="#${pautI(x)}"><b>${esc(x[1]||n.full)}</b>${sdh(n)||ic("kanan")}<small class="m">${x[1]?"Bahagian dalam nota "+esc(n.full):n.cat=="Kids"?"Cerita kids":"Seluruh nota · "+minit(n)+" minit bacaan"}</small></a></li>`}).join("")}</ul>
+ <section class="bhg"><header><h2>Topik lain</h2></header><ul class="cip">${TOPIK.filter(t=>t!=tp).map(t=>`<li><a href="#topik-${t.id}">${esc(t.t)}<small>${t.i.length}</small></a></li>`).join("")}</ul></section></div>`;
+}
+
+/* ----- Video kuliah ----- */
+function video(){
+ app.innerHTML=kepala({t:"Video kuliah",jejak:[["","Utama"],["terokai","Terokai"]],meta:"Nota di sini bermula daripada kuliah. Tonton kuliah penuh, kemudian baca notanya untuk ulang kaji.",aksi:`<div class="aksi"><a class="btn" href="https://www.youtube.com/@SyababWay" target="_blank" rel="noopener">${ic("video")}<span>YouTube Syabab Way</span></a></div>`})
+ +`<div class="dalam isi-hal">${VIDEO.map(s=>`<section class="bhg" id="s-${s.id}"><header><h2>${esc(s.t)}</h2><small class="kira-v">${s.v.length} kuliah</small></header><p class="ketv">${esc(s.d)}</p><ul class="vid">${s.v.map(vidBaris).join("")}</ul></section>`).join("")}</div>`;
+}
+/* Kuliah untuk satu surah, di halaman surah */
+const kuliahSurah=no=>VIDEO.filter(s=>s.surah==no).map(s=>`<section class="bhg"><header><h2>Kuliah surah ini</h2><a class="lihat" href="#video~${s.id}">Semua video ${ic("kanan")}</a></header><ul class="vid">${s.v.map(vidBaris).join("")}</ul></section>`).join("");
+const tajukBaru=id=>({terokai:"Terokai semua nota",mula:"Mula di sini",video:"Video kuliah",topik:"Ikut topik"})[id]||(id.startsWith("topik-")?(TOPIK.find(t=>"topik-"+t.id==id)||{t:""}).t:"");
+
+/* ----- Menu atas bertingkat (skrin besar) ----- */
+const kol=(t,isi)=>`<div class="kol"><h3>${t}</h3><ul>${isi}</ul></div>`,li=(h,t)=>`<li><a href="#${h}">${t}</a></li>`;
+const kadMula=()=>`<div class="kadm"><b>Tak tahu nak mula di mana?</b><p>Jawab tiga soalan pendek. Aku cadangkan nota yang sesuai dengan masa dan keadaan kau.</p><a class="btn utama" href="#mula">Mula di sini</a></div>`;
+const MEGA={
+ tadabbur:()=>[`<div class="kol"><h3>Surah yang ada nota</h3><div class="ss"><ul class="sn">${SURAHS.map(s=>`<li><a class="kuat" href="#surah-${s.id}" data-sn="${s.id}">Surah ${esc(s.name)}${ic("kanan")}</a></li>`).join("")}</ul><div class="sp" aria-live="polite"></div></div></div>`,kol("Cara lain meneroka",li("surah","Semua 114 surah")+li("topik","Ikut topik")+li("video","Video kuliah")+li("terokai","Peta semua nota")+`<li><button type="button" data-lompat>Lompat ke ayat</button></li>`),kadMula()],
+ asmaul:()=>[kol("Nama Allah",byCat("Asmaul Husna").map(n=>li(n.id,`${esc(n.title)}${sdh(n)}<small>${esc(n.terjemah||"")}</small>`)).join("")),kol("Lagi",li("topik-kenal-allah","Topik: Kenal Allah")+li("video~asmaul-husna","Video Siri Asmaul Husna")+li("terokai~asmaul-husna","Semua dalam Terokai")),kadMula()],
+ zikir:()=>[kol("Zikir & Doa",byCat("Zikir").map(n=>li(n.id,`${esc(n.title)}<small>${esc(n.terjemah||"")}</small>`)).join("")),kol("Lagi",li("topik-zikir-doa","Topik: Zikir dan doa")+li("mula","Cari amalan untuk dibuat")),kadMula()],
+ kids:()=>[kol("Cerita interaktif",byCat("Kids").map(n=>li(n.id,`${esc(n.title)}<small>${esc(n.ref)}</small>`)).join("")),kol("Untuk mak ayah",li("topik-ibu-bapa","Topik: Ibu bapa dan keluarga")+li("kids","Cara membaca bersama anak")),kadMula()]};
+let mmKini="",mmT=0,mmMasa=0,mmTutup=0;
+/* Buka panel. Bila bertukar dari satu menu ke menu lain, tinggi panel berubah dengan lembut dan isinya muncul satu-satu */
+function bukaMega(k){clearTimeout(mmT);const m=$("mega"),tutup=m.classList.contains("tutup");if(mmKini==k&&!m.hidden&&!tutup)return;
+ clearTimeout(mmTutup);const lama=!m.hidden&&!tutup?m.offsetHeight:0;m.classList.remove("tutup");mmKini=k;mmMasa=Date.now();
+ m.innerHTML=`<div class="dalam isi-m">${MEGA[k]().join("")}</div>`;
+ m.querySelector(".kol").insertAdjacentHTML("beforeend",`<a class="kakim" href="#terokai">Terokai semua nota${ic("kanan")}</a>`);
+ m.hidden=false;
+ document.querySelectorAll(".mm").forEach(x=>x.setAttribute("aria-expanded",x.dataset.mm==k));
+ const l=m.querySelector("[data-lompat]");if(l)l.onclick=()=>{tutupMega();buka("L")};
+ hidupSurah(m);
+ if(lama&&m.animate&&!tenang()){const baru=m.offsetHeight;if(baru!=lama){m.classList.add("ubah");const a=m.animate([{height:lama+"px"},{height:baru+"px"}],{duration:280,easing:"cubic-bezier(.2,.7,.2,1)"});a.onfinish=a.oncancel=()=>m.classList.remove("ubah")}}}
+/* Menu Tadabbur: senarai nama surah sahaja. Bila cursor berhenti atas satu surah (atau fokus papan kekunci), bahagiannya keluar di sebelah */
+function hidupSurah(m){const sp=m.querySelector(".sp");if(!sp)return;const as=[...m.querySelectorAll("[data-sn]")];let t=0;
+ const tunjuk=id=>{const s=SURAHS.find(x=>x.id==id);if(!s||sp.dataset.s==id)return;sp.dataset.s=id;as.forEach(a=>a.classList.toggle("on",a.dataset.sn==id));
+  sp.innerHTML=`<p class="spt">Surah ${esc(s.name)} · ${s.parts.length} bahagian</p><ul>${s.parts.map(p=>li(p.id,esc(p.title)+sdh(p))).join("")}</ul>`;
+  sp.classList.remove("baru");void sp.offsetWidth;sp.classList.add("baru")};
+ as.forEach(a=>{a.addEventListener("pointerenter",e=>{if(e.pointerType!="mouse")return;clearTimeout(t);t=setTimeout(()=>tunjuk(a.dataset.sn),90)});a.addEventListener("pointerleave",()=>clearTimeout(t));a.addEventListener("focus",()=>tunjuk(a.dataset.sn))});
+ tunjuk((SURAHS.find(s=>s.no==sel)||SURAHS[0]).id)}
+/* Tutup panel: pudar ke atas sekejap, kemudian hilang */
+function tutupMega(fokus){clearTimeout(mmT);const m=$("mega");if(!m||m.hidden||m.classList.contains("tutup"))return;const b=document.querySelector(`.mm[data-mm="${mmKini}"]`);mmKini="";document.querySelectorAll(".mm").forEach(x=>x.setAttribute("aria-expanded","false"));if(fokus&&b)b.focus();
+ const habis=()=>{m.hidden=true;m.innerHTML="";m.classList.remove("tutup")};if(tenang())return habis();m.classList.add("tutup");mmTutup=setTimeout(habis,190)}
+document.querySelectorAll(".mm").forEach(b=>{
+ b.onclick=()=>{if(mmKini==b.dataset.mm&&!$("mega").hidden&&!$("mega").classList.contains("tutup")){if(Date.now()-mmMasa>450)tutupMega()}else bukaMega(b.dataset.mm)};
+ b.onpointerenter=e=>{if(e.pointerType!="mouse")return;clearTimeout(mmT);mmT=setTimeout(()=>bukaMega(b.dataset.mm),$("mega").hidden?140:40)};
+ b.onkeydown=e=>{const buka1=!$("mega").hidden&&mmKini==b.dataset.mm;if(e.key=="ArrowDown"||(e.key=="Tab"&&!e.shiftKey&&buka1)){if(!buka1)bukaMega(b.dataset.mm);const f=$("mega").querySelector("a,button");if(f){e.preventDefault();f.focus()}}}});
+document.querySelectorAll(".top nav a").forEach(a=>a.addEventListener("pointerenter",e=>{if(e.pointerType=="mouse"){clearTimeout(mmT);mmT=setTimeout(()=>tutupMega(),120)}}));
+{const top=document.querySelector(".top");
+ top.addEventListener("pointerleave",e=>{if(e.pointerType=="mouse"){clearTimeout(mmT);mmT=setTimeout(()=>tutupMega(),260)}});
+ top.addEventListener("pointerenter",e=>{if(e.pointerType=="mouse"&&!$("mega").hidden)clearTimeout(mmT)})}
+$("mega").addEventListener("keydown",e=>{if(e.key!="Tab")return;const f=[...$("mega").querySelectorAll("a,button")],b=document.querySelector(`.mm[data-mm="${mmKini}"]`);
+ if(!e.shiftKey&&document.activeElement==f[f.length-1]){e.preventDefault();const nx=[...document.querySelectorAll(".top nav a,.top nav button")],i=nx.indexOf(b);tutupMega();(nx[i+1]||document.querySelector(".top .cari")).focus()}
+ else if(e.shiftKey&&document.activeElement==f[0]&&b){e.preventDefault();b.focus()}});
+$("mega").addEventListener("focusout",()=>setTimeout(()=>{const a=document.activeElement;if(!$("mega").hidden&&!(a&&a.closest&&a.closest(".top"))&&!$("mega").matches(":hover"))tutupMega()}));
+addEventListener("keydown",e=>{if(e.key=="Escape"&&!$("mega").hidden&&!document.querySelector("dialog[open]"))tutupMega(true)});
+addEventListener("click",e=>{if(!$("mega").hidden&&!(e.target.closest&&e.target.closest(".top")))tutupMega()});
+addEventListener("click",e=>{if(e.target.closest&&e.target.closest('a[href^="#"]'))tutupMega()},true);
+
 addEventListener("hashchange",()=>{alamat=null;route()});render(true);
 </script>
 </body>
